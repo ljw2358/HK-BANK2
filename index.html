@@ -3,1379 +3,2698 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="page_title">HKWB — 인류와 기술이 공존하는 차세대 디지털 금융 혁신</title>
+  <title>HKWB — 인류와 기술이 공존하는 차세대 디지털 금융</title>
   <style>
     :root {
-      --bg-main: #060919;
-      --bg-card: #10172e;
-      --bg-card-2: #162040;
-      --purple: #6d28d9;
-      --violet: #8b5cf6;
-      --gold: #facc15;
-      --gold-soft: #fde047;
+      --bg-0: #050918;
+      --bg-1: #0b1330;
+      --bg-2: #241054;
+      --card: #101b42;
+      --card-2: #17265c;
+      --line: rgba(255, 212, 59, 0.28);
+      --gold: #ffd43b;
+      --gold-soft: rgba(255, 212, 59, 0.14);
       --cyan: #38bdf8;
-      --green: #22c55e;
+      --green: #4ade80;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
+      --muted: #cbd5e1;
+      --radius: 16px;
+      --bottom-h: 66px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top, #1d103d 0%, var(--bg-main) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: radial-gradient(circle at 20% 0%, var(--bg-2), var(--bg-0) 64%);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
       min-height: 100vh;
+      padding-bottom: calc(var(--bottom-h) + 34px);
+      line-height: 1.45;
+      top: 0 !important;
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
-
-    .slogan-bar {
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-soft);
-      letter-spacing: 0.3px;
-      margin-bottom: 10px;
+    .goog-te-banner-frame,
+    .skiptranslate,
+    body > .skiptranslate {
+      display: none !important;
     }
 
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(16, 23, 46, 0.94);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      position: sticky;
-      top: 8px;
-      z-index: 30;
+      padding: 11px 16px;
+      background: rgba(5, 9, 24, 0.96);
       backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .top-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .header-left { display: flex; align-items: center; gap: 11px; }
 
-    .menu-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      background: linear-gradient(135deg, rgba(109, 40, 217, 0.35), rgba(15, 23, 42, 0.9));
+    .ham-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
       color: var(--gold);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .brand-logo {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      background: linear-gradient(90deg, var(--gold), #ffffff, var(--violet), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      white-space: nowrap;
-    }
-
-    .ref-inline {
-      font-size: 12px;
-      color: var(--gold-soft);
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .lang-box {
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .lang-btn {
-      background: var(--bg-card-2);
-      color: var(--text);
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .lang-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      width: 245px;
-      max-height: 280px;
-      overflow-y: auto;
-      background: #0d1326;
-      border: 1px solid rgba(139, 92, 246, 0.5);
-      border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
-      z-index: 60;
-      padding: 4px;
-    }
-
-    .lang-menu.open {
-      display: block;
-    }
-
-    .lang-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 7px 10px;
-      font-size: 12.5px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: block;
-    }
-
-    .lang-item:hover,
-    .lang-item.active {
-      background: linear-gradient(90deg, rgba(109, 40, 217, 0.45), rgba(250, 204, 21, 0.2));
-      color: var(--gold-soft);
-    }
-
-    .section {
-      background: rgba(16, 23, 46, 0.86);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-left: 4px solid var(--gold);
-      padding-left: 10px;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat-card {
-      background: linear-gradient(145deg, rgba(109, 40, 217, 0.24), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: 14px;
-      padding: 14px;
-      min-width: 0;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      white-space: nowrap;
-    }
-
-    .stat-value {
-      font-size: 21px;
+    .top-brand {
+      font-size: 19px;
       font-weight: 900;
       color: var(--gold);
+      letter-spacing: 0.6px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .stat-value.pi {
-      color: var(--cyan);
+    .lang-select {
+      max-width: 230px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
     }
 
-    .stat-value.live {
-      color: var(--green);
-      font-variant-numeric: tabular-nums;
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 90;
+      display: none;
     }
+    .drawer-bg.open { display: block; }
 
-    .stat-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -420px;
+      width: min(400px, 92vw);
+      height: 100vh;
+      background: #0a112b;
+      border-right: 1px solid var(--line);
+      z-index: 100;
+      padding: 18px;
+      overflow-y: auto;
+      transition: left 0.24s ease;
     }
+    .drawer.open { left: 0; }
 
-    .net-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 900px) {
-      .net-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    @media (max-width: 720px) {
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-      .ref-inline {
-        display: none;
-      }
-    }
-
-    .net-card {
-      background: linear-gradient(145deg, rgba(30, 41, 74, 0.92), rgba(12, 18, 38, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.22);
-      border-radius: 16px;
-      padding: 14px 12px;
-      min-height: 196px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      min-width: 0;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .net-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-      box-shadow: 0 8px 24px rgba(250, 204, 21, 0.16);
-    }
-
-    .net-top {
+    .drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
     }
 
-    .net-icon {
+    .drawer-title { font-size: 17px; font-weight: 900; color: var(--gold); }
+
+    .close-btn {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      display: inline-flex;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .drawer-sec {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 18px 0 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .drawer-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .drawer-card {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .drawer-card:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    .drawer-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .drawer-item-body {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
+
+    .hero {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2b1463, #171d45 55%, #101b42);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(20px, 3.6vw, 28px);
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .lang-pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 212, 59, 0.3);
+    }
+
+    .sec { margin-bottom: 26px; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-title { font-size: 19px; font-weight: 900; color: var(--text); }
+
+    .dash-stack { display: flex; flex-direction: column; gap: 14px; }
+    .dash-box {
+      background: var(--card);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .dash-label { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .dash-pi-val { font-size: clamp(24px, 3.8vw, 32px); font-weight: 900; color: var(--cyan); }
+    .dash-int-val { font-size: clamp(22px, 3.5vw, 28px); font-weight: 900; color: var(--green); }
+
+    .grid-10 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 960px) {
+      .grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .node-card {
+      background: var(--card);
+      border: 1px solid rgba(129, 140, 248, 0.26);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .node-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .node-card.active {
+      border-color: var(--gold);
+      background: var(--card-2);
+      box-shadow: 0 0 0 1px rgba(255, 212, 59, 0.35);
+    }
+
+    .node-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-      flex-shrink: 0;
+    }
+    .node-name { font-size: 15px; font-weight: 900; color: var(--text); }
+    .node-tag { font-size: 11.5px; font-weight: 700; color: var(--cyan); }
+
+    .onion-box {
+      margin-top: 14px;
+      border-radius: 18px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .ic-1 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
-    .ic-2 { background: linear-gradient(135deg, #3b82f6, #38bdf8); }
-    .ic-3 { background: linear-gradient(135deg, #10b981, #34d399); }
-    .ic-4 { background: linear-gradient(135deg, #8b5cf6, #c084fc); }
-    .ic-5 { background: linear-gradient(135deg, #ef4444, #f97316); }
-    .ic-6 { background: linear-gradient(135deg, #06b6d4, #22d3ee); }
-    .ic-7 { background: linear-gradient(135deg, #6366f1, #818cf8); }
-    .ic-8 { background: linear-gradient(135deg, #14b8a6, #2dd4bf); }
-    .ic-9 { background: linear-gradient(135deg, #ec4899, #f472b6); }
-    .ic-10 { background: linear-gradient(135deg, #eab308, #fde047); }
-
-    .net-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      white-space: nowrap;
-    }
-
-    .net-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .net-desc {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .net-input {
-      width: 100%;
-      background: rgba(6, 9, 25, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 8px;
-      color: var(--text);
-      padding: 7px 8px;
-      font-size: 11.5px;
-    }
-
-    .net-input:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .accordion-btn {
-      width: 100%;
-      background: linear-gradient(90deg, rgba(109, 40, 217, 0.4), rgba(250, 204, 21, 0.2));
-      border: 1px solid rgba(250, 204, 21, 0.45);
+    .onion-layer {
       border-radius: 14px;
-      color: var(--gold-soft);
-      padding: 14px 16px;
-      font-size: 15px;
+      background: rgba(5, 9, 24, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+
+    .onion-head {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(23, 38, 92, 0.85);
+      border: none;
+      color: var(--text);
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      text-align: left;
     }
+    .onion-head span.arrow { color: var(--gold); font-size: 14px; }
 
-    .accordion-panel {
+    .onion-body {
       display: none;
-      margin-top: 12px;
+      padding: 14px;
+      background: rgba(11, 19, 48, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .onion-layer.open .onion-body { display: flex; flex-direction: column; gap: 10px; }
 
-    .accordion-panel.open {
-      display: block;
-    }
+    .field-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-    .rate-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-    }
-
-    .rate-card {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .rate-period {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .rate-apr {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--gold);
-      margin-top: 4px;
-    }
-
-    /* 백서 100문장 & FAQ 20선 스타일 */
-    .doc-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .doc-search {
-      flex: 1;
-      min-width: 210px;
-      background: rgba(6, 9, 25, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 12.5px;
-    }
-
-    .doc-search:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .doc-scroll {
-      max-height: 360px;
-      overflow-y: auto;
-      display: grid;
-      gap: 8px;
-      padding-right: 4px;
-    }
-
-    .wp-item {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .ctrl-input, .ctrl-select {
       padding: 10px 12px;
-      font-size: 12.5px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    .wp-num {
-      font-weight: 800;
-      color: var(--gold);
-      min-width: 34px;
-      flex-shrink: 0;
-    }
-
-    .faq-item {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .faq-q {
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #080f26;
+      color: #fff;
       font-size: 13px;
-      font-weight: 800;
-      color: var(--gold-soft);
-      margin-bottom: 5px;
+      outline: none;
+      flex: 1;
+      min-width: 150px;
     }
 
-    .faq-a {
-      font-size: 12.5px;
-      color: var(--text);
-      opacity: 0.92;
+    .gold-btn {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      background: var(--gold);
+      color: #060b1e;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
     }
+
+    .sub-btn {
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .calc-box {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(16, 27, 66, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+
+    .ubi-only-banner {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(255, 212, 59, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .rates-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rate-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .rate-period { font-size: 13.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .rate-range { font-size: 22px; font-weight: 900; color: var(--gold); }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .support-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .panel-sub {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .chat-box {
+      height: 135px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 11px;
+      background: #070d22;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .bubble-asi {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(109, 40, 217, 0.3);
+      border-left: 3px solid var(--gold);
+    }
+
+    .bubble-user {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.22);
+      align-self: flex-end;
+      max-width: 85%;
+    }
+
+    .chat-row { display: flex; gap: 8px; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .media-link {
+      padding: 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .yt-link { background: linear-gradient(135deg, #991b1b, #450a0a); }
+    .tt-link { background: linear-gradient(135deg, #0f172a, #311042); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      width: min(760px, 96vw);
+      max-height: 86vh;
+      background: #0c1536;
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-title { font-size: 18px; font-weight: 900; color: var(--gold); }
+
+    .modal-body {
+      overflow-y: auto;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-ext {
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--gold);
+      color: #050918;
+      font-weight: 900;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .modal-close {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-h);
+      z-index: 70;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: rgba(5, 9, 24, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+    }
+
+    .b-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .b-btn.active { color: var(--gold); background: var(--gold-soft); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="slogan-bar" data-i18n="slogan">
-      인류와 기술이 공존하는 차세대 디지털 금융 혁신 — HKWB
+  <header class="topbar">
+    <div class="header-left">
+      <button id="hamBtn" class="ham-btn" type="button" aria-label="Navigator">☰</button>
+      <span class="top-brand" translate="no">HKWB</span>
     </div>
+    <select id="langSelect" class="lang-select" aria-label="60 Languages"></select>
+  </header>
 
-    <header class="topbar">
-      <div class="top-left">
-        <button type="button" class="menu-btn" aria-label="메뉴">☰</button>
-        <div class="brand-logo">HKWB</div>
-        <span class="ref-inline" data-i18n="ref_badge">글로벌 분산 금융 코어</span>
-      </div>
+  <div id="drawerBg" class="drawer-bg"></div>
+  <aside id="drawer" class="drawer" aria-label="HKWB Navigator">
+    <div class="drawer-top">
+      <span class="drawer-title" translate="no">HKWB NAVIGATOR</span>
+      <button id="closeDrawerBtn" class="close-btn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-sec" id="drawerCoreTitle"></div>
+    <div id="drawerCoreList" class="drawer-list"></div>
+    <div class="drawer-sec" id="drawerHubTitle"></div>
+    <div id="drawerHubList" class="drawer-list"></div>
+  </aside>
 
-      <div class="lang-box" id="langBox">
-        <button type="button" class="lang-btn" id="langToggleBtn" aria-expanded="false">
-          <span>🌐</span>
-          <span id="current-language-label">한국어 (KO)</span>
-          <span>▾</span>
-        </button>
-        <div class="lang-menu" id="langMenu" role="listbox"></div>
-      </div>
-    </header>
+  <main class="wrap">
+    <section class="hero" id="secHome">
+      <h1 id="heroTitle"></h1>
+      <span class="lang-pill" id="langBadge"></span>
+    </section>
 
-    <section class="section">
-      <div class="section-title">
-        <span data-i18n="dashboard_title">개인 자산 대시보드</span>
+    <section id="secDashboard" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" id="dashTitle"></h2>
       </div>
-      <div class="dashboard-grid">
-        <div class="stat-card">
-          <div class="stat-label" data-i18n="stat_holding_label">보유 자산 (Pi Ledger 연동)</div>
-          <div class="stat-value pi" id="holdingAmount">12,450.00 PI</div>
-          <div class="stat-sub" data-i18n="stat_holding_sub">메인넷 원장 동기화 상태: 정상</div>
+      <div class="dash-stack">
+        <div class="dash-box">
+          <div class="dash-label" id="piHoldLabel"></div>
+          <div class="dash-pi-val" id="piHoldVal" translate="no">11,778.8954 π</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label" data-i18n="stat_interest_label">실시간 누적 이자</div>
-          <div class="stat-value live" id="liveInterest">+0.000000 PI</div>
-          <div class="stat-sub" data-i18n="stat_interest_sub">초당 복리 엔진 가동 중</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label" data-i18n="stat_est_label">예상 총 자산 가치</div>
-          <div class="stat-value" id="totalEstValue">$124,500.00</div>
-          <div class="stat-sub" data-i18n="stat_est_sub">기준 환율 및 유동성 풀 반영</div>
+        <div class="dash-box">
+          <div class="dash-label" id="accIntLabel"></div>
+          <div class="dash-int-val" id="accIntVal" translate="no">+ 142.3810 π</div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-title">
-        <span data-i18n="networks_title">10대 분산 연동망</span>
+    <section id="secTen" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" id="tenTitle"></h2>
       </div>
-      <div class="net-grid">
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-1">🔐</span>
-              <span class="net-badge">NET-01</span>
-            </div>
-            <div class="net-name" data-i18n="net_1_name">지갑 연결</div>
-            <div class="net-desc" data-i18n="net_1_desc">멀티체인 지갑 인증 및 키 검증</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Wallet / Node Address" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-2">⚡</span>
-              <span class="net-badge">NET-02</span>
-            </div>
-            <div class="net-name" data-i18n="net_2_name">즉시 전송</div>
-            <div class="net-desc" data-i18n="net_2_desc">초고속 크로스보더 자산 이동</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Recipient Address" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-3">💳</span>
-              <span class="net-badge">NET-03</span>
-            </div>
-            <div class="net-name" data-i18n="net_3_name">글로벌 결제</div>
-            <div class="net-desc" data-i18n="net_3_desc">가맹점 실시간 정산 및 결제 게이트웨이</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Merchant ID" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-4">🏦</span>
-              <span class="net-badge">NET-04</span>
-            </div>
-            <div class="net-name" data-i18n="net_4_name">금고 예치</div>
-            <div class="net-desc" data-i18n="net_4_desc">기간별 고정·변동 수익률 금고 운용</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Deposit Amount" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-5">🎁</span>
-              <span class="net-badge">NET-05</span>
-            </div>
-            <div class="net-name" data-i18n="net_5_name">생태계 리워드</div>
-            <div class="net-desc" data-i18n="net_5_desc">노드 기여 및 커뮤니티 활동 보상</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Referral / Node Code" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-6">💧</span>
-              <span class="net-badge">NET-06</span>
-            </div>
-            <div class="net-name" data-i18n="net_6_name">LP 스테이킹</div>
-            <div class="net-desc" data-i18n="net_6_desc">유동성 풀 공급 및 수수료 분배</div>
-          </div>
-          <input type="text" class="net-input" placeholder="LP Pool Pair" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-7">🔄</span>
-              <span class="net-badge">NET-07</span>
-            </div>
-            <div class="net-name" data-i18n="net_7_name">DEX 스왑</div>
-            <div class="net-desc" data-i18n="net_7_desc">슬리피지 최소화 온체인 자산 교환</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Token Pair (e.g. PI/USDT)" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-8">📒</span>
-              <span class="net-badge">NET-08</span>
-            </div>
-            <div class="net-name" data-i18n="net_8_name">Pi 원장 동기화</div>
-            <div class="net-desc" data-i18n="net_8_desc">실시간 원장 잔액 및 트랜잭션 대조</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Ledger Sync Key" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-9">🤖</span>
-              <span class="net-badge">NET-09</span>
-            </div>
-            <div class="net-name" data-i18n="net_9_name">AGI 리스크 코어</div>
-            <div class="net-desc" data-i18n="net_9_desc">이상 거래 탐지 및 포트폴리오 보호</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Policy Threshold (%)" />
-        </div>
-
-        <div class="net-card">
-          <div>
-            <div class="net-top">
-              <span class="net-icon ic-10">🌐</span>
-              <span class="net-badge">NET-10</span>
-            </div>
-            <div class="net-name" data-i18n="net_10_name">메인넷 브리지</div>
-            <div class="net-desc" data-i18n="net_10_desc">글로벌 메인넷 연동 및 상태 점검</div>
-          </div>
-          <input type="text" class="net-input" placeholder="Bridge Endpoint" />
-        </div>
-      </div>
+      <div id="tenGrid" class="grid-10"></div>
+      <div id="onionPanel" class="onion-box"></div>
     </section>
 
-    <section class="section">
-      <button type="button" class="accordion-btn" id="rateToggleBtn" aria-expanded="false">
-        <span data-i18n="rate_btn">기간별 이율 안내 보기</span>
-        <span id="rateArrow">▾</span>
-      </button>
-      <div class="accordion-panel" id="ratePanel">
-        <div class="rate-grid">
-          <div class="rate-card">
-            <div class="rate-period" data-i18n="rate_30d">30일 예치</div>
-            <div class="rate-apr">6.5% APY</div>
-          </div>
-          <div class="rate-card">
-            <div class="rate-period" data-i18n="rate_90d">90일 예치</div>
-            <div class="rate-apr">9.0% APY</div>
-          </div>
-          <div class="rate-card">
-            <div class="rate-period" data-i18n="rate_180d">180일 예치</div>
-            <div class="rate-apr">12.5% APY</div>
-          </div>
-          <div class="rate-card">
-            <div class="rate-period" data-i18n="rate_365d">365일 예치</div>
-            <div class="rate-apr">16.0% APY</div>
+    <section id="secRates" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" id="ratesTitle"></h2>
+      </div>
+      <div id="ratesGrid" class="rates-2x2"></div>
+    </section>
+
+    <section id="secSupport" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" id="supportTitle"></h2>
+      </div>
+      <div class="support-grid">
+        <div class="panel">
+          <strong style="font-size:14.5px; color:var(--gold);" id="asiTitle"></strong>
+          <div class="panel-sub" id="asiSub"></div>
+          <div id="chatBox" class="chat-box"></div>
+          <form id="chatForm" class="chat-row">
+            <input id="chatInput" class="ctrl-input" type="text" />
+            <button id="chatSendBtn" class="gold-btn" type="submit"></button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <strong style="font-size:14.5px; color:var(--cyan);" id="mediaTitle"></strong>
+          <div class="panel-sub" id="mediaSub"></div>
+          <div class="media-grid">
+            <a class="media-link yt-link" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">
+              <span>▶ YouTube</span>
+              <span style="font-size:11.5px; font-weight:500;" translate="no">@Hyekong2026</span>
+            </a>
+            <a class="media-link tt-link" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">
+              <span>♪ TikTok</span>
+              <span style="font-size:11.5px; font-weight:500;" translate="no">@Hyekong2026</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- 백서 100문장 -->
-    <section class="section">
-      <button type="button" class="accordion-btn" id="whitepaperToggleBtn" aria-expanded="false">
-        <span data-i18n="whitepaper_btn">HKWB 백서 100문장 보기</span>
-        <span id="whitepaperArrow">▾</span>
-      </button>
-      <div class="accordion-panel" id="whitepaperPanel">
-        <div class="doc-toolbar">
-          <input
-            type="text"
-            class="doc-search"
-            id="whitepaperSearch"
-            data-i18n-placeholder="whitepaper_search_ph"
-            placeholder="백서 문장 검색 (예: UBI, 파이코인, 보안, 유동성)..."
-          />
-        </div>
-        <div class="doc-scroll" id="whitepaperList"></div>
+  <div id="bigModalBg" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div id="bigModalTitle" class="modal-title"></div>
+        <button id="bigModalX" class="close-btn" type="button" aria-label="Close">✕</button>
       </div>
-    </section>
-
-    <!-- FAQ 20선 -->
-    <section class="section">
-      <button type="button" class="accordion-btn" id="faqToggleBtn" aria-expanded="false">
-        <span data-i18n="faq_btn">HKWB 자주 묻는 질문 (FAQ 20선) 보기</span>
-        <span id="faqArrow">▾</span>
-      </button>
-      <div class="accordion-panel" id="faqPanel">
-        <div class="doc-toolbar">
-          <input
-            type="text"
-            class="doc-search"
-            id="faqSearch"
-            data-i18n-placeholder="faq_search_ph"
-            placeholder="FAQ 검색 (예: 지갑, 이자, KYC, 추천인)..."
-          />
-        </div>
-        <div class="doc-scroll" id="faqList"></div>
+      <div id="bigModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <a id="bigModalLink" class="modal-ext" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+        <button id="bigModalClose" class="modal-close" type="button"></button>
       </div>
-    </section>
+    </div>
   </div>
 
+  <nav class="bottom-bar" aria-label="Bottom Navigation">
+    <button class="b-btn active" id="bHome" type="button" onclick="onBottomClick('home')">
+      <span>🏠</span>
+      <span id="bHomeLbl"></span>
+    </button>
+    <button class="b-btn" id="bRate" type="button" onclick="onBottomClick('rate')">
+      <span>📈</span>
+      <span id="bRateLbl"></span>
+    </button>
+    <button class="b-btn" id="bBank" type="button" onclick="onBottomClick('bank')">
+      <span>🏦</span>
+      <span id="bBankLbl"></span>
+    </button>
+    <button class="b-btn" id="bGlasses" type="button" onclick="onBottomClick('glasses')">
+      <span>👓</span>
+      <span id="bGlassesLbl"></span>
+    </button>
+  </nav>
+
   <script>
-    const WHITEPAPER_100 = [
-      "HKWB는 인류와 기술이 공존하는 차세대 디지털 금융 혁신을 목표로 설계되었습니다.",
-      "우리는 폐쇄적인 기존 금융의 경계를 넘어 개방형 분산 원장 기반의 투명한 금융 생태계를 지향합니다.",
-      "파이코인(Pi)과 디지털 자산이 실생활 결제와 자산 증식의 중심으로 자리 잡는 글로벌 인프라를 구축합니다.",
-      "사용자의 자산 주권은 중앙 기관이 아닌 암호학적 키와 분산 검증 구조를 통해 보호됩니다.",
-      "10대 분산 연동망은 지갑 연결부터 메인넷 브리지까지 단일 흐름으로 연결됩니다.",
-      "빠르고 예측 가능한 정산 속도는 글로벌 상거래와 개인 간 송금의 마찰을 획기적으로 줄입니다.",
-      "우리는 모바일 중심의 직관적인 인터페이스로 누구나 쉽게 디지털 금융에 접근하도록 합니다.",
-      "초보 개척자부터 전문 운용자까지 단계별 안내와 안전한 검증 절차를 지원합니다.",
-      "AGI/ASI 지능형 리스크 코어는 시장 변동성과 비정상 거래 패턴을 실시간으로 감시합니다.",
-      "투명한 규칙과 코드 기반 자동화는 인간의 편향과 불필요한 중개 비용을 최소화합니다.",
-      "HKWB의 기본소득(UBI) 철학은 기술 발전의 과실이 소수에 집중되지 않고 사회로 환원되어야 한다는 믿음에서 출발합니다.",
-      "순이익 배분 원칙에 따라 지속 가능한 사회 환원과 운영 안정성의 균형을 추구합니다.",
-      "인도주의 구호 파트너와의 연대는 금융 기술이 생명과 존엄을 지키는 실질적 힘으로 이어지게 합니다.",
-      "국경 없는 긴급 구호와 아동·난민 지원 생태계에 기여하는 책임 있는 플랫폼을 지향합니다.",
-      "예치와 스테이킹 구조는 단기 투기보다 장기적인 생태계 신뢰와 유동성 깊이를 강화합니다.",
-      "기간별 수익률 안내는 시장 상황과 유동성 지표에 맞춰 명확하고 일관되게 고시됩니다.",
-      "실시간 복리 계산은 자산 운용의 투명성과 가시성을 높여 사용자 경험을 개선합니다.",
-      "DEX 스왑 모듈은 온체인 유동성 풀을 활용해 중간 개입 없는 자산 교환을 지원합니다.",
-      "LP 스테이킹은 유동성 공급자에게 생태계 성장과 수수료 흐름에 참여할 기회를 제공합니다.",
-      "글로벌 결제 게이트웨이는 온라인과 오프라인 가맹점이 디지털 자산을 원활히 수용하도록 돕습니다.",
-      "다국어 지원은 언어 장벽을 낮춰 전 세계 사용자들이 동일한 정보와 경험을 누리게 합니다.",
-      "우리는 60개 언어 확장을 통해 지역별 커뮤니티와 글로벌 네트워크를 하나로 연결합니다.",
-      "규제 준수와 컴플라이언스는 지속 가능한 글로벌 확장의 필수 조건입니다.",
-      "KYC 및 KYB 인증 체계는 건전한 금융 질서와 사기 방지를 위한 핵심 안전장치입니다.",
-      "방문객 둘러보기 모드와 인증 회원 기능의 분리는 보안성과 접근성을 함께 높입니다.",
-      "트래블 룰과 자금세탁 방지 원칙을 존중하며 국제 기준에 부합하는 운영 체계를 갖춥니다.",
-      "모든 스마트 컨트랙트와 연동 모듈은 단계적 검증과 모니터링을 거쳐 고도화됩니다.",
-      "오류 복구와 이중 확인 절차는 사용자의 소중한 자산을 실수로부터 보호합니다.",
-      "우리는 기술적 화려함보다 실제 작동하는 안정성과 명확한 사용자 피드백을 우선합니다.",
-      "각 분산 모듈은 독립성과 상호운용성을 동시에 갖추어 확장성을 확보합니다.",
-      "실시간 원장 동기화는 지갑 잔액과 거래 내역의 일관성을 유지하는 기반입니다.",
-      "네트워크 지연이나 외부 변수 발생 시에도 사용자에게 상태를 즉시 알리는 구조를 지향합니다.",
-      "커뮤니티의 피드백은 HKWB 로드맵을 다듬는 가장 중요한 나침반입니다.",
-      "투명한 공지와 명확한 정책 안내는 플랫폼과 사용자 사이의 신뢰를 단단하게 합니다.",
-      "우리는 디지털 자산의 유틸리티가 확대될수록 실질적 경제 가치가 커진다고 믿습니다.",
-      "단순 보유를 넘어 결제, 예치, 스왑, 리워드가 연결된 순환형 경제를 만듭니다.",
-      "추천 및 기여 보상 구조는 건강한 네트워크 확산과 참여를 장려합니다.",
-      "과도한 약속이나 비현실적 수익률 대신 지속 가능한 경제 모델을 지향합니다.",
-      "리스크 관리는 수익 추구보다 앞서는 HKWB의 불변 원칙입니다.",
-      "비상 시 자산 보호와 시스템 격리 절차는 플랫폼의 복원력을 높입니다.",
-      "하드웨어와 소프트웨어의 결합은 차세대 디지털 금융의 새로운 접점을 열어줍니다.",
-      "스마트 기기와 웨어러블, 글로벌 허브 구상은 미래 생활 인프라와 맞닿아 있습니다.",
-      "우리는 지역 거점과 글로벌 네트워크가 연결되는 초연결 메가 생태계를 구상합니다.",
-      "기술 혁신은 결국 사람의 삶을 더 안전하고 자유롭게 만드는 방향으로 쓰여야 합니다.",
-      "금융 소외 계층도 스마트폰 한 대로 글로벌 금융 네트워크에 참여할 수 있어야 합니다.",
-      "명확한 용어와 쉬운 설명은 복잡한 블록체인 개념을 일상 언어로 바꿉니다.",
-      "모든 화면과 메뉴는 모바일과 데스크톱 환경 모두에서 읽기 쉽고 빠르게 반응해야 합니다.",
-      "불필요한 시각적 혼란을 줄이고 핵심 정보와 실행 버튼을 직관적으로 배치합니다.",
-      "사용자의 선택과 설정은 브라우저 저장소 및 연동 계정을 통해 일관되게 유지됩니다.",
-      "보안 키와 민감 정보는 안전하게 취급되어야 하며 불필요한 노출을 원천 차단합니다.",
-      "우리는 단기 유행에 편승하지 않고 수년 뒤에도 통할 견고한 기반을 쌓습니다.",
-      "파트너십은 상호 신뢰와 공동 가치 창출을 기준으로 신중하게 구축합니다.",
-      "개발, 운영, 거버넌스 각 영역의 역할과 책임을 분명히 하여 실행력을 높입니다.",
-      "변화하는 글로벌 디지털 자산 법제에 기민하게 대응하며 투명성을 유지합니다.",
-      "사용자 교육과 안내 문서는 오해를 줄이고 안전한 이용 문화를 정착시킵니다.",
-      "모든 거래 흐름은 추적 가능하고 검증 가능한 형태로 기록되는 것을 원칙으로 합니다.",
-      "유동성 풀의 균형과 건전성은 스왑과 결제의 품질을 좌우합니다.",
-      "우리는 생태계 참여자 모두가 공정한 기회 속에서 성장할 수 있는 구조를 만듭니다.",
-      "작은 개선의 축적이 큰 혁신을 만든다는 믿음으로 매일 코드를 다듬습니다.",
-      "싱글 파일과 모듈형 구조 모두 유지보수성과 가독성을 최우선으로 설계합니다.",
-      "성능 최적화는 저사양 기기와 느린 네트워크 환경에서도 원활한 구동을 가능하게 합니다.",
-      "명확한 에러 메시지와 안내 상태는 사용자가 당황하지 않고 다음 행동을 취하게 돕습니다.",
-      "HKWB는 디지털 금융의 신뢰 기준을 새롭게 정의하는 것을 목표로 합니다.",
-      "기술과 인문학, 경제와 사회 환원이 균형을 이루는 모델을 완성해 나갑니다.",
-      "개척자 한 사람 한 사람의 참여가 네트워크의 진정한 가치와 생명력입니다.",
-      "우리는 과장 없는 사실과 검증 가능한 구조로 장기적 신뢰를 얻고자 합니다.",
-      "예치 상품의 기간과 조건은 사용자가 충분히 이해하고 선택할 수 있도록 안내합니다.",
-      "스테이킹과 리워드 프로그램은 생태계 기여도에 따른 합리적 기준을 따릅니다.",
-      "크로스체인 및 브리지 기능은 자산 이동의 자유도를 넓히는 동시에 보안을 강화합니다.",
-      "시스템 점검과 업데이트는 사용자 피해를 최소화하는 방식으로 계획하고 공지합니다.",
-      "우리는 글로벌 표준과 현지화 감각을 결합해 각국 사용자에게 친숙한 경험을 제공합니다.",
-      "오른쪽-왼쪽(RTL) 문자권과 다양한 글자체 환경에서도 깨짐 없는 레이아웃을 지향합니다.",
-      "데이터 정합성과 화면 표시 값의 일치는 금융 서비스의 기본입니다.",
-      "실시간 지표는 참고용 시뮬레이션과 실제 원장 연동 값을 명확히 구분해 보여줍니다.",
-      "우리는 무분별한 복잡성 대신 명확한 모듈화와 직관적 조작을 선택합니다.",
-      "사용자의 시간과 주의를 존중하는 빠르고 간결한 인터페이스를 유지합니다.",
-      "모든 정책과 고지는 최신 기준에 맞춰 지속적으로 검토하고 갱신합니다.",
-      "책임 있는 금융 혁신은 투명한 리스크 고지와 함께 이루어집니다.",
-      "디지털 자산 시장의 변동성을 이해하고 분산과 신중함을 권장합니다.",
-      "HKWB는 기술 기업을 넘어 신뢰받는 디지털 금융 허브로 성장합니다.",
-      "인간 중심의 디자인은 복잡한 기술 뒤에 따뜻한 목적을 남깁니다.",
-      "우리는 협력을 통해 더 큰 가치를 만드는 개방적 생태계를 지향합니다.",
-      "각종 연동 테스트와 검증 과정은 실서비스 안정성을 높이기 위한 필수 단계입니다.",
-      "문제 발생 시 원인을 빠르게 파악하고 개선하는 투명한 피드백 루프를 운영합니다.",
-      "지속 가능한 수익 구조는 생태계 전반의 건강성을 지키는 핵심입니다.",
-      "사회적 책임과 기술 혁신이 함께 가는 길은 HKWB만의 정체성입니다.",
-      "우리는 다음 세대에게 더 열리고 공정한 금융 환경을 물려주고자 합니다.",
-      "신뢰는 하루아침에 만들어지지 않으며 일관된 실행으로 증명됩니다.",
-      "모든 기능은 실제 사용자의 송금, 결제, 예치, 조회 시나리오에서 검증됩니다.",
-      "명확한 내비게이션과 검색 기능은 방대한 정보 속에서 원하는 답을 빠르게 찾게 합니다.",
-      "HKWB의 비전은 기술이 사람을 돕고 사람이 세상을 이롭게 하는 금융입니다.",
-      "우리는 끊임없는 학습과 개선을 통해 차세대 디지털 금융의 표준을 만들어 갑니다.",
-      "안전성, 투명성, 확장성, 포용성은 HKWB를 움직이는 네 가지 핵심 축입니다.",
-      "참여자의 목소리를 경청하며 더 나은 플랫폼으로 진화하겠습니다.",
-      "디지털 금융의 미래는 폐쇄된 장벽이 아니라 연결과 신뢰 위에 세워집니다.",
-      "HKWB는 오늘의 준비로 내일의 글로벌 디지털 금융 시대를 엽니다.",
-      "모든 연결이 안전하고 모든 가치가 공정하게 흐르는 세상을 향해 나아갑니다.",
-      "인류와 기술이 공존하는 차세대 디지털 금융 혁신, 그것이 바로 HKWB입니다."
+    const LANGS_60 = [
+      { code: "ko", name: "한국어", label: "1. 한국어" },
+      { code: "en", name: "English", label: "2. English" },
+      { code: "ja", name: "日本語", label: "3. 日本語" },
+      { code: "zh-CN", name: "简体中文", label: "4. 简体中文" },
+      { code: "zh-TW", name: "繁體中文", label: "5. 繁體中文" },
+      { code: "es", name: "Español", label: "6. Español" },
+      { code: "fr", name: "Français", label: "7. Français" },
+      { code: "de", name: "Deutsch", label: "8. Deutsch" },
+      { code: "it", name: "Italiano", label: "9. Italiano" },
+      { code: "pt", name: "Português", label: "10. Português" },
+      { code: "ru", name: "Русский", label: "11. Русский" },
+      { code: "ar", name: "العربية", label: "12. العربية" },
+      { code: "hi", name: "हिन्दी", label: "13. हिन्दी" },
+      { code: "bn", name: "বাংলা", label: "14. বাংলা" },
+      { code: "pa", name: "ਪੰਜਾਬੀ", label: "15. ਪੰਜਾਬੀ" },
+      { code: "te", name: "తెలుగు", label: "16. తెలుగు" },
+      { code: "mr", name: "मराठी", label: "17. मराठी" },
+      { code: "ta", name: "தமிழ்", label: "18. தமிழ்" },
+      { code: "ur", name: "اردو", label: "19. اردو" },
+      { code: "vi", name: "Tiếng Việt", label: "20. Tiếng Việt" },
+      { code: "th", name: "ไทย", label: "21. ไทย" },
+      { code: "id", name: "Bahasa Indonesia", label: "22. Bahasa Indonesia" },
+      { code: "ms", name: "Bahasa Melayu", label: "23. Bahasa Melayu" },
+      { code: "tl", name: "Tagalog", label: "24. Tagalog" },
+      { code: "tr", name: "Türkçe", label: "25. Türkçe" },
+      { code: "nl", name: "Nederlands", label: "26. Nederlands" },
+      { code: "pl", name: "Polski", label: "27. Polski" },
+      { code: "uk", name: "Українська", label: "28. Українська" },
+      { code: "cs", name: "Čeština", label: "29. Čeština" },
+      { code: "sk", name: "Slovenčina", label: "30. Slovenčina" },
+      { code: "hu", name: "Magyar", label: "31. Magyar" },
+      { code: "ro", name: "Română", label: "32. Română" },
+      { code: "el", name: "Ελληνικά", label: "33. Ελληνικά" },
+      { code: "sv", name: "Svenska", label: "34. Svenska" },
+      { code: "no", name: "Norsk", label: "35. Norsk" },
+      { code: "da", name: "Dansk", label: "36. Dansk" },
+      { code: "fi", name: "Suomi", label: "37. Suomi" },
+      { code: "he", name: "עברית", label: "38. עברית" },
+      { code: "fa", name: "فارسی", label: "39. فارسی" },
+      { code: "sw", name: "Kiswahili", label: "40. Kiswahili" },
+      { code: "af", name: "Afrikaans", label: "41. Afrikaans" },
+      { code: "am", name: "አማርኛ", label: "42. አማርኛ" },
+      { code: "az", name: "Azərbaycan", label: "43. Azərbaycan" },
+      { code: "bg", name: "Български", label: "44. Български" },
+      { code: "ca", name: "Català", label: "45. Català" },
+      { code: "hr", name: "Hrvatski", label: "46. Hrvatski" },
+      { code: "et", name: "Eesti", label: "47. Eesti" },
+      { code: "ka", name: "ქართული", label: "48. ქართული" },
+      { code: "gu", name: "ગુજરાતી", label: "49. ગુજરાતી" },
+      { code: "kn", name: "ಕನ್ನಡ", label: "50. ಕನ್ನಡ" },
+      { code: "kk", name: "Қазақ тілі", label: "51. Қазақ тілі" },
+      { code: "km", name: "ខ្មែរ", label: "52. ខ្មែរ" },
+      { code: "lo", name: "ລາວ", label: "53. ລາວ" },
+      { code: "lv", name: "Latviešu", label: "54. Latviešu" },
+      { code: "lt", name: "Lietuvių", label: "55. Lietuvių" },
+      { code: "ml", name: "മലയാളം", label: "56. മലയാളം" },
+      { code: "mn", name: "Монгол", label: "57. Монгол" },
+      { code: "my", name: "မြန်မာ", label: "58. မြန်မာ" },
+      { code: "ne", name: "नेपाली", label: "59. नेपाली" },
+      { code: "si", name: "සිංහල", label: "60. සිංහල" }
     ];
 
-    const FAQ_20 = [
-      { q: "1. HKWB는 어떤 플랫폼인가요?", a: "디지털 자산(파이코인 등)의 지갑 연동, 송금, 결제, 예치, 리워드, 스왑, 스테이킹을 지원하는 차세대 디지털 금융 플랫폼입니다." },
-      { q: "2. 둘러보기 모드와 인증 회원의 차이는 무엇인가요?", a: "방문객은 둘러보기 모드로 주요 화면과 안내를 확인할 수 있으며, 주요 금융 기능 및 상세 거래는 인증 절차 후 이용할 수 있습니다." },
-      { q: "3. KYC / KYB 인증은 왜 필요한가요?", a: "안전한 자산 보호, 부정 이용 방지, 글로벌 컴플라이언스 및 트래블 룰 기준 준수를 위해 본인 및 법인 확인 절차가 적용됩니다." },
-      { q: "4. 10대 분산 연동망에는 어떤 기능이 있나요?", a: "지갑 연결, 즉시 전송, 글로벌 결제, 금고 예치, 생태계 리워드, LP 스테이킹, DEX 스왑, Pi 원장 동기화, AGI 리스크 코어, 메인넷 브리지로 구성됩니다." },
-      { q: "5. 실시간 누적 이자는 어떻게 표시되나요?", a: "대시보드에서 예치·운용 기준에 따른 누적 이자 흐름을 실시간 단위로 확인할 수 있도록 구성되어 있습니다." },
-      { q: "6. 기간별 이율은 어떻게 확인하나요?", a: "화면의 '기간별 이율 안내 보기' 버튼을 누르면 예치 기간별 안내 항목이 펼쳐집니다." },
-      { q: "7. 다국어(60개 언어) 설정은 저장되나요?", a: "상단 언어 드롭다운에서 언어를 선택하면 화면 문구가 즉시 바뀌며 브라우저 localStorage에 선택 언어가 저장됩니다." },
-      { q: "8. 백서 100문장과 FAQ 20선은 어디서 볼 수 있나요?", a: "하단 섹션의 'HKWB 백서 100문장 보기'와 'FAQ 20선 보기' 버튼을 클릭해 펼치고 키워드로 검색할 수 있습니다." },
-      { q: "9. 지갑 주소나 노드 코드는 어디에 입력하나요?", a: "10대 분산 연동망 카드 하단의 입력란에 지갑 주소, 수신처, 가맹점 ID, 풀 정보 등을 입력해 활용할 수 있습니다." },
-      { q: "10. DEX 스왑과 LP 스테이킹은 무엇이 다른가요?", a: "DEX 스왑은 온체인 유동성 풀을 이용해 자산을 교환하는 기능이고, LP 스테이킹은 유동성 풀 공급 및 보상 참여와 관련된 기능입니다." },
-      { q: "11. Pi 원장 동기화는 어떤 역할을 하나요?", a: "메인넷 원장 기준의 잔액 및 거래 상태를 대조하고 동기화 상태를 점검하기 위한 연동 모듈입니다." },
-      { q: "12. AGI 리스크 코어는 무엇을 하나요?", a: "비정상적인 거래 패턴이나 리스크 임계치를 모니터링해 자산 보호 기준을 지원하는 지능형 모듈입니다." },
-      { q: "13. 사회 환원 및 UBI 비전은 어떻게 연결되나요?", a: "플랫폼 수익 일부를 기본소득(UBI) 및 인도주의 구호 파트너십 등 공익적 가치와 연계하는 철학을 담고 있습니다." },
-      { q: "14. 모바일과 PC 화면에서 레이아웃이 어떻게 바뀌나요?", a: "모바일에서는 2열 그리드 중심으로, 넓은 PC 화면에서는 5열 그리드 등으로 자연스럽게 맞춰지도록 반응형으로 설계되었습니다." },
-      { q: "15. 언어가 일부만 번역되어 보이는 경우가 있나요?", a: "핵심 UI 문구는 우선 번역되며, 세부 항목 사전을 확장할수록 더 많은 문장이 현지어로 표시됩니다." },
-      { q: "16. 비밀번호나 개인키를 입력할 때 주의할 점은 무엇인가요?", a: "개인키나 복구 문구는 타인에게 절대 공유하지 마시고, 공식 도메인 및 검증된 환경에서만 이용해야 합니다." },
-      { q: "17. 검색창으로 원하는 백서 문장이나 FAQ를 찾을 수 있나요?", a: "네, 백서 검색창과 FAQ 검색창에 단어를 입력하면 일치하는 항목만 실시간으로 걸러집니다." },
-      { q: "18. 화면이 깨지거나 버튼이 반응하지 않을 때는 어떻게 하나요?", a: "브라우저 캐시를 새로고침하거나 저장된 언어 설정을 초기화한 뒤 다시 시도해 보세요." },
-      { q: "19. 향후 어떤 기능들이 더 확장되나요?", a: "상단 메뉴 서랍, 추가 다국어 사전, 원장 API 연동, 결제 및 스테이킹 세부 흐름이 단계적으로 고도화됩니다." },
-      { q: "20. 문의나 피드백은 어디로 전달할 수 있나요?", a: "공식 안내 채널 및 고객지원 창구(support@hkwb.world 등 공식 공지 경로)를 통해 피드백을 남길 수 있습니다." }
-    ];
+    const RTL_CODES = new Set(["ar", "he", "fa", "ur"]);
 
-    const BASE_DICT = {
-      page_title: "HKWB — Next-Gen Digital Financial Innovation",
-      slogan: "Next-Gen Digital Financial Innovation Where Humanity & Technology Coexist — HKWB",
-      ref_badge: "Global Distributed Finance Core",
-      dashboard_title: "Personal Asset Dashboard",
-      stat_holding_label: "Holding Amount (Pi Ledger Sync)",
-      stat_holding_sub: "Mainnet ledger sync status: Healthy",
-      stat_interest_label: "Real-Time Accumulated Interest",
-      stat_interest_sub: "Per-second compounding engine active",
-      stat_est_label: "Estimated Total Asset Value",
-      stat_est_sub: "Reflects reference FX & liquidity pools",
-      networks_title: "10 Distributed Networks",
-      net_1_name: "Wallet Connect", net_1_desc: "Multi-chain wallet auth & key verification",
-      net_2_name: "Instant Transfer", net_2_desc: "Ultra-fast cross-border asset settlement",
-      net_3_name: "Global Payment", net_3_desc: "Real-time merchant settlement gateway",
-      net_4_name: "Vault Deposit", net_4_desc: "Fixed & flexible term vault yield management",
-      net_5_name: "Ecosystem Rewards", net_5_desc: "Node contribution & community incentives",
-      net_6_name: "LP Staking", net_6_desc: "Liquidity provision & fee distribution",
-      net_7_name: "DEX Swap", net_7_desc: "Low-slippage on-chain token swap",
-      net_8_name: "Pi Ledger Sync", net_8_desc: "Real-time ledger balance & tx reconciliation",
-      net_9_name: "AGI Risk Core", net_9_desc: "Anomaly detection & portfolio protection",
-      net_10_name: "Mainnet Bridge", net_10_desc: "Global mainnet connectivity & health check",
-      rate_btn: "View Term Interest Rates",
-      rate_30d: "30-Day Lock",
-      rate_90d: "90-Day Lock",
-      rate_180d: "180-Day Lock",
-      rate_365d: "365-Day Lock",
-      whitepaper_btn: "View HKWB Whitepaper (100 Statements)",
-      whitepaper_search_ph: "Search whitepaper statements (e.g. UBI, Pi, security)...",
-      faq_btn: "View Frequently Asked Questions (FAQ 20)",
-      faq_search_ph: "Search FAQ (e.g. wallet, yield, KYC)..."
+    const KO_DICT = {
+      hero: "인류와 기술이 공존하는 차세대 디지털 금융",
+      coreTitle: "5대 핵심 규정 & 정책",
+      hubTitle: "9대 글로벌 에코시스템 허브",
+      dashTitle: "개인 자산 대시보드",
+      piHold: "파이코인 연동 잔고",
+      accInt: "실시간 누적이자",
+      tenTitle: "10대 분산 연동망",
+      ratesTitle: "기간별 이율",
+      supportTitle: "ASI 컨설팅 & 고객센터 삐니",
+      asiTitle: "🤖 ASI 컨설팅 · 삐니",
+      asiSub: "ASI 컨설팅을 이용하시고 자산 운용 안내를 받아보세요.",
+      chatPlaceholder: "ASI 컨설팅 · 삐니에게 문의",
+      send: "전송",
+      mediaTitle: "📺 유튜브 & 틱톡",
+      mediaSub: "ASI 컨설팅 안내 · 글로벌 채널",
+      home: "홈",
+      rate: "이율",
+      bank: "은행",
+      glasses: "안경폰",
+      openLink: "바로 이동",
+      close: "닫기",
+      ubiRewardLine: "이자 외 UBI 보상으로 파이가 늘어납니다.",
+      layer1Title: "1겹 · {title} — 조건 설정",
+      layer2Title: "2겹 · 반영 내역 확인",
+      layer3Title: "3겹 · 즉시 실행",
+      depLayer1: "1겹 · {title} — 수량 & 기간별 이율 선택",
+      depLayer2: "2겹 · 만기 이자 & 중도 해지(2% 적용) 계산",
+      depLayer3: "3겹 · 예치 실행 / 중도 해지(2%) 실행",
+      depStartBtn: "예치 실행",
+      depEarlyBtn: "중도 해지 (2% 적용)",
+      depCurrentLog: "현재 예치 원금: {principal} π ({term})",
+      depCalcText: "선택 기간: {term}\n만기 예상 이자(기준): +{est} π\n중도 해지 시(2% 적용): +{early} π (총 수령 {total} π)",
+      depDoneLog: "예치 완료: {amt} π ({term}) · 총 예치금 {total} π",
+      depEarlyDoneLog: "중도 해지(2% 적용) 완료: 원금 {principal} π + 2% 이자 {yieldAmt} π = {returned} π 반환",
+      statusConnected: "상태: 연결됨",
+      statusDisconnected: "상태: 미연결",
+      walletConnectedMsg: "지갑이 연결되었습니다.",
+      walletDisconnectedMsg: "지갑이 해제되었습니다.",
+      piLedgerText: "현재 연동 잔고: {hold} π · 누적이자: +{acc} π",
+      piSyncedMsg: "메인넷 동기화 완료: {hold} π",
+      runActionBtn: "{name} 실행",
+      waitingMsg: "대기 중",
+      addrMemoPlaceholder: "지갑주소 / 메모",
+      spentDoneMsg: "{name} {amt} π 실행 완료 · 잔고 {hold} π",
+      rewardDoneMsg: "{name} +{amt} π 지급 완료 · 총 잔고 {hold} π",
+      chatGreeting: "삐니: ASI 컨설팅을 이용해 보세요. 무엇을 도와드릴까요?",
+      chatReply: "삐니: ASI 컨설팅 안내 · 잔고 {hold} π · 누적이자 +{acc} π",
+      bankModalTitle: "HK-BANK (ljw2358.github.io/HK-BANK)",
+      bankModalBody: "무점포 인터넷 은행 · 송금·입금·출금·예치·적금·대출·신용조회",
+      glassesModalTitle: "HK-NEXUS (ljw2358.github.io/HK-NEXUS)",
+      glassesModalBody: "30g 이하·36시간 배터리·단독 구동 안경폰",
+      p6m: "6개월",
+      p1y: "1년",
+      p2y: "2년",
+      p3y: "3년",
+      n1: "지갑연결", n1t: "연동·인증",
+      n2: "송금", n2t: "주소·전송",
+      n3: "결제", n3t: "수단·승인",
+      n4: "예치", n4t: "기간이율·중도2%",
+      n5: "보상", n5t: "활동·수령",
+      n6: "기본소득", n6t: "UBI·수령",
+      n7: "스왑", n7t: "자산·교환",
+      n8: "DEX 스왑", n8t: "풀·체결",
+      n9: "LP 스테이킹", n9t: "풀수량·수익",
+      n10: "PI 수량", n10t: "원장·동기화",
+      c1t: "1. 백서 100선",
+      c1b: "• HKWB 분산 금융 구조 및 10대 연동망\n• 순이익 배분: UBI · 경영비 · HK 사회재단\n• 구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+      c2t: "2. FAQ 20선",
+      c2b: "• 둘러보기 및 KYC/KYB 인증 안내\n• 기간별 이율(6개월 4~7%, 1년 6~10%, 2년 8~17%, 3년 10~18%) 및 중도 해지 2% 규칙\n• 10대 연동망 실제 이용법",
+      c3t: "3. 3대 POLICIES",
+      c3b: "• AML(자금세탁방지) · KYC(신원확인) · 다중서명 철통보안",
+      c4t: "4. 21개국 디지털 자산법",
+      c4b: "• 주요 21개국 디지털 자산 규제 기준 준수",
+      c5t: "5. FATF 트래블룰 & 제재 검증",
+      c5b: "• 송·수신 검증 및 글로벌 제재 리스트 대조",
+      h1t: "1. 로봇: HK-ROBOT", h1b: "• 휴머노이드·산업·서비스 로봇 연계",
+      h2t: "2. 스마트 글래스: HK-NEXUS", h2b: "• 30g 이하·36시간 배터리·단독 구동 안경폰\n• 다초점/변색 렌즈·1인칭/3인칭 촬영·피로 체크·SK·KT·LG A/S",
+      h3t: "3. 도심항공교통: HK-UAM", h3b: "• 도심 항공 모빌리티 및 버티포트 연계",
+      h4t: "4. 인공태양: HK-FUSION", h4b: "• 핵융합 청정 에너지 연구·전력 연계",
+      h5t: "5. 퀀텀바이오: HK-QUANTUMBIO", h5b: "• 양자 기반 바이오·헬스케어 연구",
+      h6t: "6. 우주모빌리티: HK-SPACE", h6b: "• 우주·궤도 수송 및 위성 모빌리티",
+      h7t: "7. 부품뱅크: HK-PARTSBANK", h7b: "• 로봇·안경폰·모빌리티 핵심 부품 공급망",
+      h8t: "8. 국방기술: HK-DEFENCE-HUB", h8b: "• 무인·센서·보안 방산 기술 허브",
+      h9t: "9. T165 초특급 랜드마크 허브", h9b: "• 165층 랜드마크 허브 · 구호단체 우선 입주"
     };
 
-    const OVERRIDES = {
-      ko: {
-        page_title: "HKWB — 인류와 기술이 공존하는 차세대 디지털 금융 혁신",
-        slogan: "인류와 기술이 공존하는 차세대 디지털 금융 혁신 — HKWB",
-        ref_badge: "글로벌 분산 금융 코어",
-        dashboard_title: "개인 자산 대시보드",
-        stat_holding_label: "보유 자산 (Pi Ledger 연동)",
-        stat_holding_sub: "메인넷 원장 동기화 상태: 정상",
-        stat_interest_label: "실시간 누적 이자",
-        stat_interest_sub: "초당 복리 엔진 가동 중",
-        stat_est_label: "예상 총 자산 가치",
-        stat_est_sub: "기준 환율 및 유동성 풀 반영",
-        networks_title: "10대 분산 연동망",
-        net_1_name: "지갑 연결", net_1_desc: "멀티체인 지갑 인증 및 키 검증",
-        net_2_name: "즉시 전송", net_2_desc: "초고속 크로스보더 자산 이동",
-        net_3_name: "글로벌 결제", net_3_desc: "가맹점 실시간 정산 및 결제 게이트웨이",
-        net_4_name: "금고 예치", net_4_desc: "기간별 고정·변동 수익률 금고 운용",
-        net_5_name: "생태계 리워드", net_5_desc: "노드 기여 및 커뮤니티 활동 보상",
-        net_6_name: "LP 스테이킹", net_6_desc: "유동성 풀 공급 및 수수료 분배",
-        net_7_name: "DEX 스왑", net_7_desc: "슬리피지 최소화 온체인 자산 교환",
-        net_8_name: "Pi 원장 동기화", net_8_desc: "실시간 원장 잔액 및 트랜잭션 대조",
-        net_9_name: "AGI 리스크 코어", net_9_desc: "이상 거래 탐지 및 포트폴리오 보호",
-        net_10_name: "메인넷 브리지", net_10_desc: "글로벌 메인넷 연동 및 상태 점검",
-        rate_btn: "기간별 이율 안내 보기",
-        rate_30d: "30일 예치",
-        rate_90d: "90일 예치",
-        rate_180d: "180일 예치",
-        rate_365d: "365일 예치",
-        whitepaper_btn: "HKWB 백서 100문장 보기",
-        whitepaper_search_ph: "백서 문장 검색 (예: UBI, 파이코인, 보안, 유동성)...",
-        faq_btn: "HKWB 자주 묻는 질문 (FAQ 20선) 보기",
-        faq_search_ph: "FAQ 검색 (예: 지갑, 이자, KYC, 추천인)..."
-      },
-      zh: {
-        page_title: "HKWB — 人机共生的下一代数字金融创新",
-        slogan: "人类与技术共生的下一代数字金融创新 — HKWB",
-        ref_badge: "全球分布式金融核心",
-        dashboard_title: "个人资产仪表盘",
-        stat_holding_label: "持有资产 (Pi 账本同步)",
-        stat_holding_sub: "主网账本同步状态：正常",
-        stat_interest_label: "实时累计利息",
-        stat_interest_sub: "每秒复利引擎运行中",
-        stat_est_label: "预估总资产价值",
-        stat_est_sub: "已反映参考汇率与流动性池",
-        networks_title: "十大分布式联动网络",
-        net_1_name: "钱包连接", net_1_desc: "多链钱包认证与密钥校验",
-        net_2_name: "极速转账", net_2_desc: "超高速跨境资产划转",
-        net_3_name: "全球支付", net_3_desc: "商户实时清算与支付网关",
-        net_4_name: "金库存款", net_4_desc: "多期限固定与浮动收益金库",
-        net_5_name: "生态奖励", net_5_desc: "节点贡献与社区激励",
-        net_6_name: "LP 质押", net_6_desc: "提供流动性并分配手续费",
-        net_7_name: "DEX 兑换", net_7_desc: "低滑点链上资产互换",
-        net_8_name: "Pi 账本同步", net_8_desc: "实时账本余额与交易核对",
-        net_9_name: "AGI 风控核心", net_9_desc: "异常交易识别与组合防护",
-        net_10_name: "主网跨链桥", net_10_desc: "全球主网连接与状态巡检",
-        rate_btn: "查看各期限利率",
-        rate_30d: "30天锁仓",
-        rate_90d: "90天锁仓",
-        rate_180d: "180天锁仓",
-        rate_365d: "365天锁仓",
-        whitepaper_btn: "查看 HKWB 白皮书（100 句）",
-        whitepaper_search_ph: "搜索白皮书语句...",
-        faq_btn: "查看常见问题（FAQ 20 问）",
-        faq_search_ph: "搜索常见问题..."
-      },
+    const EN_DICT = {
+      hero: "Next-Gen Digital Finance Where Humanity & Tech Coexist",
+      coreTitle: "5 Core Rules & Policies",
+      hubTitle: "9 Global Ecosystem Hubs",
+      dashTitle: "Personal Asset Dashboard",
+      piHold: "Pi Coin Linked Balance",
+      accInt: "Real-Time Accrued Interest",
+      tenTitle: "10-Node Distributed Interconnect",
+      ratesTitle: "Term Interest Rates",
+      supportTitle: "ASI Consulting & Bbi-ni",
+      asiTitle: "🤖 ASI Consulting · Bbi-ni",
+      asiSub: "Use ASI consulting for guided asset management.",
+      chatPlaceholder: "Ask ASI Consulting · Bbi-ni",
+      send: "Send",
+      mediaTitle: "📺 YouTube & TikTok",
+      mediaSub: "ASI Consulting · Global Channels",
+      home: "Home",
+      rate: "Rates",
+      bank: "Bank",
+      glasses: "Glasses",
+      openLink: "Open",
+      close: "Close",
+      ubiRewardLine: "Pi increases through UBI rewards in addition to interest.",
+      layer1Title: "Layer 1 · {title} — Set Parameters",
+      layer2Title: "Layer 2 · Review Summary",
+      layer3Title: "Layer 3 · Execute Now",
+      depLayer1: "Layer 1 · {title} — Amount & Term Rate",
+      depLayer2: "Layer 2 · Maturity Yield & 2% Early Exit",
+      depLayer3: "Layer 3 · Deposit / Early Exit (2%)",
+      depStartBtn: "Execute Deposit",
+      depEarlyBtn: "Early Exit (2% Applied)",
+      depCurrentLog: "Active Principal: {principal} π ({term})",
+      depCalcText: "Term: {term}\nEst. Maturity Interest: +{est} π\nEarly Exit (2%): +{early} π (Total {total} π)",
+      depDoneLog: "Deposited: {amt} π ({term}) · Total Deposit {total} π",
+      depEarlyDoneLog: "Early Exit (2%) Complete: Principal {principal} π + 2% Yield {yieldAmt} π = {returned} π",
+      statusConnected: "Status: Connected",
+      statusDisconnected: "Status: Disconnected",
+      walletConnectedMsg: "Wallet connected.",
+      walletDisconnectedMsg: "Wallet disconnected.",
+      piLedgerText: "Linked Balance: {hold} π · Accrued Interest: +{acc} π",
+      piSyncedMsg: "Mainnet synced: {hold} π",
+      runActionBtn: "Run {name}",
+      waitingMsg: "Standing by",
+      addrMemoPlaceholder: "Wallet Address / Memo",
+      spentDoneMsg: "{name} {amt} π completed · Balance {hold} π",
+      rewardDoneMsg: "{name} +{amt} π credited · Balance {hold} π",
+      chatGreeting: "Bbi-ni: Welcome to ASI Consulting. How can I help?",
+      chatReply: "Bbi-ni: ASI Consulting · Balance {hold} π · Accrued +{acc} π",
+      bankModalTitle: "HK-BANK (ljw2358.github.io/HK-BANK)",
+      bankModalBody: "Branchless Internet Bank · Transfer, Deposit, Withdraw, Savings, Loan, Credit Check",
+      glassesModalTitle: "HK-NEXUS (ljw2358.github.io/HK-NEXUS)",
+      glassesModalBody: "Under 30g · 36h Battery · Standalone Smart Glasses Phone",
+      p6m: "6 Months",
+      p1y: "1 Year",
+      p2y: "2 Years",
+      p3y: "3 Years",
+      n1: "Wallet Link", n1t: "Link·Auth",
+      n2: "Transfer", n2t: "Addr·Send",
+      n3: "Payment", n3t: "Pay·Approve",
+      n4: "Vault Deposit", n4t: "Term·2% Exit",
+      n5: "Rewards", n5t: "Activity·Claim",
+      n6: "Basic Income", n6t: "UBI·Claim",
+      n7: "Swap", n7t: "Asset·Trade",
+      n8: "DEX Swap", n8t: "Pool·Settle",
+      n9: "LP Staking", n9t: "Pool·Yield",
+      n10: "Pi Ledger", n10t: "Ledger·Sync",
+      c1t: "1. Whitepaper 100",
+      c1b: "• HKWB decentralized finance & 10-node network\n• Net profit: UBI · Operations · HK Social Foundation\n• Relief partners: MSF · Save the Children · UNHCR",
+      c2t: "2. FAQ 20",
+      c2b: "• Preview mode & KYC/KYB verification guide\n• Term rates (6m 4~7%, 1y 6~10%, 2y 8~17%, 3y 10~18%) & 2% early exit\n• Practical guide to all 10 nodes",
+      c3t: "3. 3 Core Policies",
+      c3b: "• AML · KYC · Multi-Sig high-grade security",
+      c4t: "4. 21-Nation Digital Asset Laws",
+      c4b: "• Compliance with digital asset rules across 21 nations",
+      c5t: "5. FATF Travel Rule & Sanctions",
+      c5b: "• Transfer verification & global sanctions screening",
+      h1t: "1. Robotics: HK-ROBOT", h1b: "• Humanoid, industrial & service robotics link",
+      h2t: "2. Smart Glasses: HK-NEXUS", h2b: "• Under 30g · 36h battery · Standalone glasses phone\n• Multifocal/photochromic lenses · 1st/3rd-person video · Fatigue check · Carrier A/S",
+      h3t: "3. Urban Air Mobility: HK-UAM", h3b: "• Urban air mobility & vertiport integration",
+      h4t: "4. Fusion Energy: HK-FUSION", h4b: "• Artificial sun fusion research & power link",
+      h5t: "5. Quantum Bio: HK-QUANTUMBIO", h5b: "• Quantum-enabled bio & healthcare research",
+      h6t: "6. Space Mobility: HK-SPACE", h6b: "• Orbital transport & satellite mobility",
+      h7t: "7. Parts Bank: HK-PARTSBANK", h7b: "• Core supply chain for robotics, glasses & mobility",
+      h8t: "8. Defence Tech: HK-DEFENCE-HUB", h8b: "• Unmanned, sensor & security defence hub",
+      h9t: "9. T165 Landmark Hub", h9b: "• 165-story landmark hub · Priority for relief orgs"
+    };
+
+    const CUSTOM_LANGS = {
+      ko: KO_DICT,
+      en: EN_DICT,
       ja: {
-        page_title: "HKWB — 人類と技術が共存する次世代デジタル金融革新",
-        slogan: "人類と技術が共存する次世代デジタル金融革新 — HKWB",
-        ref_badge: "グローバル分散金融コア",
-        dashboard_title: "個人資産ダッシュボード",
-        stat_holding_label: "保有資産 (Pi 台帳連携)",
-        stat_holding_sub: "メインネット台帳同期：正常",
-        stat_interest_label: "リアルタイム累計利息",
-        stat_interest_sub: "秒単位の複利エンジン稼働中",
-        stat_est_label: "推定総資産価値",
-        stat_est_sub: "基準レートと流動性プールを反映",
-        networks_title: "10大分散連動ネットワーク",
-        net_1_name: "ウォレット接続", net_1_desc: "マルチチェーン認証と鍵検証",
-        net_2_name: "即時送金", net_2_desc: "高速クロスボーダー資産移動",
-        net_3_name: "グローバル決済", net_3_desc: "加盟店リアルタイム精算ゲートウェイ",
-        net_4_name: "ボールト預入", net_4_desc: "期間別の固定・変動利回り運用",
-        net_5_name: "エコシステム報酬", net_5_desc: "ノード貢献とコミュニティ報酬",
-        net_6_name: "LP ステーキング", net_6_desc: "流動性提供と手数料分配",
-        net_7_name: "DEX スワップ", net_7_desc: "低スリッページのオンチェーン交換",
-        net_8_name: "Pi 台帳同期", net_8_desc: "台帳残高と取引のリアルタイム照合",
-        net_9_name: "AGI リスクコア", net_9_desc: "異常検知とポートフォリオ保護",
-        net_10_name: "メインネットブリッジ", net_10_desc: "グローバル接続と稼働確認",
-        rate_btn: "期間別金利を見る",
-        rate_30d: "30日預入",
-        rate_90d: "90日預入",
-        rate_180d: "180日預入",
-        rate_365d: "365日預入",
-        whitepaper_btn: "HKWB ホワイトペーパー（100文）を見る",
-        whitepaper_search_ph: "ホワイトペーパーを検索...",
-        faq_btn: "よくある質問（FAQ 20選）を見る",
-        faq_search_ph: "FAQを検索..."
+        hero: "人類と技術が共存する次世代デジタル金融",
+        coreTitle: "5大コア規定・ポリシー",
+        hubTitle: "9大グローバル・エコシステムハブ",
+        dashTitle: "個人資産ダッシュボード",
+        piHold: "Pi 連動残高",
+        accInt: "リアルタイム累計利息",
+        tenTitle: "10大分散連動ネットワーク",
+        ratesTitle: "期間別金利",
+        supportTitle: "ASI コンサルティング & ピーニ",
+        asiTitle: "🤖 ASI コンサルティング · ピーニ",
+        asiSub: "ASI コンサルティングをご利用ください。",
+        chatPlaceholder: "ASI コンサルティング・ピーニに質問",
+        send: "送信",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI コンサルティング・公式チャンネル",
+        home: "ホーム", rate: "金利", bank: "銀行", glasses: "グラスフォン",
+        openLink: "開く", close: "閉じる",
+        ubiRewardLine: "利息に加えてUBI報酬でもPiが増えます。",
+        p6m: "6ヶ月", p1y: "1年", p2y: "2年", p3y: "3年",
+        n1: "ウォレット連携", n1t: "連携・認証", n2: "送金", n2t: "宛先・送信",
+        n3: "決済", n3t: "手段・承認", n4: "預け入れ", n4t: "期間・途中2%",
+        n5: "報酬", n5t: "活動・受取", n6: "ベーシックインカム", n6t: "UBI・受取",
+        n7: "スワップ", n7t: "資産・交換", n8: "DEXスワップ", n8t: "プール・約定",
+        n9: "LPステーキング", n9t: "プール・収益", n10: "Pi数量", n10t: "台帳・同期",
+        chatGreeting: "ピーニ: ASIコンサルティングへようこそ。ご用件は何ですか？",
+        chatReply: "ピーニ: ASIコンサルティング · 残高 {hold} π · 累計利息 +{acc} π"
       },
-      vi: {
-        page_title: "HKWB — Đổi mới tài chính số thế hệ mới",
-        slogan: "Đổi mới tài chính số thế hệ mới nơi con người và công nghệ cùng phát triển — HKWB",
-        ref_badge: "Lõi tài chính phân tán toàn cầu",
-        dashboard_title: "Bảng điều khiển tài sản cá nhân",
-        stat_holding_label: "Số dư nắm giữ (Đồng bộ Pi Ledger)",
-        stat_holding_sub: "Trạng thái đồng bộ sổ cái Mainnet: Ổn định",
-        stat_interest_label: "Lãi tích lũy theo thời gian thực",
-        stat_interest_sub: "Động cơ lãi kép theo giây đang hoạt động",
-        stat_est_label: "Tổng giá trị tài sản ước tính",
-        stat_est_sub: "Phản ánh tỷ giá tham chiếu & pool thanh khoản",
-        networks_title: "10 Mạng lưới liên kết phân tán",
-        net_1_name: "Kết nối ví", net_1_desc: "Xác thực ví đa chuỗi & kiểm tra khóa",
-        net_2_name: "Chuyển nhanh", net_2_desc: "Chuyển tài sản xuyên biên giới siêu tốc",
-        net_3_name: "Thanh toán toàn cầu", net_3_desc: "Cổng thanh toán & đối soát thời gian thực",
-        net_4_name: "Gửi Vault", net_4_desc: "Quản lý lãi suất kỳ hạn cố định & linh hoạt",
-        net_5_name: "Phần thưởng hệ sinh thái", net_5_desc: "Thưởng đóng góp node & cộng đồng",
-        net_6_name: "Staking LP", net_6_desc: "Cung cấp thanh khoản & chia sẻ phí",
-        net_7_name: "Hoán đổi DEX", net_7_desc: "Đổi token on-chain giảm trượt giá",
-        net_8_name: "Đồng bộ Pi Ledger", net_8_desc: "Đối soát số dư & giao dịch tức thì",
-        net_9_name: "Lõi rủi ro AGI", net_9_desc: "Phát hiện bất thường & bảo vệ danh mục",
-        net_10_name: "Cầu nối Mainnet", net_10_desc: "Kết nối mainnet toàn cầu & kiểm tra trạng thái",
-        rate_btn: "Xem lãi suất theo kỳ hạn",
-        rate_30d: "Kỳ hạn 30 ngày",
-        rate_90d: "Kỳ hạn 90 ngày",
-        rate_180d: "Kỳ hạn 180 ngày",
-        rate_365d: "Kỳ hạn 365 ngày",
-        whitepaper_btn: "Xem Sách trắng HKWB (100 câu)",
-        whitepaper_search_ph: "Tìm kiếm trong sách trắng...",
-        faq_btn: "Xem Câu hỏi thường gặp (FAQ 20)",
-        faq_search_ph: "Tìm kiếm FAQ..."
+      "zh-CN": {
+        hero: "人类与科技共存的新一代数字金融",
+        coreTitle: "5大核心规定与政策",
+        hubTitle: "9大全球生态系统枢纽",
+        dashTitle: "个人资产仪表板",
+        piHold: "Pi 联动余额",
+        accInt: "实时累计利息",
+        tenTitle: "十大分布式联动网络",
+        ratesTitle: "期限利率",
+        supportTitle: "ASI 咨询 & 哔妮",
+        asiTitle: "🤖 ASI 咨询 · 哔妮",
+        asiSub: "欢迎使用 ASI 咨询获取资产配置指导。",
+        chatPlaceholder: "向 ASI 咨询 · 哔妮提问",
+        send: "发送",
+        mediaTitle: "📺 YouTube 与 TikTok",
+        mediaSub: "ASI 咨询 · 全球频道",
+        home: "首页", rate: "利率", bank: "银行", glasses: "眼镜手机",
+        openLink: "打开", close: "关闭",
+        ubiRewardLine: "除利息外，UBI 奖励也会增加您的 Pi。",
+        p6m: "6个月", p1y: "1年", p2y: "2年", p3y: "3年",
+        n1: "钱包连接", n1t: "连接·认证", n2: "转账", n2t: "地址·发送",
+        n3: "支付", n3t: "方式·确认", n4: "存入", n4t: "期限·提前2%",
+        n5: "奖励", n5t: "活动·领取", n6: "基本收入", n6t: "UBI·领取",
+        n7: "兑换", n7t: "资产·兑换", n8: "DEX兑换", n8t: "池·成交",
+        n9: "LP质押", n9t: "池·收益", n10: "Pi数量", n10t: "账本·同步",
+        chatGreeting: "哔妮：欢迎使用 ASI 咨询，请问有什么可以帮您？",
+        chatReply: "哔妮：ASI 咨询 · 余额 {hold} π · 累计利息 +{acc} π"
       },
-      id: {
-        page_title: "HKWB — Inovasi Keuangan Digital Generasi Baru",
-        slogan: "Inovasi Keuangan Digital Generasi Baru tempat Manusia & Teknologi Berdampingan — HKWB",
-        ref_badge: "Inti Keuangan Terdistribusi Global",
-        dashboard_title: "Dasbor Aset Pribadi",
-        stat_holding_label: "Jumlah Kepemilikan (Sinkron Pi Ledger)",
-        stat_holding_sub: "Status sinkronisasi ledger Mainnet: Normal",
-        stat_interest_label: "Bunga Terakumulasi Real-Time",
-        stat_interest_sub: "Mesin bunga majemuk per detik aktif",
-        stat_est_label: "Estimasi Total Nilai Aset",
-        stat_est_sub: "Mencerminkan kurs acuan & pool likuiditas",
-        networks_title: "10 Jaringan Terdistribusi",
-        net_1_name: "Hubungkan Dompet", net_1_desc: "Autentikasi dompet multi-chain & verifikasi kunci",
-        net_2_name: "Transfer Instan", net_2_desc: "Pemindahan aset lintas batas berkecepatan tinggi",
-        net_3_name: "Pembayaran Global", net_3_desc: "Gateway penyelesaian pedagang real-time",
-        net_4_name: "Deposit Vault", net_4_desc: "Vault imbal hasil tetap & fleksibel",
-        net_5_name: "Hadiah Ekosistem", net_5_desc: "Insentif kontribusi node & komunitas",
-        net_6_name: "Staking LP", net_6_desc: "Penyediaan likuiditas & pembagian biaya",
-        net_7_name: "Swap DEX", net_7_desc: "Tukar token on-chain dengan slippage minim",
-        net_8_name: "Sinkron Pi Ledger", net_8_desc: "Rekonsiliasi saldo & transaksi real-time",
-        net_9_name: "Inti Risiko AGI", net_9_desc: "Deteksi anomali & perlindungan portofolio",
-        net_10_name: "Bridge Mainnet", net_10_desc: "Konektivitas mainnet global & cek status",
-        rate_btn: "Lihat Suku Bunga per Tenor",
-        rate_30d: "Tenor 30 Hari",
-        rate_90d: "Tenor 90 Hari",
-        rate_180d: "Tenor 180 Hari",
-        rate_365d: "Tenor 365 Hari",
-        whitepaper_btn: "Lihat Whitepaper HKWB (100 Kalimat)",
-        whitepaper_search_ph: "Cari kalimat whitepaper...",
-        faq_btn: "Lihat FAQ (20 Pertanyaan)",
-        faq_search_ph: "Cari FAQ..."
+      "zh-TW": {
+        hero: "人類與科技共存的新一代數位金融",
+        coreTitle: "5大核心規定與政策",
+        hubTitle: "9大全球生態系統樞紐",
+        dashTitle: "個人資產儀表板",
+        piHold: "Pi 連動餘額",
+        accInt: "即時累計利息",
+        tenTitle: "十大分散式連動網路",
+        ratesTitle: "期限利率",
+        supportTitle: "ASI 諮詢 & 嗶妮",
+        asiTitle: "🤖 ASI 諮詢 · 嗶妮",
+        asiSub: "歡迎使用 ASI 諮詢獲取資產配置建議。",
+        chatPlaceholder: "向 ASI 諮詢 · 嗶妮提問",
+        send: "送出",
+        mediaTitle: "📺 YouTube 與 TikTok",
+        mediaSub: "ASI 諮詢 · 全球頻道",
+        home: "首頁", rate: "利率", bank: "銀行", glasses: "眼鏡手機",
+        openLink: "前往", close: "關閉",
+        ubiRewardLine: "除利息外，UBI 獎勵也會讓 Pi 增加。",
+        p6m: "6個月", p1y: "1年", p2y: "2年", p3y: "3年",
+        n1: "錢包連接", n1t: "連接·認證", n2: "轉帳", n2t: "地址·發送",
+        n3: "支付", n3t: "方式·確認", n4: "存入", n4t: "期限·提前2%",
+        n5: "獎勵", n5t: "活動·領取", n6: "基本收入", n6t: "UBI·領取",
+        n7: "兌換", n7t: "資產·兌換", n8: "DEX兌換", n8t: "池·成交",
+        n9: "LP質押", n9t: "池·收益", n10: "Pi數量", n10t: "帳本·同步",
+        chatGreeting: "嗶妮：歡迎使用 ASI 諮詢，請問有什麼可以協助您？",
+        chatReply: "嗶妮：ASI 諮詢 · 餘額 {hold} π · 累計利息 +{acc} π"
       },
       es: {
-        page_title: "HKWB — Innovación financiera digital de próxima generación",
-        slogan: "Innovación financiera digital donde humanidad y tecnología conviven — HKWB",
-        ref_badge: "Núcleo financiero distribuido global",
-        dashboard_title: "Panel de activos personales",
-        stat_holding_label: "Saldo actual (Sincronizado con Pi Ledger)",
-        stat_holding_sub: "Estado de sincronización Mainnet: Activo",
-        stat_interest_label: "Interés acumulado en tiempo real",
-        stat_interest_sub: "Motor de interés compuesto por segundo activo",
-        stat_est_label: "Valor total estimado de activos",
-        stat_est_sub: "Refleja tipo de cambio y pools de liquidez",
-        networks_title: "10 Redes distribuidas",
-        net_1_name: "Conectar billetera", net_1_desc: "Autenticación multicadena y validación de claves",
-        net_2_name: "Transferencia rápida", net_2_desc: "Movimiento transfronterizo de alta velocidad",
-        net_3_name: "Pago global", net_3_desc: "Liquidación en tiempo real para comercios",
-        net_4_name: "Depósito en bóveda", net_4_desc: "Rendimiento a plazo fijo y flexible",
-        net_5_name: "Recompensas del ecosistema", net_5_desc: "Incentivos por nodos y comunidad",
-        net_6_name: "Staking LP", net_6_desc: "Provisión de liquidez y reparto de comisiones",
-        net_7_name: "Swap DEX", net_7_desc: "Intercambio on-chain con bajo deslizamiento",
-        net_8_name: "Sincronía Pi Ledger", net_8_desc: "Conciliación de saldo y tx en vivo",
-        net_9_name: "Núcleo de riesgo AGI", net_9_desc: "Detección de anomalías y protección de cartera",
-        net_10_name: "Puente Mainnet", net_10_desc: "Conectividad mainnet global y diagnóstico",
-        rate_btn: "Ver tasas de interés por plazo",
-        rate_30d: "Plazo de 30 días",
-        rate_90d: "Plazo de 90 días",
-        rate_180d: "Plazo de 180 días",
-        rate_365d: "Plazo de 365 días",
-        whitepaper_btn: "Ver Whitepaper HKWB (100 frases)",
-        whitepaper_search_ph: "Buscar en el whitepaper...",
-        faq_btn: "Ver preguntas frecuentes (FAQ 20)",
-        faq_search_ph: "Buscar en FAQ..."
-      },
-      tl: {
-        page_title: "HKWB — Makabagong Digital na Pinansyal na Inobasyon",
-        slogan: "Makabagong Digital na Pinansyal na Inobasyon kung saan nagsasama ang tao at teknolohiya — HKWB",
-        ref_badge: "Pandaigdigang Distributed Finance Core",
-        dashboard_title: "Personal na Asset Dashboard",
-        stat_holding_label: "Hawakang Halaga (Pi Ledger Sync)",
-        stat_holding_sub: "Status ng sync sa Mainnet ledger: Maayos",
-        stat_interest_label: "Real-Time na Naipong Interes",
-        stat_interest_sub: "Aktibo ang compounding engine bawat segundo",
-        stat_est_label: "Tinantyang Kabuuang Halaga ng Asset",
-        stat_est_sub: "Batay sa reference FX at liquidity pools",
-        networks_title: "10 Distributed Networks",
-        net_1_name: "Wallet Connect", net_1_desc: "Multi-chain wallet auth at key check",
-        net_2_name: "Mabilis na Transfer", net_2_desc: "Mabilis na paglipat ng pondo sa ibang bansa",
-        net_3_name: "Global na Bayad", net_3_desc: "Real-time merchant settlement gateway",
-        net_4_name: "Vault Deposit", net_4_desc: "Fixed at flexible term vault yield",
-        net_5_name: "Ecosystem Rewards", net_5_desc: "Gantimpala sa node at komunidad",
-        net_6_name: "LP Staking", net_6_desc: "Pagbibigay ng liquidity at hatian sa fee",
-        net_7_name: "DEX Swap", net_7_desc: "On-chain token swap na may mababang slippage",
-        net_8_name: "Pi Ledger Sync", net_8_desc: "Real-time na pagtugma ng balanse at tx",
-        net_9_name: "AGI Risk Core", net_9_desc: "Pagtukoy ng anomalya at proteksyon sa portfolio",
-        net_10_name: "Mainnet Bridge", net_10_desc: "Koneksyon sa global mainnet at status check",
-        rate_btn: "Tingnan ang Interes ayon sa Tagal",
-        rate_30d: "30-Araw na Lock",
-        rate_90d: "90-Araw na Lock",
-        rate_180d: "180-Araw na Lock",
-        rate_365d: "365-Araw na Lock",
-        whitepaper_btn: "Tingnan ang HKWB Whitepaper (100 Pangungusap)",
-        whitepaper_search_ph: "Maghanap sa whitepaper...",
-        faq_btn: "Tingnan ang Madalas Itanong (FAQ 20)",
-        faq_search_ph: "Maghanap sa FAQ..."
+        hero: "Finanzas Digitales de Nueva Generación con Humanidad y Tecnología",
+        coreTitle: "5 Reglas y Políticas Clave",
+        hubTitle: "9 Ecosistemas Globales",
+        dashTitle: "Panel de Activos Personales",
+        piHold: "Saldo Vinculado de Pi",
+        accInt: "Interés Acumulado en Vivo",
+        tenTitle: "Red Distribuida de 10 Nodos",
+        ratesTitle: "Tasas por Plazo",
+        supportTitle: "Consultoría ASI y Bbi-ni",
+        asiTitle: "🤖 Consultoría ASI · Bbi-ni",
+        asiSub: "Utilice la consultoría ASI para su estrategia.",
+        chatPlaceholder: "Consultar a ASI · Bbi-ni",
+        send: "Enviar",
+        mediaTitle: "📺 YouTube y TikTok",
+        mediaSub: "Consultoría ASI · Canales",
+        home: "Inicio", rate: "Tasas", bank: "Banco", glasses: "Gafas",
+        openLink: "Abrir", close: "Cerrar",
+        ubiRewardLine: "Pi aumenta con recompensas UBI además de los intereses.",
+        p6m: "6 Meses", p1y: "1 Año", p2y: "2 Años", p3y: "3 Años",
+        n1: "Conectar Billetera", n2: "Transferir", n3: "Pago", n4: "Depósito",
+        n5: "Recompensas", n6: "Renta Básica", n7: "Swap", n8: "Swap DEX",
+        n9: "Staking LP", n10: "Libro Pi"
       },
       fr: {
-        page_title: "HKWB — Innovation financière numérique nouvelle génération",
-        slogan: "Innovation financière numérique où humanité et technologie coexistent — HKWB",
-        ref_badge: "Cœur financier distribué mondial",
-        dashboard_title: "Tableau de bord des actifs personnels",
-        rate_btn: "Voir les taux par durée",
-        whitepaper_btn: "Voir le Livre blanc HKWB (100 phrases)",
-        faq_btn: "Voir la FAQ (20 questions)"
+        hero: "Finance Numérique Nouvelle Génération : Humain & Technologie",
+        coreTitle: "5 Règles et Politiques",
+        hubTitle: "9 Pôles Écosystème",
+        dashTitle: "Tableau d'Actifs Personnels",
+        piHold: "Solde Pi Lié",
+        accInt: "Intérêts Cumulés en Direct",
+        tenTitle: "Réseau Distribué 10 Nœuds",
+        ratesTitle: "Taux par Durée",
+        supportTitle: "Conseil ASI & Bbi-ni",
+        asiTitle: "🤖 Conseil ASI · Bbi-ni",
+        asiSub: "Profitez du conseil ASI pour vos actifs.",
+        chatPlaceholder: "Demander à ASI · Bbi-ni",
+        send: "Envoyer",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Conseil ASI · Chaînes",
+        home: "Accueil", rate: "Taux", bank: "Banque", glasses: "Lunettes",
+        openLink: "Ouvrir", close: "Fermer",
+        ubiRewardLine: "Pi augmente grâce aux récompenses UBI en plus des intérêts.",
+        p6m: "6 Mois", p1y: "1 An", p2y: "2 Ans", p3y: "3 Ans"
       },
       de: {
-        page_title: "HKWB — Digitale Finanzinnovation der nächsten Generation",
-        slogan: "Digitale Finanzinnovation, in der Mensch und Technologie koexistieren — HKWB",
-        ref_badge: "Globaler verteilter Finanzkern",
-        dashboard_title: "Persönliches Vermögens-Dashboard",
-        rate_btn: "Laufzeitzinsen anzeigen",
-        whitepaper_btn: "HKWB-Whitepaper anzeigen (100 Sätze)",
-        faq_btn: "FAQ anzeigen (20 Fragen)"
+        hero: "Digitale Finanzinnovation der nächsten Generation",
+        coreTitle: "5 Kernregeln & Richtlinien",
+        hubTitle: "9 Globale Ökosystem-Hubs",
+        dashTitle: "Persönliches Vermögens-Dashboard",
+        piHold: "Verknüpftes Pi-Guthaben",
+        accInt: "Echtzeit-Zinsen",
+        tenTitle: "10-Knoten-Verbundnetz",
+        ratesTitle: "Laufzeitzinsen",
+        supportTitle: "ASI Beratung & Bbi-ni",
+        asiTitle: "🤖 ASI Beratung · Bbi-ni",
+        asiSub: "Nutzen Sie die ASI Beratung für Ihr Portfolio.",
+        chatPlaceholder: "ASI Beratung · Bbi-ni fragen",
+        send: "Senden",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Beratung · Kanäle",
+        home: "Start", rate: "Zinsen", bank: "Bank", glasses: "Brille",
+        openLink: "Öffnen", close: "Schließen",
+        ubiRewardLine: "Pi wächst zusätzlich zu den Zinsen durch UBI-Prämien.",
+        p6m: "6 Monate", p1y: "1 Jahr", p2y: "2 Jahre", p3y: "3 Jahre"
       },
-      ru: {
-        page_title: "HKWB — Цифровые финансовые инновации нового поколения",
-        slogan: "Цифровые финансы, где технологии и человек развиваются вместе — HKWB",
-        ref_badge: "Глобальное ядро распределённых финансов",
-        dashboard_title: "Личный дашборд активов",
-        rate_btn: "Ставки по срокам",
-        whitepaper_btn: "Белая книга HKWB (100 тезисов)",
-        faq_btn: "Частые вопросы (FAQ 20)"
-      },
-      ar: {
-        page_title: "HKWB — ابتكار مالي رقمي للجيل القادم",
-        slogan: "ابتكار مالي رقمي يجمع بين الإنسان والتقنية — HKWB",
-        ref_badge: "النواة المالية الموزعة العالمية",
-        dashboard_title: "لوحة الأصول الشخصية",
-        rate_btn: "عرض أسعار الفائدة حسب المدة",
-        whitepaper_btn: "الورقة البيضاء لـ HKWB (100 عبارة)",
-        faq_btn: "الأسئلة الشائعة (20 سؤالاً)"
-      },
-      hi: {
-        page_title: "HKWB — अगली पीढ़ी का डिजिटल वित्तीय नवाचार",
-        slogan: "जहाँ मानवता और तकनीक साथ आगे बढ़ें — HKWB",
-        ref_badge: "वैश्विक वितरित वित्त कोर",
-        dashboard_title: "व्यक्तिगत एसेट डैशबोर्ड",
-        rate_btn: "अवधि अनुसार ब्याज दरें देखें",
-        whitepaper_btn: "HKWB श्वेतपत्र देखें (100 वाक्य)",
-        faq_btn: "सामान्य प्रश्न देखें (FAQ 20)"
+      it: {
+        hero: "Finanza Digitale di Nuova Generazione tra Umanità e Tecnologia",
+        coreTitle: "5 Regole e Policy Chiave",
+        hubTitle: "9 Hub dell'Ecosistema Globale",
+        dashTitle: "Dashboard Asset Personali",
+        piHold: "Saldo Pi Collegato",
+        accInt: "Interessi Maturati in Tempo Reale",
+        tenTitle: "Rete Distribuita a 10 Nodi",
+        ratesTitle: "Tassi per Durata",
+        supportTitle: "Consulenza ASI & Bbi-ni",
+        asiTitle: "🤖 Consulenza ASI · Bbi-ni",
+        asiSub: "Utilizza la consulenza ASI per i tuoi asset.",
+        chatPlaceholder: "Chiedi ad ASI · Bbi-ni",
+        send: "Invia",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Consulenza ASI · Canali",
+        home: "Home", rate: "Tassi", bank: "Banca", glasses: "Occhiali",
+        openLink: "Apri", close: "Chiudi",
+        ubiRewardLine: "Pi cresce oltre gli interessi anche grazie ai premi UBI.",
+        p6m: "6 Mesi", p1y: "1 Anno", p2y: "2 Anni", p3y: "3 Anni"
       },
       pt: {
-        page_title: "HKWB — Inovação financeira digital da próxima geração",
-        slogan: "Inovação financeira digital onde humanidade e tecnologia coexistem — HKWB",
-        ref_badge: "Núcleo financeiro distribuído global",
-        dashboard_title: "Painel de ativos pessoais",
-        rate_btn: "Ver taxas por prazo",
-        whitepaper_btn: "Ver Whitepaper HKWB (100 frases)",
-        faq_btn: "Ver Perguntas Frequentes (FAQ 20)"
+        hero: "Finanças Digitais de Nova Geração onde Humanidade e Tecnologia Coexistem",
+        coreTitle: "5 Regras e Políticas Principais",
+        hubTitle: "9 Hubs Globais do Ecossistema",
+        dashTitle: "Painel de Ativos Pessoais",
+        piHold: "Saldo Pi Vinculado",
+        accInt: "Juros Acumulados em Tempo Real",
+        tenTitle: "Rede Distribuída de 10 Nós",
+        ratesTitle: "Taxas por Prazo",
+        supportTitle: "Consultoria ASI & Bbi-ni",
+        asiTitle: "🤖 Consultoria ASI · Bbi-ni",
+        asiSub: "Use a consultoria ASI para orientações.",
+        chatPlaceholder: "Pergunte à ASI · Bbi-ni",
+        send: "Enviar",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Consultoria ASI · Canais",
+        home: "Início", rate: "Taxas", bank: "Banco", glasses: "Óculos",
+        openLink: "Abrir", close: "Fechar",
+        ubiRewardLine: "Pi aumenta com recompensas UBI além dos juros.",
+        p6m: "6 Meses", p1y: "1 Ano", p2y: "2 Anos", p3y: "3 Anos"
+      },
+      ru: {
+        hero: "Цифровые финансы нового поколения на стыке технологий и человека",
+        coreTitle: "5 ключевых правил и политик",
+        hubTitle: "9 глобальных хабов экосистемы",
+        dashTitle: "Личный дашборд активов",
+        piHold: "Связанный баланс Pi",
+        accInt: "Накопленные проценты в реальном времени",
+        tenTitle: "Распределённая сеть из 10 узлов",
+        ratesTitle: "Ставки по срокам",
+        supportTitle: "Консалтинг ASI и Bbi-ni",
+        asiTitle: "🤖 Консалтинг ASI · Bbi-ni",
+        asiSub: "Воспользуйтесь консалтингом ASI.",
+        chatPlaceholder: "Спросить ASI · Bbi-ni",
+        send: "Отправить",
+        mediaTitle: "📺 YouTube и TikTok",
+        mediaSub: "Консалтинг ASI · Каналы",
+        home: "Главная", rate: "Ставки", bank: "Банк", glasses: "Очки",
+        openLink: "Открыть", close: "Закрыть",
+        ubiRewardLine: "Баланс Pi растёт за счёт наград UBI помимо процентов.",
+        p6m: "6 мес.", p1y: "1 год", p2y: "2 года", p3y: "3 года"
+      },
+      ar: {
+        hero: "التمويل الرقمي للجيل القادم حيث تتكامل الإنسانية والتقنية",
+        coreTitle: "5 قواعد وسياسات أساسية",
+        hubTitle: "9 مراكز نظام بيئي عالمي",
+        dashTitle: "لوحة الأصول الشخصية",
+        piHold: "رصيد Pi المرتبط",
+        accInt: "الفائدة المتراكمة الفورية",
+        tenTitle: "شبكة موزعة من 10 عقد",
+        ratesTitle: "أسعار الفائدة حسب المدة",
+        supportTitle: "استشارات ASI وبيبيني",
+        asiTitle: "🤖 استشارات ASI · بيبيني",
+        asiSub: "استفد من استشارات ASI لإدارة أصولك.",
+        chatPlaceholder: "اسأل استشارات ASI · بيبيني",
+        send: "إرسال",
+        mediaTitle: "📺 يوتيوب وتيك توك",
+        mediaSub: "استشارات ASI · القنوات",
+        home: "الرئيسية", rate: "الفائدة", bank: "البنك", glasses: "النظارات",
+        openLink: "فتح", close: "إغلاق",
+        ubiRewardLine: "يزداد رصيد Pi عبر مكافآت UBI إلى جانب الفائدة.",
+        p6m: "6 أشهر", p1y: "سنة واحدة", p2y: "سنتان", p3y: "3 سنوات"
+      },
+      hi: {
+        hero: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
+        coreTitle: "5 मुख्य नियम और नीतियाँ",
+        hubTitle: "9 वैश्विक इकोसिस्टम हब",
+        dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड",
+        piHold: "लिंक्ड Pi बैलेंस",
+        accInt: "रीयल-टाइम संचित ब्याज",
+        tenTitle: "10-नोड वितरित इंटरकनेक्ट",
+        ratesTitle: "अवधि अनुसार ब्याज दरें",
+        supportTitle: "ASI परामर्श और बीबी-नी",
+        asiTitle: "🤖 ASI परामर्श · बीबी-नी",
+        asiSub: "संपत्ति मार्गदर्शन के लिए ASI परामर्श लें।",
+        chatPlaceholder: "ASI परामर्श · बीबी-नी से पूछें",
+        send: "भेजें",
+        mediaTitle: "📺 YouTube और TikTok",
+        mediaSub: "ASI परामर्श · चैनल",
+        home: "होम", rate: "दरें", bank: "बैंक", glasses: "ग्लैसफ़ोन",
+        openLink: "खोलें", close: "बंद करें",
+        ubiRewardLine: "ब्याज के अलावा UBI रिवॉर्ड से भी Pi बढ़ता है।",
+        p6m: "6 महीने", p1y: "1 वर्ष", p2y: "2 वर्ष", p3y: "3 वर्ष"
+      },
+      bn: {
+        hero: "পরবর্তী প্রজন্মের ডিজিটাল ফাইন্যান্স যেখানে মানবতা ও প্রযুক্তি একসাথে চলে",
+        coreTitle: "৫টি মূল নীতিমালা",
+        hubTitle: "৯টি বৈশ্বিক ইকোসিস্টেম হাব",
+        dashTitle: "ব্যক্তিগত সম্পদ ড্যাশবোর্ড",
+        piHold: "সংযুক্ত Pi ব্যালেন্স",
+        accInt: "তাৎক্ষণিক সঞ্চিত সুদ",
+        tenTitle: "১০-নোড ডিস্ট্রিবিউটেড নেটওয়ার্ক",
+        ratesTitle: "মেয়াদভিত্তিক সুদের হার",
+        supportTitle: "ASI কনসাল্টিং ও বিবি-নি",
+        asiTitle: "🤖 ASI কনসাল্টিং · বিবি-নি",
+        asiSub: "সম্পদ ব্যবস্থাপনায় ASI কনসাল্টিং ব্যবহার করুন।",
+        chatPlaceholder: "ASI কনসাল্টিং · বিবি-নিকে জিজ্ঞাসা করুন",
+        send: "পাঠান",
+        mediaTitle: "📺 YouTube ও TikTok",
+        mediaSub: "ASI কনসাল্টিং · চ্যানেল",
+        home: "হোম", rate: "হার", bank: "ব্যাংক", glasses: "গ্লাসফোন",
+        openLink: "খুলুন", close: "বন্ধ করুন",
+        ubiRewardLine: "সুদের পাশাপাশি UBI পুরস্কারেও Pi বাড়ে।",
+        p6m: "৬ মাস", p1y: "১ বছর", p2y: "২ বছর", p3y: "৩ বছর"
+      },
+      pa: {
+        hero: "ਅਗਲੀ ਪੀੜ੍ਹੀ ਦਾ ਡਿਜੀਟਲ ਵਿੱਤ ਜਿੱਥੇ ਮਨੁੱਖਤਾ ਅਤੇ ਤਕਨੀਕ ਇਕੱਠੇ ਚੱਲਦੇ ਹਨ",
+        coreTitle: "5 ਮੁੱਖ ਨਿਯਮ ਅਤੇ ਨੀਤੀਆਂ",
+        hubTitle: "9 ਗਲੋਬਲ ਇਕੋਸਿਸਟਮ ਹੱਬ",
+        dashTitle: "ਨਿੱਜੀ ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ",
+        piHold: "ਜੁੜਿਆ Pi ਬਕਾਇਆ",
+        accInt: "ਲਾਈਵ ਇਕੱਠਾ ਵਿਆਜ",
+        tenTitle: "10-ਨੋਡ ਨੈੱਟਵਰਕ",
+        ratesTitle: "ਮਿਆਦ ਅਨੁਸਾਰ ਵਿਆਜ ਦਰਾਂ",
+        supportTitle: "ASI ਸਲਾਹਕਾਰ ਅਤੇ ਬੀਬੀ-ਨੀ",
+        asiTitle: "🤖 ASI ਸਲਾਹਕਾਰ · ਬੀਬੀ-ਨੀ",
+        asiSub: "ASI ਸਲਾਹਕਾਰ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰੋ।",
+        chatPlaceholder: "ASI ਸਲਾਹਕਾਰ · ਬੀਬੀ-ਨੀ ਨੂੰ ਪੁੱਛੋ",
+        send: "ਭੇਜੋ",
+        mediaTitle: "📺 YouTube ਅਤੇ TikTok",
+        mediaSub: "ASI ਸਲਾਹਕਾਰ · ਚੈਨਲ",
+        home: "ਹੋਮ", rate: "ਦਰਾਂ", bank: "ਬੈਂਕ", glasses: "ਗਲਾਸਫ਼ੋਨ",
+        openLink: "ਖੋਲ੍ਹੋ", close: "ਬੰਦ ਕਰੋ",
+        ubiRewardLine: "ਵਿਆਜ ਤੋਂ ਇਲਾਵਾ UBI ਇਨਾਮ ਨਾਲ ਵੀ Pi ਵਧਦਾ ਹੈ।",
+        p6m: "6 ਮਹੀਨੇ", p1y: "1 ਸਾਲ", p2y: "2 ਸਾਲ", p3y: "3 ਸਾਲ"
+      },
+      te: {
+        hero: "మానవత్వం మరియు సాంకేతికత కలిసి సాగే తదుపరి తరం డిజిటల్ ఫైనాన్స్",
+        coreTitle: "5 ప్రధాన నియమాలు & విధానాలు",
+        hubTitle: "9 గ్లోబల్ ఎకోసిస్టమ్ హబ్లు",
+        dashTitle: "వ్యక్తిగత ఆస్తుల డాష్బోర్డ్",
+        piHold: "లింక్ చేసిన Pi నిల్వ",
+        accInt: "రియల్-టైమ్ వడ్డీ",
+        tenTitle: "10-నోడ్ డిస్ట్రిబ్యూటెడ్ నెట్వర్క్",
+        ratesTitle: "కాలపరిమితి వడ్డీ రేట్లు",
+        supportTitle: "ASI కన్సల్టింగ్ & బిబి-ని",
+        asiTitle: "🤖 ASI కన్సల్టింగ్ · బిబి-ని",
+        asiSub: "ASI కన్సల్టింగ్ సేవలను ఉపయోగించండి.",
+        chatPlaceholder: "ASI కన్సల్టింగ్ · బిబి-నిని అడగండి",
+        send: "పంపు",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI కన్సల్టింగ్ · ఛానెల్స్",
+        home: "హోమ్", rate: "రేట్లు", bank: "బ్యాంక్", glasses: "గ్లాసెస్",
+        openLink: "తెరవండి", close: "మూసివేయండి",
+        ubiRewardLine: "వడ్డీతో పాటు UBI రివార్డుల ద్వారా కూడా Pi పెరుగుతుంది.",
+        p6m: "6 నెలలు", p1y: "1 సంవత్సరం", p2y: "2 సంవత్సరాలు", p3y: "3 సంవత్సరాలు"
+      },
+      mr: {
+        hero: "मानवता आणि तंत्रज्ञान एकत्र नांदणारे पुढील पिढीचे डिजिटल फायनान्स",
+        coreTitle: "5 प्रमुख नियम आणि धोरणे",
+        hubTitle: "9 जागतिक इकोसिस्टम हब",
+        dashTitle: "वैयक्तिक मालमत्ता डॅशबोर्ड",
+        piHold: "लिंक केलेला Pi शिल्लक",
+        accInt: "थेट जमा व्याज",
+        tenTitle: "10-नोड नेटवर्क",
+        ratesTitle: "कालावधीनुसार व्याजदर",
+        supportTitle: "ASI कन्सल्टिंग आणि बीबी-नी",
+        asiTitle: "🤖 ASI कन्सल्टिंग · बीबी-नी",
+        asiSub: "ASI कन्सल्टिंगचा लाभ घ्या.",
+        chatPlaceholder: "ASI कन्सल्टिंग · बीबी-नीला विचारा",
+        send: "पाठवा",
+        mediaTitle: "📺 YouTube आणि TikTok",
+        mediaSub: "ASI कन्सल्टिंग · चॅनेल",
+        home: "होम", rate: "व्याजदर", bank: "बँक", glasses: "चष्मा फोन",
+        openLink: "उघडा", close: "बंद करा",
+        ubiRewardLine: "व्याजाव्यतिरिक्त UBI रिवॉर्डमुळेही Pi वाढतो.",
+        p6m: "6 महिने", p1y: "1 वर्ष", p2y: "2 वर्षे", p3y: "3 वर्षे"
+      },
+      ta: {
+        hero: "மனிதநேயமும் தொழில்நுட்பமும் இணையும் அடுத்த தலைமுறை டிஜிட்டல் நிதி",
+        coreTitle: "5 முக்கிய விதிகள் & கொள்கைகள்",
+        hubTitle: "9 உலகளாவிய சுற்றுச்சூழல் மையங்கள்",
+        dashTitle: "தனிப்பட்ட சொத்து டாஷ்போர்டு",
+        piHold: "இணைக்கப்பட்ட Pi இருப்பு",
+        accInt: "நேரலை திரண்ட வட்டி",
+        tenTitle: "10-முனை விநியோகிக்கப்பட்ட பிணையம்",
+        ratesTitle: "கால அளவு வட்டி விகிதங்கள்",
+        supportTitle: "ASI ஆலோசனை & பிபி-நி",
+        asiTitle: "🤖 ASI ஆலோசனை · பிபி-நி",
+        asiSub: "ASI ஆலோசனையைப் பயன்படுத்துங்கள்.",
+        chatPlaceholder: "ASI ஆலோசனை · பிபி-நியிடம் கேளுங்கள்",
+        send: "அனுப்பு",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI ஆலோசனை · சேனல்கள்",
+        home: "முகப்பு", rate: "விகிதம்", bank: "வங்கி", glasses: "கண்ணாடி",
+        openLink: "திற", close: "மூடு",
+        ubiRewardLine: "வட்டி தவிர UBI வெகுமதிகளாலும் Pi அதிகரிக்கிறது.",
+        p6m: "6 மாதங்கள்", p1y: "1 ஆண்டு", p2y: "2 ஆண்டுகள்", p3y: "3 ஆண்டுகள்"
+      },
+      ur: {
+        hero: "اگلی نسل کی ڈیجیٹل فنانس جہاں انسانیت اور ٹیکنالوجی ساتھ چلتے ہیں",
+        coreTitle: "5 بنیادی قواعد اور پالیسیاں",
+        hubTitle: "9 عالمی ایکو سسٹم ہبز",
+        dashTitle: "ذاتی اثاثہ ڈیش بورڈ",
+        piHold: "منسلک Pi بیلنس",
+        accInt: "لائیو جمع شدہ سود",
+        tenTitle: "10-نوڈ تقسیم شدہ نیٹ ورک",
+        ratesTitle: "مدت کے مطابق شرح سود",
+        supportTitle: "ASI کنسلٹنگ اور بی بی نی",
+        asiTitle: "🤖 ASI کنسلٹنگ · بی بی نی",
+        asiSub: "ASI کنسلٹنگ سروس استعمال کریں۔",
+        chatPlaceholder: "ASI کنسلٹنگ · بی بی نی سے پوچھیں",
+        send: "بھیجیں",
+        mediaTitle: "📺 YouTube اور TikTok",
+        mediaSub: "ASI کنسلٹنگ · چینلز",
+        home: "ہوم", rate: "شرح", bank: "بینک", glasses: "عینک فون",
+        openLink: "کھولیں", close: "بند کریں",
+        ubiRewardLine: "سود کے علاوہ UBI انعامات سے بھی Pi بڑھتا ہے۔",
+        p6m: "6 ماہ", p1y: "1 سال", p2y: "2 سال", p3y: "3 سال"
+      },
+      vi: {
+        hero: "Tài Chính Số Thế Hệ Mới Nơi Nhân Tính & Công Nghệ Đồng Hành",
+        coreTitle: "5 Quy Tắc & Chính Sách Cốt Lõi",
+        hubTitle: "9 Trung Tâm Hệ Sinh Thái Toàn Cầu",
+        dashTitle: "Bảng Điều Khiển Tài Sản Cá Nhân",
+        piHold: "Số Dư Pi Liên Kết",
+        accInt: "Lãi Tích Lũy Thời Gian Thực",
+        tenTitle: "Mạng Phân Tán 10 Nút",
+        ratesTitle: "Lãi Suất Theo Kỳ Hạn",
+        supportTitle: "Tư Vấn ASI & Bbi-ni",
+        asiTitle: "🤖 Tư Vấn ASI · Bbi-ni",
+        asiSub: "Sử dụng tư vấn ASI để quản lý tài sản.",
+        chatPlaceholder: "Hỏi Tư Vấn ASI · Bbi-ni",
+        send: "Gửi",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Tư Vấn ASI · Kênh",
+        home: "Trang chủ", rate: "Lãi suất", bank: "Ngân hàng", glasses: "Kính thông minh",
+        openLink: "Mở", close: "Đóng",
+        ubiRewardLine: "Pi tăng thêm nhờ thưởng UBI bên cạnh tiền lãi.",
+        p6m: "6 Tháng", p1y: "1 Năm", p2y: "2 Năm", p3y: "3 Năm"
+      },
+      th: {
+        hero: "การเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน",
+        coreTitle: "5 กฎและนโยบายหลัก",
+        hubTitle: "9 ศูนย์กลางระบบนิเวศโลก",
+        dashTitle: "แดชบอร์ดสินทรัพย์ส่วนตัว",
+        piHold: "ยอด Pi ที่เชื่อมต่อ",
+        accInt: "ดอกเบี้ยสะสมเรียลไทม์",
+        tenTitle: "เครือข่ายกระจาย 10 โหนด",
+        ratesTitle: "อัตราดอกเบี้ยตามระยะเวลา",
+        supportTitle: "ที่ปรึกษา ASI & บีบีนี",
+        asiTitle: "🤖 ที่ปรึกษา ASI · บีบีนี",
+        asiSub: "ใช้บริการที่ปรึกษา ASI เพื่อวางแผนสินทรัพย์",
+        chatPlaceholder: "สอบถามที่ปรึกษา ASI · บีบีนี",
+        send: "ส่ง",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ที่ปรึกษา ASI · ช่องทาง",
+        home: "หน้าแรก", rate: "ดอกเบี้ย", bank: "ธนาคาร", glasses: "แว่นตา",
+        openLink: "เปิด", close: "ปิด",
+        ubiRewardLine: "Pi เพิ่มขึ้นจากรางวัล UBI นอกเหนือจากดอกเบี้ย",
+        p6m: "6 เดือน", p1y: "1 ปี", p2y: "2 ปี", p3y: "3 ปี"
+      },
+      id: {
+        hero: "Keuangan Digital Generasi Baru Tempat Kemanusiaan & Teknologi Berpadu",
+        coreTitle: "5 Aturan & Kebijakan Inti",
+        hubTitle: "9 Hub Ekosistem Global",
+        dashTitle: "Dasbor Aset Pribadi",
+        piHold: "Saldo Pi Terhubung",
+        accInt: "Bunga Terakumulasi Real-Time",
+        tenTitle: "Jaringan Terdistribusi 10 Node",
+        ratesTitle: "Suku Bunga per Jangka Waktu",
+        supportTitle: "Konsultasi ASI & Bbi-ni",
+        asiTitle: "🤖 Konsultasi ASI · Bbi-ni",
+        asiSub: "Gunakan konsultasi ASI untuk panduan aset.",
+        chatPlaceholder: "Tanya Konsultasi ASI · Bbi-ni",
+        send: "Kirim",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Konsultasi ASI · Kanal",
+        home: "Beranda", rate: "Bunga", bank: "Bank", glasses: "Kacamata",
+        openLink: "Buka", close: "Tutup",
+        ubiRewardLine: "Pi bertambah melalui reward UBI selain bunga.",
+        p6m: "6 Bulan", p1y: "1 Tahun", p2y: "2 Tahun", p3y: "3 Tahun"
+      },
+      ms: {
+        hero: "Kewangan Digital Generasi Baharu Penyatuan Manusia & Teknologi",
+        coreTitle: "5 Peraturan & Dasar Utama",
+        hubTitle: "9 Hab Ekosistem Global",
+        dashTitle: "Papan Pemuka Aset Peribadi",
+        piHold: "Baki Pi Terpaut",
+        accInt: "Faedah Terkumpul Masa Nyata",
+        tenTitle: "Rangkaian Teragih 10 Nod",
+        ratesTitle: "Kadar Faedah Mengikut Tempoh",
+        supportTitle: "Perundingan ASI & Bbi-ni",
+        asiTitle: "🤖 Perundingan ASI · Bbi-ni",
+        asiSub: "Gunakan perundingan ASI untuk panduan aset.",
+        chatPlaceholder: "Tanya Perundingan ASI · Bbi-ni",
+        send: "Hantar",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Perundingan ASI · Saluran",
+        home: "Utama", rate: "Kadar", bank: "Bank", glasses: "Cermin Mata",
+        openLink: "Buka", close: "Tutup",
+        ubiRewardLine: "Pi bertambah melalui ganjaran UBI selain faedah.",
+        p6m: "6 Bulan", p1y: "1 Tahun", p2y: "2 Tahun", p3y: "3 Tahun"
+      },
+      tl: {
+        hero: "Susunod na Henerasyong Digital Finance Kung Saan Nagkakaisa ang Tao at Teknolohiya",
+        coreTitle: "5 Pangunahing Patakaran",
+        hubTitle: "9 Pandaigdigang Ecosystem Hub",
+        dashTitle: "Personal Asset Dashboard",
+        piHold: "Naka-link na Balanse ng Pi",
+        accInt: "Real-Time na Naipong Interes",
+        tenTitle: "10-Node Distributed Network",
+        ratesTitle: "Mga Rate Ayon sa Termino",
+        supportTitle: "ASI Consulting & Bbi-ni",
+        asiTitle: "🤖 ASI Consulting · Bbi-ni",
+        asiSub: "Gamitin ang ASI consulting para sa gabay.",
+        chatPlaceholder: "Magtanong sa ASI Consulting · Bbi-ni",
+        send: "Ipadala",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Consulting · Mga Channel",
+        home: "Home", rate: "Rates", bank: "Bangko", glasses: "Salamin",
+        openLink: "Buksan", close: "Isara",
+        ubiRewardLine: "Nadadagdagan ang Pi sa pamamagitan ng UBI rewards bukod sa interes.",
+        p6m: "6 Buwan", p1y: "1 Taon", p2y: "2 Taon", p3y: "3 Taon"
+      },
+      tr: {
+        hero: "İnsanlık ve Teknolojinin Buluştuğu Yeni Nesil Dijital Finans",
+        coreTitle: "5 Temel Kural ve Politika",
+        hubTitle: "9 Küresel Ekosistem Merkezi",
+        dashTitle: "Kişisel Varlık Paneli",
+        piHold: "Bağlı Pi Bakiyesi",
+        accInt: "Canlı Birikmiş Faiz",
+        tenTitle: "10 Düğümlü Dağıtık Ağ",
+        ratesTitle: "Vadeye Göre Faiz Oranları",
+        supportTitle: "ASI Danışmanlık ve Bbi-ni",
+        asiTitle: "🤖 ASI Danışmanlık · Bbi-ni",
+        asiSub: "Varlık rehberliği için ASI danışmanlığını kullanın.",
+        chatPlaceholder: "ASI Danışmanlık · Bbi-ni'ye sor",
+        send: "Gönder",
+        mediaTitle: "📺 YouTube ve TikTok",
+        mediaSub: "ASI Danışmanlık · Kanallar",
+        home: "Ana Sayfa", rate: "Oranlar", bank: "Banka", glasses: "Gözlük",
+        openLink: "Aç", close: "Kapat",
+        ubiRewardLine: "Faize ek olarak UBI ödülleriyle de Pi artar.",
+        p6m: "6 Ay", p1y: "1 Yıl", p2y: "2 Yıl", p3y: "3 Yıl"
+      },
+      nl: {
+        hero: "Digitale Financiën van de Volgende Generatie met Mens en Technologie",
+        coreTitle: "5 Kernregels & Beleid",
+        hubTitle: "9 Wereldwijde Ecosysteem-Hubs",
+        dashTitle: "Persoonlijk Activadashboard",
+        piHold: "Gekoppeld Pi-Saldo",
+        accInt: "Realtime Opgelopen Rente",
+        tenTitle: "10-Nodes Gedistribueerd Netwerk",
+        ratesTitle: "Rentetarieven per Looptijd",
+        supportTitle: "ASI Advies & Bbi-ni",
+        asiTitle: "🤖 ASI Advies · Bbi-ni",
+        asiSub: "Gebruik ASI advies voor uw activa.",
+        chatPlaceholder: "Vraag ASI Advies · Bbi-ni",
+        send: "Versturen",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Advies · Kanalen",
+        home: "Home", rate: "Rente", bank: "Bank", glasses: "Bril",
+        openLink: "Openen", close: "Sluiten",
+        ubiRewardLine: "Pi groeit naast rente ook via UBI-beloningen.",
+        p6m: "6 Maanden", p1y: "1 Jaar", p2y: "2 Jaar", p3y: "3 Jaar"
+      },
+      pl: {
+        hero: "Cyfrowe Finanse Nowej Generacji Łączące Ludzkość i Technologię",
+        coreTitle: "5 Kluczowych Zasad i Polityk",
+        hubTitle: "9 Globalnych Hubów Ekosystemu",
+        dashTitle: "Panel Aktywów Osobistych",
+        piHold: "Powiązane Saldo Pi",
+        accInt: "Naliczane Odsetki w Czasie Rzeczywistym",
+        tenTitle: "Sieć Rozproszona 10 Węzłów",
+        ratesTitle: "Oprocentowanie Terminowe",
+        supportTitle: "Doradztwo ASI i Bbi-ni",
+        asiTitle: "🤖 Doradztwo ASI · Bbi-ni",
+        asiSub: "Skorzystaj z doradztwa ASI.",
+        chatPlaceholder: "Zapytaj Doradztwo ASI · Bbi-ni",
+        send: "Wyślij",
+        mediaTitle: "📺 YouTube i TikTok",
+        mediaSub: "Doradztwo ASI · Kanały",
+        home: "Start", rate: "Stopy", bank: "Bank", glasses: "Okulary",
+        openLink: "Otwórz", close: "Zamknij",
+        ubiRewardLine: "Pi rośnie oprócz odsetek także dzięki nagrodom UBI.",
+        p6m: "6 Miesięcy", p1y: "1 Rok", p2y: "2 Lata", p3y: "3 Lata"
+      },
+      uk: {
+        hero: "Цифрові фінанси нового покоління на перетині людяності й технологій",
+        coreTitle: "5 ключових правил і політик",
+        hubTitle: "9 глобальних хабів екосистеми",
+        dashTitle: "Особиста панель активів",
+        piHold: "Пов'язаний баланс Pi",
+        accInt: "Накопичені відсотки в реальному часі",
+        tenTitle: "Розподілена мережа з 10 вузлів",
+        ratesTitle: "Ставки за строками",
+        supportTitle: "Консалтинг ASI та Bbi-ni",
+        asiTitle: "🤖 Консалтинг ASI · Bbi-ni",
+        asiSub: "Скористайтеся консалтингом ASI.",
+        chatPlaceholder: "Запитати ASI · Bbi-ni",
+        send: "Надіслати",
+        mediaTitle: "📺 YouTube та TikTok",
+        mediaSub: "Консалтинг ASI · Канали",
+        home: "Головна", rate: "Ставки", bank: "Банк", glasses: "Окуляри",
+        openLink: "Відкрити", close: "Закрити",
+        ubiRewardLine: "Баланс Pi зростає завдяки винагородам UBI окрім відсотків.",
+        p6m: "6 міс.", p1y: "1 рік", p2y: "2 роки", p3y: "3 роки"
+      },
+      cs: {
+        hero: "Digitální finance nové generace propojující lidstvo a technologie",
+        coreTitle: "5 hlavních pravidel a zásad",
+        hubTitle: "9 globálních hubů ekosystému",
+        dashTitle: "Přehled osobních aktiv",
+        piHold: "Propojený zůstatek Pi",
+        accInt: "Nahromaděný úrok v reálném čase",
+        tenTitle: "Distribuovaná síť 10 uzlů",
+        ratesTitle: "Úrokové sazby podle období",
+        supportTitle: "Poradenství ASI a Bbi-ni",
+        asiTitle: "🤖 Poradenství ASI · Bbi-ni",
+        asiSub: "Využijte poradenství ASI.",
+        chatPlaceholder: "Zeptejte se ASI · Bbi-ni",
+        send: "Odeslat",
+        mediaTitle: "📺 YouTube a TikTok",
+        mediaSub: "Poradenství ASI · Kanály",
+        home: "Domů", rate: "Sazby", bank: "Banka", glasses: "Brýle",
+        openLink: "Otevřít", close: "Zavřít",
+        ubiRewardLine: "Pi roste kromě úroků také díky odměnám UBI.",
+        p6m: "6 Měsíců", p1y: "1 Rok", p2y: "2 Roky", p3y: "3 Roky"
+      },
+      sk: {
+        hero: "Digitálne financie novej generácie spájajúce človeka a technológie",
+        coreTitle: "5 hlavných pravidiel a politík",
+        hubTitle: "9 globálnych hubov ekosystému",
+        dashTitle: "Prehľad osobných aktív",
+        piHold: "Prepojený zostatok Pi",
+        accInt: "Nahromadený úrok v reálnom čase",
+        tenTitle: "Distribuovaná sieť 10 uzlov",
+        ratesTitle: "Úrokové sadzby podľa obdobia",
+        supportTitle: "Poradenstvo ASI a Bbi-ni",
+        asiTitle: "🤖 Poradenstvo ASI · Bbi-ni",
+        asiSub: "Využite poradenstvo ASI.",
+        chatPlaceholder: "Opýtajte sa ASI · Bbi-ni",
+        send: "Odoslať",
+        mediaTitle: "📺 YouTube a TikTok",
+        mediaSub: "Poradenstvo ASI · Kanály",
+        home: "Domov", rate: "Sadzby", bank: "Banka", glasses: "Okuliare",
+        openLink: "Otvoriť", close: "Zavrieť",
+        ubiRewardLine: "Pi rastie popri úrokoch aj vďaka odmenám UBI.",
+        p6m: "6 Mesiacov", p1y: "1 Rok", p2y: "2 Roky", p3y: "3 Roky"
+      },
+      hu: {
+        hero: "Új generációs digitális pénzügyek az emberiség és a technológia összhangjában",
+        coreTitle: "5 alapvető szabály és irányelv",
+        hubTitle: "9 globális ökoszisztéma-központ",
+        dashTitle: "Személyes vagyon irányítópult",
+        piHold: "Kapcsolt Pi-egyenleg",
+        accInt: "Valós idejű felhalmozott kamat",
+        tenTitle: "10 csomópontos elosztott hálózat",
+        ratesTitle: "Futamidő szerinti kamatok",
+        supportTitle: "ASI tanácsadás és Bbi-ni",
+        asiTitle: "🤖 ASI tanácsadás · Bbi-ni",
+        asiSub: "Használja az ASI tanácsadást.",
+        chatPlaceholder: "Kérdezze az ASI tanácsadást · Bbi-ni",
+        send: "Küldés",
+        mediaTitle: "📺 YouTube és TikTok",
+        mediaSub: "ASI tanácsadás · Csatornák",
+        home: "Főoldal", rate: "Kamatok", bank: "Bank", glasses: "Szemüveg",
+        openLink: "Megnyitás", close: "Bezárás",
+        ubiRewardLine: "A kamaton túl a UBI-jutalmak is növelik a Pi-t.",
+        p6m: "6 Hónap", p1y: "1 Év", p2y: "2 Év", p3y: "3 Év"
+      },
+      ro: {
+        hero: "Finanțe Digitale de Nouă Generație unde Umanitatea și Tehnologia Coexistă",
+        coreTitle: "5 Reguli și Politici Esențiale",
+        hubTitle: "9 Hub-uri Globale de Ecosistem",
+        dashTitle: "Panou Active Personale",
+        piHold: "Sold Pi Conectat",
+        accInt: "Dobândă Acumulată în Timp Real",
+        tenTitle: "Rețea Distribuită cu 10 Noduri",
+        ratesTitle: "Rate pe Termen",
+        supportTitle: "Consultanță ASI & Bbi-ni",
+        asiTitle: "🤖 Consultanță ASI · Bbi-ni",
+        asiSub: "Folosiți consultanța ASI pentru active.",
+        chatPlaceholder: "Întreabă Consultanța ASI · Bbi-ni",
+        send: "Trimite",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Consultanță ASI · Canale",
+        home: "Acasă", rate: "Rate", bank: "Bancă", glasses: "Ochelari",
+        openLink: "Deschide", close: "Închide",
+        ubiRewardLine: "Pi crește prin recompense UBI pe lângă dobândă.",
+        p6m: "6 Luni", p1y: "1 An", p2y: "2 Ani", p3y: "3 Ani"
+      },
+      el: {
+        hero: "Ψηφιακή Χρηματοδότηση Νέας Γενιάς όπου Ανθρωπότητα και Τεχνολογία Συνυπάρχουν",
+        coreTitle: "5 Βασικοί Κανόνες & Πολιτικές",
+        hubTitle: "9 Παγκόσμιοι Κόμβοι Οικοσυστήματος",
+        dashTitle: "Πίνακας Προσωπικών Στοιχείων",
+        piHold: "Συνδεδεμένο Υπόλοιπο Pi",
+        accInt: "Συσσωρευμένος Τόκος σε Πραγματικό Χρόνο",
+        tenTitle: "Κατανεμημένο Δίκτυο 10 Κόμβων",
+        ratesTitle: "Επιτόκια ανά Διάρκεια",
+        supportTitle: "Συμβουλευτική ASI & Bbi-ni",
+        asiTitle: "🤖 Συμβουλευτική ASI · Bbi-ni",
+        asiSub: "Αξιοποιήστε τη συμβουλευτική ASI.",
+        chatPlaceholder: "Ρωτήστε τη Συμβουλευτική ASI · Bbi-ni",
+        send: "Αποστολή",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Συμβουλευτική ASI · Κανάλια",
+        home: "Αρχική", rate: "Επιτόκια", bank: "Τράπεζα", glasses: "Γυαλιά",
+        openLink: "Άνοιγμα", close: "Κλείσιμο",
+        ubiRewardLine: "Το Pi αυξάνεται μέσω ανταμοιβών UBI πέρα από τους τόκους.",
+        p6m: "6 Μήνες", p1y: "1 Έτος", p2y: "2 Έτη", p3y: "3 Έτη"
+      },
+      sv: {
+        hero: "Nästa Generations Digitala Finans Där Mänsklighet och Teknik Möts",
+        coreTitle: "5 Kärnregler & Policyer",
+        hubTitle: "9 Globala Ekosystemhubbar",
+        dashTitle: "Personlig Tillgångspanel",
+        piHold: "Kopplat Pi-Saldo",
+        accInt: "Upplupen Ränta i Realtid",
+        tenTitle: "Distribuerat Nätverk med 10 Noder",
+        ratesTitle: "Löptidsräntor",
+        supportTitle: "ASI Rådgivning & Bbi-ni",
+        asiTitle: "🤖 ASI Rådgivning · Bbi-ni",
+        asiSub: "Använd ASI rådgivning för vägledning.",
+        chatPlaceholder: "Fråga ASI Rådgivning · Bbi-ni",
+        send: "Skicka",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Rådgivning · Kanaler",
+        home: "Hem", rate: "Räntor", bank: "Bank", glasses: "Glasögon",
+        openLink: "Öppna", close: "Stäng",
+        ubiRewardLine: "Pi ökar genom UBI-belöningar utöver ränta.",
+        p6m: "6 Månader", p1y: "1 År", p2y: "2 År", p3y: "3 År"
+      },
+      no: {
+        hero: "Neste Generasjons Digital Finans Der Menneske og Teknologi Samspiller",
+        coreTitle: "5 Kjerneregler og Retningslinjer",
+        hubTitle: "9 Globale Økosystemhubber",
+        dashTitle: "Personlig Aktiva-Dashbord",
+        piHold: "Koblet Pi-Saldo",
+        accInt: "Påløpt Rente i Sanntid",
+        tenTitle: "Distribuert Nettverk med 10 Noder",
+        ratesTitle: "Renter etter Periode",
+        supportTitle: "ASI Rådgivning og Bbi-ni",
+        asiTitle: "🤖 ASI Rådgivning · Bbi-ni",
+        asiSub: "Bruk ASI rådgivning for veiledning.",
+        chatPlaceholder: "Spør ASI Rådgivning · Bbi-ni",
+        send: "Send",
+        mediaTitle: "📺 YouTube og TikTok",
+        mediaSub: "ASI Rådgivning · Kanaler",
+        home: "Hjem", rate: "Renter", bank: "Bank", glasses: "Briller",
+        openLink: "Åpne", close: "Lukk",
+        ubiRewardLine: "Pi øker gjennom UBI-belønninger i tillegg til renter.",
+        p6m: "6 Måneder", p1y: "1 År", p2y: "2 År", p3y: "3 År"
+      },
+      da: {
+        hero: "Næste Generations Digitale Finans Hvor Menneske og Teknologi Mødes",
+        coreTitle: "5 Kerneregler & Politikker",
+        hubTitle: "9 Globale Økosystem-Hubs",
+        dashTitle: "Personligt Aktiv-Dashboard",
+        piHold: "Tilknyttet Pi-Saldo",
+        accInt: "Påløbne Renter i Realtid",
+        tenTitle: "Distribueret Netværk med 10 Noder",
+        ratesTitle: "Renter efter Periode",
+        supportTitle: "ASI Rådgivning & Bbi-ni",
+        asiTitle: "🤖 ASI Rådgivning · Bbi-ni",
+        asiSub: "Brug ASI rådgivning til rådgivning.",
+        chatPlaceholder: "Spørg ASI Rådgivning · Bbi-ni",
+        send: "Send",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Rådgivning · Kanaler",
+        home: "Hjem", rate: "Renter", bank: "Bank", glasses: "Briller",
+        openLink: "Åbn", close: "Luk",
+        ubiRewardLine: "Pi vokser via UBI-belønninger ud over renter.",
+        p6m: "6 Måneder", p1y: "1 År", p2y: "2 År", p3y: "3 År"
+      },
+      fi: {
+        hero: "Uuden Sukupolven Digitaalinen Rahoitus Ihmisen ja Teknologian Rinnalla",
+        coreTitle: "5 Keskeistä Sääntöä ja Käytäntöä",
+        hubTitle: "9 Globaalia Ekosysteemikeskusta",
+        dashTitle: "Henkilökohtainen Omaisuusnäkymä",
+        piHold: "Linkitetty Pi-Saldo",
+        accInt: "Kertynyt Korko Reaaliajassa",
+        tenTitle: "10 Solmun Hajautettu Verkko",
+        ratesTitle: "Määräaikakorot",
+        supportTitle: "ASI Konsultointi & Bbi-ni",
+        asiTitle: "🤖 ASI Konsultointi · Bbi-ni",
+        asiSub: "Hyödynnä ASI konsultointia.",
+        chatPlaceholder: "Kysy ASI Konsultoinnilta · Bbi-ni",
+        send: "Lähetä",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Konsultointi · Kanavat",
+        home: "Etusivu", rate: "Korot", bank: "Pankki", glasses: "Lasit",
+        openLink: "Avaa", close: "Sulje",
+        ubiRewardLine: "Pi kasvaa korkojen lisäksi myös UBI-palkkioilla.",
+        p6m: "6 Kuukautta", p1y: "1 Vuosi", p2y: "2 Vuotta", p3y: "3 Vuotta"
+      },
+      he: {
+        hero: "פיננסים דיגיטליים מהדור הבא שבו האנושות והטכנולוגיה משתלבות",
+        coreTitle: "5 כללים ומדיניות מרכזיים",
+        hubTitle: "9 מרכזי אקוסיסטם גלובליים",
+        dashTitle: "לוח נכסים אישי",
+        piHold: "יתרת Pi מחוברת",
+        accInt: "ריבית מצטברת בזמן אמת",
+        tenTitle: "רשת מבוזרת של 10 צמתים",
+        ratesTitle: "ריביות לפי תקופה",
+        supportTitle: "ייעוץ ASI ו-Bbi-ni",
+        asiTitle: "🤖 ייעוץ ASI · Bbi-ni",
+        asiSub: "היעזר בייעוץ ASI לניהול נכסים.",
+        chatPlaceholder: "שאל את ייעוץ ASI · Bbi-ni",
+        send: "שלח",
+        mediaTitle: "📺 YouTube ו-TikTok",
+        mediaSub: "ייעוץ ASI · ערוצים",
+        home: "בית", rate: "ריבית", bank: "בנק", glasses: "משקפיים",
+        openLink: "פתח", close: "סגור",
+        ubiRewardLine: "יתרת Pi גדלה גם מתגמולי UBI בנוסף לריבית.",
+        p6m: "6 חודשים", p1y: "שנה אחת", p2y: "שנתיים", p3y: "3 שנים"
+      },
+      fa: {
+        hero: "مالی دیجیتال نسل جدید؛ همزیستی انسان و فناوری",
+        coreTitle: "۵ قانون و سیاست کلیدی",
+        hubTitle: "۹ قطب اکوسیستم جهانی",
+        dashTitle: "داشبورد دارایی شخصی",
+        piHold: "موجودی متصل Pi",
+        accInt: "سود انباشته لحظهای",
+        tenTitle: "شبکه توزیعشده ۱۰ گرهای",
+        ratesTitle: "نرخ سود بر اساس مدت",
+        supportTitle: "مشاوره ASI و بیبینی",
+        asiTitle: "🤖 مشاوره ASI · بیبینی",
+        asiSub: "از مشاوره ASI بهرهمند شوید.",
+        chatPlaceholder: "از مشاوره ASI · بیبینی بپرسید",
+        send: "ارسال",
+        mediaTitle: "📺 یوتیوب و تیکتاک",
+        mediaSub: "مشاوره ASI · کانالها",
+        home: "خانه", rate: "نرخ سود", bank: "بانک", glasses: "عینک هوشمند",
+        openLink: "باز کردن", close: "بستن",
+        ubiRewardLine: "علاوه بر سود، با پاداشهای UBI نیز مقدار Pi افزایش مییابد.",
+        p6m: "۶ ماه", p1y: "۱ سال", p2y: "۲ سال", p3y: "۳ سال"
+      },
+      sw: {
+        hero: "Fedha za Kidijitali za Kizazi Kijacho Zinazounganisha Utu na Teknolojia",
+        coreTitle: "Kanuni na Sera 5 Kuu",
+        hubTitle: "Vituo 9 vya Mfumo wa Dunia",
+        dashTitle: "Dashibodi ya Mali Binafsi",
+        piHold: "Salio la Pi Lililounganishwa",
+        accInt: "Riba Iliyokusanyika Papo Hapo",
+        tenTitle: "Mtandao wa Nodi 10",
+        ratesTitle: "Viwango vya Riba kwa Muda",
+        supportTitle: "Ushauri wa ASI & Bbi-ni",
+        asiTitle: "🤖 Ushauri wa ASI · Bbi-ni",
+        asiSub: "Tumia ushauri wa ASI kwa mwongozo.",
+        chatPlaceholder: "Uliza Ushauri wa ASI · Bbi-ni",
+        send: "Tuma",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "Ushauri wa ASI · Vituo",
+        home: "Nyumbani", rate: "Viwango", bank: "Benki", glasses: "Miwani",
+        openLink: "Fungua", close: "Funga",
+        ubiRewardLine: "Pi huongezeka kupitia zawadi za UBI mbali na riba.",
+        p6m: "Miezi 6", p1y: "Mwaka 1", p2y: "Miaka 2", p3y: "Miaka 3"
+      },
+      af: {
+        hero: "Volgende-Generasie Digitale Finansies Waar Mens en Tegnologie Saamleef",
+        coreTitle: "5 Kernreëls & Beleide",
+        hubTitle: "9 Wêreldwye Ekosisteem-Hubs",
+        dashTitle: "Persoonlike Bate-Kontroleskerm",
+        piHold: "Gekoppelde Pi-Saldo",
+        accInt: "Intydse Opgelope Rente",
+        tenTitle: "10-Knoop Verspreide Netwerk",
+        ratesTitle: "Termynrentekoerse",
+        supportTitle: "ASI Konsultasie & Bbi-ni",
+        asiTitle: "🤖 ASI Konsultasie · Bbi-ni",
+        asiSub: "Gebruik ASI konsultasie vir leiding.",
+        chatPlaceholder: "Vra ASI Konsultasie · Bbi-ni",
+        send: "Stuur",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI Konsultasie · Kanale",
+        home: "Tuis", rate: "Koerse", bank: "Bank", glasses: "Bril",
+        openLink: "Maak oop", close: "Sluit",
+        ubiRewardLine: "Pi groei benewens rente ook deur UBI-belonings.",
+        p6m: "6 Maande", p1y: "1 Jaar", p2y: "2 Jaar", p3y: "3 Jaar"
+      },
+      am: {
+        hero: "ሰብዓዊነት እና ቴክኖሎጂ የሚዋሃዱበት የቀጣይ ትውልድ ዲጂታል ፋይናንስ",
+        coreTitle: "5 ዋና ደንቦች እና ፖሊሲዎች",
+        hubTitle: "9 ዓለም አቀፍ የስነ-ምህዳር ማዕከላት",
+        dashTitle: "የግል ንብረት ዳሽቦርድ",
+        piHold: "የተገናኘ የPi ቀሪ ሂሳብ",
+        accInt: "በቀጥታ የተጠራቀመ ወለድ",
+        tenTitle: "10-ኖድ የተከፋፈለ መረብ",
+        ratesTitle: "የጊዜ ወለድ ተመኖች",
+        supportTitle: "ASI ማማከር እና Bbi-ni",
+        asiTitle: "🤖 ASI ማማከር · Bbi-ni",
+        asiSub: "የASI ማማከር አገልግሎትን ይጠቀሙ።",
+        chatPlaceholder: "ASI ማማከር · Bbi-niን ይጠይቁ",
+        send: "ላክ",
+        mediaTitle: "📺 YouTube እና TikTok",
+        mediaSub: "ASI ማማከር · ቻናሎች",
+        home: "መነሻ", rate: "ተመን", bank: "ባንክ", glasses: "መነጽር",
+        openLink: "ክፈት", close: "ዝጋ",
+        ubiRewardLine: "ከወለድ በተጨማሪ በUBI ሽልማቶችም Pi ይጨምራል።",
+        p6m: "6 ወራት", p1y: "1 ዓመት", p2y: "2 ዓመታት", p3y: "3 ዓመታት"
+      },
+      az: {
+        hero: "İnsanlıq və Texnologiyanın Qovuşduğu Yeni Nəsil Rəqəmsal Maliyyə",
+        coreTitle: "5 Əsas Qayda və Siyasət",
+        hubTitle: "9 Qlobal Ekosistem Mərkəzi",
+        dashTitle: "Şəxsi Aktivlər Paneli",
+        piHold: "Bağlı Pi Balansı",
+        accInt: "Canlı Yığılan Faiz",
+        tenTitle: "10 Düyünlü Paylanmış Şəbəkə",
+        ratesTitle: "Müddət Üzrə Faiz Dərəcələri",
+        supportTitle: "ASI Konsaltinq və Bbi-ni",
+        asiTitle: "🤖 ASI Konsaltinq · Bbi-ni",
+        asiSub: "ASI konsaltinq xidmətindən istifadə edin.",
+        chatPlaceholder: "ASI Konsaltinq · Bbi-ni-dən soruşun",
+        send: "Göndər",
+        mediaTitle: "📺 YouTube və TikTok",
+        mediaSub: "ASI Konsaltinq · Kanallar",
+        home: "Ana səhifə", rate: "Faiz", bank: "Bank", glasses: "Eynək",
+        openLink: "Aç", close: "Bağla",
+        ubiRewardLine: "Faizdən əlavə UBI mükafatları ilə də Pi artır.",
+        p6m: "6 Ay", p1y: "1 İl", p2y: "2 İl", p3y: "3 İl"
+      },
+      bg: {
+        hero: "Дигитални финанси от ново поколение в хармония с технологиите",
+        coreTitle: "5 основни правила и политики",
+        hubTitle: "9 глобални екосистемни хъба",
+        dashTitle: "Лично табло за активи",
+        piHold: "Свързан баланс Pi",
+        accInt: "Натрупана лихва в реално време",
+        tenTitle: "Разпределена мрежа от 10 възела",
+        ratesTitle: "Лихви по срокове",
+        supportTitle: "ASI консултации и Bbi-ni",
+        asiTitle: "🤖 ASI консултации · Bbi-ni",
+        asiSub: "Възползвайте се от ASI консултации.",
+        chatPlaceholder: "Попитайте ASI консултации · Bbi-ni",
+        send: "Изпрати",
+        mediaTitle: "📺 YouTube и TikTok",
+        mediaSub: "ASI консултации · Канали",
+        home: "Начало", rate: "Лихви", bank: "Банка", glasses: "Очила",
+        openLink: "Отвори", close: "Затвори",
+        ubiRewardLine: "Pi нараства чрез UBI награди освен от лихвата.",
+        p6m: "6 Месеца", p1y: "1 Година", p2y: "2 Години", p3y: "3 Години"
+      },
+      ca: {
+        hero: "Finances Digitals de Nova Generació on Conviuen Humanitat i Tecnologia",
+        coreTitle: "5 Regles i Polítiques Clau",
+        hubTitle: "9 Hubs Globals d'Ecosistema",
+        dashTitle: "Tauler d'Actius Personals",
+        piHold: "Saldo Pi Vinculat",
+        accInt: "Interès Acumulat en Temps Real",
+        tenTitle: "Xarxa Distribuïda de 10 Nodes",
+        ratesTitle: "Tipus d'Interès per Termini",
+        supportTitle: "Consultoria ASI i Bbi-ni",
+        asiTitle: "🤖 Consultoria ASI · Bbi-ni",
+        asiSub: "Utilitzeu la consultoria ASI.",
+        chatPlaceholder: "Pregunta a Consultoria ASI · Bbi-ni",
+        send: "Enviar",
+        mediaTitle: "📺 YouTube i TikTok",
+        mediaSub: "Consultoria ASI · Canals",
+        home: "Inici", rate: "Tipus", bank: "Banc", glasses: "Ulleres",
+        openLink: "Obrir", close: "Tancar",
+        ubiRewardLine: "El Pi creix amb recompenses UBI a més dels interessos.",
+        p6m: "6 Mesos", p1y: "1 Any", p2y: "2 Anys", p3y: "3 Anys"
+      },
+      hr: {
+        hero: "Digitalne Financije Nove Generacije Gdje se Spajaju Čovjek i Tehnologija",
+        coreTitle: "5 Ključnih Pravila i Politika",
+        hubTitle: "9 Globalnih Ekosustavnih Čvorišta",
+        dashTitle: "Osobna Nadzorna Ploča Imovine",
+        piHold: "Povezani Pi Saldo",
+        accInt: "Akumulirana Kamata Uživo",
+        tenTitle: "Distribuirana Mreža od 10 Čvorova",
+        ratesTitle: "Kamatne Stope po Roku",
+        supportTitle: "ASI Savjetovanje i Bbi-ni",
+        asiTitle: "🤖 ASI Savjetovanje · Bbi-ni",
+        asiSub: "Koristite ASI savjetovanje.",
+        chatPlaceholder: "Pitajte ASI Savjetovanje · Bbi-ni",
+        send: "Pošalji",
+        mediaTitle: "📺 YouTube i TikTok",
+        mediaSub: "ASI Savjetovanje · Kanali",
+        home: "Početna", rate: "Stope", bank: "Banka", glasses: "Naočale",
+        openLink: "Otvori", close: "Zatvori",
+        ubiRewardLine: "Pi raste uz kamate i kroz UBI nagrade.",
+        p6m: "6 Mjeseci", p1y: "1 Godina", p2y: "2 Godine", p3y: "3 Godine"
+      },
+      et: {
+        hero: "Järgmise Põlvkonna Digitaalne Finants Inimlikkuse ja Tehnoloogia Kooskõlas",
+        coreTitle: "5 Põhireeglit ja Põhimõtet",
+        hubTitle: "9 Globaalset Ökosüsteemi Keskust",
+        dashTitle: "Isiklik Varade Töölaud",
+        piHold: "Seotud Pi Saldo",
+        accInt: "Reaalajas Kogunenud Intress",
+        tenTitle: "10 Sõlmega Hajutatud Võrk",
+        ratesTitle: "Tähtajalised Intressimäärad",
+        supportTitle: "ASI Nõustamine ja Bbi-ni",
+        asiTitle: "🤖 ASI Nõustamine · Bbi-ni",
+        asiSub: "Kasutage ASI nõustamist.",
+        chatPlaceholder: "Küsi ASI Nõustamiselt · Bbi-ni",
+        send: "Saada",
+        mediaTitle: "📺 YouTube ja TikTok",
+        mediaSub: "ASI Nõustamine · Kanalid",
+        home: "Avaleht", rate: "Intress", bank: "Pank", glasses: "Prillid",
+        openLink: "Ava", close: "Sulge",
+        ubiRewardLine: "Pi kasvab lisaks intressile ka UBI preemiatega.",
+        p6m: "6 Kuud", p1y: "1 Aasta", p2y: "2 Aastat", p3y: "3 Aastat"
+      },
+      ka: {
+        hero: "ახალი თაობის ციფრული ფინანსები ადამიანისა და ტექნოლოგიის ჰარმონიაში",
+        coreTitle: "5 ძირითადი წესი და პოლიტიკა",
+        hubTitle: "9 გლობალური ეკოსისტემის ჰაბი",
+        dashTitle: "პირადი აქტივების დაფა",
+        piHold: "დაკავშირებული Pi ბალანსი",
+        accInt: "დაგროვილი სარგებელი რეალურ დროში",
+        tenTitle: "10-კვანძიანი განაწილებული ქსელი",
+        ratesTitle: "ვადიანი საპროცენტო განაკვეთები",
+        supportTitle: "ASI კონსალტინგი და Bbi-ni",
+        asiTitle: "🤖 ASI კონსალტინგი · Bbi-ni",
+        asiSub: "ისარგებლეთ ASI კონსალტინგით.",
+        chatPlaceholder: "ჰკითხეთ ASI კონსალტინგს · Bbi-ni",
+        send: "გაგზავნა",
+        mediaTitle: "📺 YouTube და TikTok",
+        mediaSub: "ASI კონსალტინგი · არხები",
+        home: "მთავარი", rate: "განაკვეთი", bank: "ბანკი", glasses: "სათვალე",
+        openLink: "გახსნა", close: "დახურვა",
+        ubiRewardLine: "სარგებლის გარდა UBI ჯილდოებითაც იზრდება Pi.",
+        p6m: "6 თვე", p1y: "1 წელი", p2y: "2 წელი", p3y: "3 წელი"
+      },
+      gu: {
+        hero: "માનવતા અને ટેકનોલોજી સાથે ચાલતું આગામી પેઢીનું ડિજિટલ ફાઇનાન્સ",
+        coreTitle: "5 મુખ્ય નિયમો અને નીતિઓ",
+        hubTitle: "9 વૈશ્વિક ઇકોસિસ્ટમ હબ",
+        dashTitle: "વ્યક્તિગત સંપત્તિ ડેશબોર્ડ",
+        piHold: "જોડાયેલ Pi બેલેન્સ",
+        accInt: "લાઇવ સંચિત વ્યાજ",
+        tenTitle: "10-નોડ નેટવર્ક",
+        ratesTitle: "મુદત મુજબ વ્યાજ દરો",
+        supportTitle: "ASI કન્સલ્ટિંગ અને બીબી-ની",
+        asiTitle: "🤖 ASI કન્સલ્ટિંગ · બીબી-ની",
+        asiSub: "ASI કન્સલ્ટિંગનો ઉપયોગ કરો.",
+        chatPlaceholder: "ASI કન્સલ્ટિંગ · બીબી-નીને પૂછો",
+        send: "મોકલો",
+        mediaTitle: "📺 YouTube અને TikTok",
+        mediaSub: "ASI કન્સલ્ટિંગ · ચેનલો",
+        home: "હોમ", rate: "દરો", bank: "બેંક", glasses: "ચશ્મા ફોન",
+        openLink: "ખોલો", close: "બંધ કરો",
+        ubiRewardLine: "વ્યાજ ઉપરાંત UBI રિવોર્ડથી પણ Pi વધે છે.",
+        p6m: "6 મહિના", p1y: "1 વર્ષ", p2y: "2 વર્ષ", p3y: "3 વર્ષ"
+      },
+      kn: {
+        hero: "ಮಾನವೀಯತೆ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಒಟ್ಟಾಗಿ ಸಾಗುವ ಮುಂದಿನ ತಲೆಮಾರಿನ ಡಿಜಿಟಲ್ ಫೈನಾನ್ಸ್",
+        coreTitle: "5 ಪ್ರಮುಖ ನಿಯಮಗಳು ಮತ್ತು ನೀತಿಗಳು",
+        hubTitle: "9 ಜಾಗತಿಕ ಪರಿಸರ ವ್ಯವಸ್ಥೆ ಹಬ್ಗಳು",
+        dashTitle: "ವೈಯಕ್ತಿಕ ಆಸ್ತಿ ಡ್ಯಾಶ್ಬೋರ್ಡ್",
+        piHold: "ಸಂಪರ್ಕಿತ Pi ಬ್ಯಾಲೆನ್ಸ್",
+        accInt: "ನೈಜ-ಸಮಯದ ಸಂಚಿತ ಬಡ್ಡಿ",
+        tenTitle: "10-ನೋಡ್ ವಿತರಿಸಿದ ಜಾಲ",
+        ratesTitle: "ಅವಧಿಯ ಬಡ್ಡಿದರಗಳು",
+        supportTitle: "ASI ಕನ್ಸಲ್ಟಿಂಗ್ ಮತ್ತು ಬಿಬಿ-ನಿ",
+        asiTitle: "🤖 ASI ಕನ್ಸಲ್ಟಿಂಗ್ · ಬಿಬಿ-ನಿ",
+        asiSub: "ASI ಕನ್ಸಲ್ಟಿಂಗ್ ಬಳಸಿ.",
+        chatPlaceholder: "ASI ಕನ್ಸಲ್ಟಿಂಗ್ · ಬಿಬಿ-ನಿಯನ್ನು ಕೇಳಿ",
+        send: "ಕಳುಹಿಸಿ",
+        mediaTitle: "📺 YouTube ಮತ್ತು TikTok",
+        mediaSub: "ASI ಕನ್ಸಲ್ಟಿಂಗ್ · ಚಾನೆಲ್ಗಳು",
+        home: "ಮುಖಪುಟ", rate: "ದರಗಳು", bank: "ಬ್ಯಾಂಕ್", glasses: "ಕನ್ನಡಕ ಫೋನ್",
+        openLink: "ತೆರೆಯಿರಿ", close: "ಮುಚ್ಚಿ",
+        ubiRewardLine: "ಬಡ್ಡಿಯ ಜೊತೆಗೆ UBI ಬಹುಮಾನಗಳಿಂದಲೂ Pi ಹೆಚ್ಚುತ್ತದೆ.",
+        p6m: "6 ತಿಂಗಳು", p1y: "1 ವರ್ಷ", p2y: "2 ವರ್ಷ", p3y: "3 ವರ್ಷ"
+      },
+      kk: {
+        hero: "Адамзат пен технология үйлескен жаңа буын цифрлық қаржысы",
+        coreTitle: "5 негізгі ереже мен саясат",
+        hubTitle: "9 жаһандық экожүйе хабы",
+        dashTitle: "Жеке активтер панелі",
+        piHold: "Байланысқан Pi теңгерімі",
+        accInt: "Нақты уақыттағы жиналған пайыз",
+        tenTitle: "10 түйінді бөлінген желі",
+        ratesTitle: "Мерзімдік мөлшерлемелер",
+        supportTitle: "ASI консалтинг және Bbi-ni",
+        asiTitle: "🤖 ASI консалтинг · Bbi-ni",
+        asiSub: "ASI консалтингті пайдаланыңыз.",
+        chatPlaceholder: "ASI консалтинг · Bbi-ni-ден сұрау",
+        send: "Жіберу",
+        mediaTitle: "📺 YouTube және TikTok",
+        mediaSub: "ASI консалтинг · Арналар",
+        home: "Басты бет", rate: "Мөлшерлеме", bank: "Банк", glasses: "Көзілдірік",
+        openLink: "Ашу", close: "Жабу",
+        ubiRewardLine: "Пайыздан бөлек UBI сыйақыларымен де Pi артады.",
+        p6m: "6 Ай", p1y: "1 Жыл", p2y: "2 Жыл", p3y: "3 Жыл"
+      },
+      km: {
+        hero: "ហិរញ្ញវត្ថុឌីជីថលជំនាន់ថ្មី ដែលមនុស្សជាតិ និងបច្ចេកវិទ្យារួមគ្នា",
+        coreTitle: "គោលការណ៍ស្នូលទាំង ៥",
+        hubTitle: "មជ្ឈមណ្ឌលប្រព័ន្ធអេកូសកលទាំង ៩",
+        dashTitle: "ផ្ទាំងគ្រប់គ្រងទ្រព្យសម្បត្តិផ្ទាល់ខ្លួន",
+        piHold: "សមតុល្យ Pi ដែលបានភ្ជាប់",
+        accInt: "ការប្រាក់បូកបញ្ចូលផ្ទាល់",
+        tenTitle: "បណ្តាញ ១០ ថ្នាំង",
+        ratesTitle: "អត្រាការប្រាក់តាមកាលកំណត់",
+        supportTitle: "ប្រឹក្សា ASI និង Bbi-ni",
+        asiTitle: "🤖 ប្រឹក្សា ASI · Bbi-ni",
+        asiSub: "ប្រើប្រាស់សេវាប្រឹក្សា ASI។",
+        chatPlaceholder: "សួរទៅកាន់ប្រឹក្សា ASI · Bbi-ni",
+        send: "ផ្ញើ",
+        mediaTitle: "📺 YouTube និង TikTok",
+        mediaSub: "ប្រឹក្សា ASI · ប៉ុស្តិ៍",
+        home: "ទំព័រដើម", rate: "អត្រា", bank: "ធនាគារ", glasses: "វ៉ែនតា",
+        openLink: "បើក", close: "បិទ",
+        ubiRewardLine: "ក្រៅពីការប្រាក់ Pi ក៏កើនឡើងតាមរយៈរង្វាន់ UBI ផងដែរ។",
+        p6m: "៦ ខែ", p1y: "១ ឆ្នាំ", p2y: "២ ឆ្នាំ", p3y: "៣ ឆ្នាំ"
+      },
+      lo: {
+        hero: "ການເງິນດິຈິຕອນຍຸກໃໝ່ ທີ່ມະນຸດ ແລະ ເຕັກໂນໂລຊີຢູ່ຮ່ວມກັນ",
+        coreTitle: "5 ກົດລະບຽບ ແລະ ນະໂຍບາຍຫຼັກ",
+        hubTitle: "9 ສູນກາງລະບົບນິເວດໂລກ",
+        dashTitle: "ແດດບອດຊັບສິນສ່ວນຕົວ",
+        piHold: "ຍອດ Pi ທີ່ເຊື່ອມຕໍ່",
+        accInt: "ດອກເບ້ຍສະສົມແບບສົດໆ",
+        tenTitle: "ເຄືອຂ່າຍ 10 ໂໜດ",
+        ratesTitle: "ອັດຕາດອກເບ້ຍຕາມໄລຍະເວລາ",
+        supportTitle: "ທີ່ປຶກສາ ASI ແລະ Bbi-ni",
+        asiTitle: "🤖 ທີ່ປຶກສາ ASI · Bbi-ni",
+        asiSub: "ໃຊ້ບໍລິການທີ່ປຶກສາ ASI.",
+        chatPlaceholder: "ຖາມທີ່ປຶກສາ ASI · Bbi-ni",
+        send: "ສົ່ງ",
+        mediaTitle: "📺 YouTube ແລະ TikTok",
+        mediaSub: "ທີ່ປຶກສາ ASI · ຊ່ອງ",
+        home: "ໜ້າຫຼັກ", rate: "ດອກເບ້ຍ", bank: "ທະນາຄານ", glasses: "ແວ່ນຕາ",
+        openLink: "ເປີດ", close: "ປິດ",
+        ubiRewardLine: "ນອກຈາກດອກເບ້ຍແລ້ວ Pi ຍັງເພີ່ມຂຶ້ນຈາກລາງວັນ UBI.",
+        p6m: "6 ເດືອນ", p1y: "1 ປີ", p2y: "2 ປີ", p3y: "3 ປີ"
+      },
+      lv: {
+        hero: "Nākamās Paaudzes Digitālās Finanses Cilvēka un Tehnoloģiju Saskaņā",
+        coreTitle: "5 Pamata Noteikumi un Politikas",
+        hubTitle: "9 Globālie Ekosistēmas Mezgli",
+        dashTitle: "Personīgo Aktīvu Panelis",
+        piHold: "Saistītais Pi Atlikums",
+        accInt: "Uzkrātie Procenti Reāllaikā",
+        tenTitle: "10 Mezglu Sadalītais Tīkls",
+        ratesTitle: "Termiņnoguldījumu Likmes",
+        supportTitle: "ASI Konsultācijas un Bbi-ni",
+        asiTitle: "🤖 ASI Konsultācijas · Bbi-ni",
+        asiSub: "Izmantojiet ASI konsultācijas.",
+        chatPlaceholder: "Jautāt ASI Konsultācijām · Bbi-ni",
+        send: "Sūtīt",
+        mediaTitle: "📺 YouTube un TikTok",
+        mediaSub: "ASI Konsultācijas · Kanāli",
+        home: "Sākums", rate: "Likmes", bank: "Banka", glasses: "Brilles",
+        openLink: "Atvērt", close: "Aizvērt",
+        ubiRewardLine: "Pi pieaug papildus procentiem arī ar UBI atlīdzībām.",
+        p6m: "6 Mēneši", p1y: "1 Gads", p2y: "2 Gadi", p3y: "3 Gadi"
+      },
+      lt: {
+        hero: "Naujos Kartos Skaitmeniniai Finansai Žmogaus ir Technologijų Darnai",
+        coreTitle: "5 Pagrindinės Taisyklės ir Politika",
+        hubTitle: "9 Pasauliniai Ekosistemos Centrai",
+        dashTitle: "Asmeninio Turto Skydelis",
+        piHold: "Susietas Pi Likutis",
+        accInt: "Sukauptos Palūkanos Realiuoju Laiku",
+        tenTitle: "10 Mazgų Paskirstytas Tinklas",
+        ratesTitle: "Terminuotos Palūkanos",
+        supportTitle: "ASI Konsultacijos ir Bbi-ni",
+        asiTitle: "🤖 ASI Konsultacijos · Bbi-ni",
+        asiSub: "Pasinaudokite ASI konsultacijomis.",
+        chatPlaceholder: "Klausti ASI Konsultacijų · Bbi-ni",
+        send: "Siųsti",
+        mediaTitle: "📺 YouTube ir TikTok",
+        mediaSub: "ASI Konsultacijos · Kanalai",
+        home: "Pradžia", rate: "Palūkanos", bank: "Bankas", glasses: "Akiniai",
+        openLink: "Atidaryti", close: "Uždaryti",
+        ubiRewardLine: "Pi auga ne tik dėl palūkanų, bet ir dėl UBI atlygio.",
+        p6m: "6 Mėnesiai", p1y: "1 Metai", p2y: "2 Metai", p3y: "3 Metai"
+      },
+      ml: {
+        hero: "മനുഷ്യനും സാങ്കേതികവിദ്യയും ഒത്തുചേരുന്ന അടുത്ത തലമുറ ഡിജിറ്റൽ ഫിനാൻസ്",
+        coreTitle: "5 പ്രധാന നിയമങ്ങളും നയങ്ങളും",
+        hubTitle: "9 ആഗോള ഇക്കോസിസ്റ്റം ഹബുകൾ",
+        dashTitle: "വ്യക്തിഗത ആസ്തി ഡാഷ്ബോർഡ്",
+        piHold: "ലിങ്ക് ചെയ്ത Pi ബാലൻസ്",
+        accInt: "തത്സമയ സഞ്ചിത പലിശ",
+        tenTitle: "10-നോഡ് ശൃംഖല",
+        ratesTitle: "കാലാവധി പലിശ നിരക്കുകൾ",
+        supportTitle: "ASI കൺസൾട്ടിംഗ് & ബിബി-നി",
+        asiTitle: "🤖 ASI കൺസൾട്ടിംഗ് · ബിബി-നി",
+        asiSub: "ASI കൺസൾട്ടിംഗ് സേവനം ഉപയോഗിക്കുക.",
+        chatPlaceholder: "ASI കൺസൾട്ടിംഗിനോട് ചോദിക്കുക · ബിബി-നി",
+        send: "അയയ്ക്കുക",
+        mediaTitle: "📺 YouTube & TikTok",
+        mediaSub: "ASI കൺസൾട്ടിംഗ് · ചാനലുകൾ",
+        home: "ഹോം", rate: "നിരക്കുകൾ", bank: "ബാങ്ക്", glasses: "ഗ്ലാസസ്",
+        openLink: "തുറക്കുക", close: "അടയ്ക്കുക",
+        ubiRewardLine: "പലിശയ്ക്ക് പുറമെ UBI റിവാർഡുകളിലൂടെയും Pi വർദ്ധിക്കുന്നു.",
+        p6m: "6 മാസം", p1y: "1 വർഷം", p2y: "2 വർഷം", p3y: "3 വർഷം"
+      },
+      mn: {
+        hero: "Хүн төрөлхтөн ба технологи зэрэгцэн орших шинэ үеийн дижитал санхүү",
+        coreTitle: "5 үндсэн дүрэм, бодлого",
+        hubTitle: "9 дэлхийн экосистемийн төв",
+        dashTitle: "Хувийн хөрөнгийн самбар",
+        piHold: "Холбогдсон Pi үлдэгдэл",
+        accInt: "Бодит цагийн хуримтлагдсан хүү",
+        tenTitle: "10 зангилаат тархмал сүлжээ",
+        ratesTitle: "Хугацааны хүүгийн хувь",
+        supportTitle: "ASI зөвлөгөө ба Bbi-ni",
+        asiTitle: "🤖 ASI зөвлөгөө · Bbi-ni",
+        asiSub: "ASI зөвлөгөөг ашиглаарай.",
+        chatPlaceholder: "ASI зөвлөгөө · Bbi-ni-ээс асуух",
+        send: "Илгээх",
+        mediaTitle: "📺 YouTube ба TikTok",
+        mediaSub: "ASI зөвлөгөө · Сувгууд",
+        home: "Нүүр", rate: "Хүү", bank: "Банк", glasses: "Нүдний шил",
+        openLink: "Нээх", close: "Хаах",
+        ubiRewardLine: "Хүүгээс гадна UBI шагналаар Pi нэмэгдэнэ.",
+        p6m: "6 Сар", p1y: "1 Жил", p2y: "2 Жил", p3y: "3 Жил"
+      },
+      my: {
+        hero: "လူသားနှင့် နည်းပညာ အတူယှဉ်တွဲသော မျိုးဆက်သစ် ဒစ်ဂျစ်တယ် ဘဏ္ဍာရေး",
+        coreTitle: "အဓိက စည်းမျဉ်းနှင့် မူဝါဒ ၅ ခု",
+        hubTitle: "ကမ္ဘာလုံးဆိုင်ရာ ဂေဟစနစ် ဗဟိုဌာန ၉ ခု",
+        dashTitle: "ကိုယ်ပိုင် ပိုင်ဆိုင်မှု ဒက်ရှ်ဘုတ်",
+        piHold: "ချိတ်ဆက်ထားသော Pi လက်ကျန်",
+        accInt: "လက်ရှိ စုဆောင်းနေသော အတိုး",
+        tenTitle: "၁၀-Node ကွန်ရက်",
+        ratesTitle: "ကာလအလိုက် အတိုးနှုန်းများ",
+        supportTitle: "ASI အကြံပေး နှင့် Bbi-ni",
+        asiTitle: "🤖 ASI အကြံပေး · Bbi-ni",
+        asiSub: "ASI အကြံပေး ဝန်ဆောင်မှုကို အသုံးပြုပါ။",
+        chatPlaceholder: "ASI အကြံပေး · Bbi-ni ကို မေးရန်",
+        send: "ပို့ရန်",
+        mediaTitle: "📺 YouTube နှင့် TikTok",
+        mediaSub: "ASI အကြံပေး · ချန်နယ်များ",
+        home: "ပင်မ", rate: "အတိုးနှုန်း", bank: "ဘဏ်", glasses: "မျက်မှန်ဖုန်း",
+        openLink: "ဖွင့်ရန်", close: "ပိတ်ရန်",
+        ubiRewardLine: "အတိုးအပြင် UBI ဆုလာဘ်များကြောင့်လည်း Pi တိုးလာပါသည်။",
+        p6m: "၆ လ", p1y: "၁ နှစ်", p2y: "၂ နှစ်", p3y: "၃ နှစ်"
+      },
+      ne: {
+        hero: "मानवता र प्रविधि सँगसँगै हिँड्ने नयाँ पुस्ताको डिजिटल फाइनान्स",
+        coreTitle: "५ मुख्य नियम र नीतिहरू",
+        hubTitle: "९ विश्वव्यापी इकोसिस्टम हबहरू",
+        dashTitle: "व्यक्तिगत सम्पत्ति ड्यासबोर्ड",
+        piHold: "लिङ्क गरिएको Pi ब्यालेन्स",
+        accInt: "प्रत्यक्ष जम्मा भएको ब्याज",
+        tenTitle: "१०-नोड सञ्जाल",
+        ratesTitle: "अवधि अनुसार ब्याजदर",
+        supportTitle: "ASI परामर्श र बिबी-नी",
+        asiTitle: "🤖 ASI परामर्श · बिबी-नी",
+        asiSub: "ASI परामर्श सेवा प्रयोग गर्नुहोस्।",
+        chatPlaceholder: "ASI परामर्श · बिबी-नीलाई सोध्नुहोस्",
+        send: "पठाउनुहोस्",
+        mediaTitle: "📺 YouTube र TikTok",
+        mediaSub: "ASI परामर्श · च्यानलहरू",
+        home: "होम", rate: "ब्याजदर", bank: "बैंक", glasses: "चस्मा फोन",
+        openLink: "खोल्नुहोस्", close: "बन्द गर्नुहोस्",
+        ubiRewardLine: "ब्याज बाहेक UBI पुरस्कारबाट पनि Pi बढ्छ।",
+        p6m: "६ महिना", p1y: "१ वर्ष", p2y: "२ वर्ष", p3y: "३ वर्ष"
+      },
+      si: {
+        hero: "මානව වර්ගයා සහ තාක්ෂණය එක්වන නව පරම්පරාවේ ඩිජිටල් මූල් යය",
+        coreTitle: "මූලික රීති සහ ප් රතිපත්ති 5",
+        hubTitle: "ගෝලීය පරිසර පද්ධති මධ් යස්ථාන 9",
+        dashTitle: "පුද්ගලික වත්කම් උපකරණ පුවරුව",
+        piHold: "සම්බන්ධිත Pi ශේෂය",
+        accInt: "සජීවී සමුච්චිත පොලිය",
+        tenTitle: "නෝඩ් 10 ජාලය",
+        ratesTitle: "කාල සීමා පොලී අනුපාත",
+        supportTitle: "ASI උපදේශනය සහ බිබි-නි",
+        asiTitle: "🤖 ASI උපදේශනය · බිබි-නි",
+        asiSub: "ASI උපදේශන සේවාව භාවිතා කරන්න.",
+        chatPlaceholder: "ASI උපදේශනය · බිබි-නිගෙන් අසන්න",
+        send: "යවන්න",
+        mediaTitle: "📺 YouTube සහ TikTok",
+        mediaSub: "ASI උපදේශනය · නාලිකා",
+        home: "මුල් පිටුව", rate: "අනුපාත", bank: "බැංකුව", glasses: "කණ්ණාඩි",
+        openLink: "විවෘත කරන්න", close: "වසන්න",
+        ubiRewardLine: "පොලියට අමතරව UBI ත් යාග මගින්ද Pi වැඩි වේ.",
+        p6m: "මාස 6", p1y: "වසර 1", p2y: "වසර 2", p3y: "වසර 3"
       }
     };
 
-    const LANGUAGES_60 = [
-      { code: "ko", flag: "🇰🇷", name: "한국어" },
-      { code: "en", flag: "🇺🇸", name: "English" },
-      { code: "zh", flag: "🇨🇳", name: "中文 (简体)" },
-      { code: "zh-TW", flag: "🇹🇼", name: "中文 (繁體)" },
-      { code: "ja", flag: "🇯🇵", name: "日本語" },
-      { code: "vi", flag: "🇻🇳", name: "Tiếng Việt" },
-      { code: "id", flag: "🇮🇩", name: "Bahasa Indonesia" },
-      { code: "es", flag: "🇪🇸", name: "Español" },
-      { code: "tl", flag: "🇵🇭", name: "Tagalog" },
-      { code: "fr", flag: "🇫🇷", name: "Français" },
-      { code: "de", flag: "🇩🇪", name: "Deutsch" },
-      { code: "ru", flag: "🇷🇺", name: "Русский" },
-      { code: "ar", flag: "🇸🇦", name: "العربية" },
-      { code: "hi", flag: "🇮🇳", name: "हिन्दी" },
-      { code: "pt", flag: "🇧🇷", name: "Português" },
-      { code: "th", flag: "🇹🇭", name: "ไทย" },
-      { code: "ms", flag: "🇲🇾", name: "Bahasa Melayu" },
-      { code: "tr", flag: "🇹🇷", name: "Türkçe" },
-      { code: "it", flag: "🇮🇹", name: "Italiano" },
-      { code: "nl", flag: "🇳🇱", name: "Nederlands" },
-      { code: "pl", flag: "🇵🇱", name: "Polski" },
-      { code: "uk", flag: "🇺🇦", name: "Українська" },
-      { code: "sv", flag: "🇸🇪", name: "Svenska" },
-      { code: "no", flag: "🇳🇴", name: "Norsk" },
-      { code: "da", flag: "🇩🇰", name: "Dansk" },
-      { code: "fi", flag: "🇫🇮", name: "Suomi" },
-      { code: "cs", flag: "🇨🇿", name: "Čeština" },
-      { code: "hu", flag: "🇭🇺", name: "Magyar" },
-      { code: "ro", flag: "🇷🇴", name: "Română" },
-      { code: "el", flag: "🇬🇷", name: "Ελληνικά" },
-      { code: "he", flag: "🇮🇱", name: "עברית" },
-      { code: "fa", flag: "🇮🇷", name: "فارسی" },
-      { code: "ur", flag: "🇵🇰", name: "اردو" },
-      { code: "bn", flag: "🇧🇩", name: "বাংলা" },
-      { code: "ta", flag: "🇮🇳", name: "தமிழ்" },
-      { code: "te", flag: "🇮🇳", name: "తెలుగు" },
-      { code: "mr", flag: "🇮🇳", name: "मराठी" },
-      { code: "gu", flag: "🇮🇳", name: "ગુજરાતી" },
-      { code: "kn", flag: "🇮🇳", name: "ಕನ್ನಡ" },
-      { code: "ml", flag: "🇮🇳", name: "മലയാളം" },
-      { code: "pa", flag: "🇮🇳", name: "ਪੰਜਾਬੀ" },
-      { code: "sw", flag: "🇰🇪", name: "Kiswahili" },
-      { code: "af", flag: "🇿🇦", name: "Afrikaans" },
-      { code: "am", flag: "🇪🇹", name: "አማርኛ" },
-      { code: "my", flag: "🇲🇲", name: "မြန်မာ" },
-      { code: "km", flag: "🇰🇭", name: "ខ្មែរ" },
-      { code: "lo", flag: "🇱🇦", name: "ລາວ" },
-      { code: "mn", flag: "🇲🇳", name: "Монгол" },
-      { code: "kk", flag: "🇰🇿", name: "Қазақ" },
-      { code: "uz", flag: "🇺🇿", name: "Oʻzbek" },
-      { code: "az", flag: "🇦🇿", name: "Azərbaycan" },
-      { code: "ka", flag: "🇬🇪", name: "ქართული" },
-      { code: "hy", flag: "🇦🇲", name: "Հայերեն" },
-      { code: "bg", flag: "🇧🇬", name: "Български" },
-      { code: "hr", flag: "🇭🇷", name: "Hrvatski" },
-      { code: "sr", flag: "🇷🇸", name: "Српски" },
-      { code: "sk", flag: "🇸🇰", name: "Slovenčina" },
-      { code: "sl", flag: "🇸🇮", name: "Slovenščina" },
-      { code: "et", flag: "🇪🇪", name: "Eesti" },
-      { code: "lv", flag: "🇱🇻", name: "Latviešu" }
-    ];
-
-    const I18N_DICT = Object.fromEntries(
-      LANGUAGES_60.map(({ code, name }) => [
-        code,
-        {
-          ...BASE_DICT,
-          ...(OVERRIDES[code] || {}),
-          ref_badge: OVERRIDES[code]?.ref_badge || `${BASE_DICT.ref_badge} · ${name}`
-        }
-      ])
-    );
+    const ALL_60_DICT = {};
+    LANGS_60.forEach((lang) => {
+      ALL_60_DICT[lang.code] = { ...EN_DICT, ...(CUSTOM_LANGS[lang.code] || {}) };
+    });
 
     const STORAGE_KEY = "hk_worldbank_lang";
-    const langToggleBtn = document.getElementById("langToggleBtn");
-    const langMenu = document.getElementById("langMenu");
-    const langLabelEl = document.getElementById("current-language-label");
 
-    function renderLanguageMenu() {
-      langMenu.innerHTML = LANGUAGES_60.map((item) => {
-        const label = `${item.name} (${item.code.toUpperCase()})`;
-        return `<button type="button" class="lang-item" data-lang="${item.code}" data-label="${label}">${item.flag} ${label}</button>`;
-      }).join("");
+    function getCurrentLangObj() {
+      return LANGS_60[langIdx] || LANGS_60[0];
     }
 
-    renderLanguageMenu();
-    const langItems = Array.from(document.querySelectorAll(".lang-item"));
-
-    function applyLanguage(langCode) {
-      const targetLang = I18N_DICT[langCode] ? langCode : "ko";
-      const dict = I18N_DICT[targetLang];
-
-      document.documentElement.lang = targetLang;
-      if (dict.page_title) {
-        document.title = dict.page_title;
-      }
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        if (dict[key]) {
-          el.setAttribute("placeholder", dict[key]);
-        }
-      });
-
-      langItems.forEach((item) => {
-        const isSelected = item.getAttribute("data-lang") === targetLang;
-        item.classList.toggle("active", isSelected);
-        if (isSelected && langLabelEl) {
-          langLabelEl.textContent = item.getAttribute("data-label") || targetLang.toUpperCase();
-        }
-      });
-
-      try {
-        localStorage.setItem(STORAGE_KEY, targetLang);
-      } catch (_) {}
+    function getCurrentDict() {
+      const code = getCurrentLangObj().code;
+      return ALL_60_DICT[code] || EN_DICT;
     }
 
-    langToggleBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = langMenu.classList.toggle("open");
-      langToggleBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    langItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        const selectedLang = item.getAttribute("data-lang");
-        applyLanguage(selectedLang);
-        langMenu.classList.remove("open");
-        langToggleBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!document.getElementById("langBox").contains(e.target)) {
-        langMenu.classList.remove("open");
-        langToggleBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    function bindAccordion(btnId, panelId, arrowId) {
-      const btn = document.getElementById(btnId);
-      const panel = document.getElementById(panelId);
-      const arrow = document.getElementById(arrowId);
-      btn.addEventListener("click", () => {
-        const opened = panel.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(opened));
-        if (arrow) arrow.textContent = opened ? "▴" : "▾";
-      });
-    }
-
-    bindAccordion("rateToggleBtn", "ratePanel", "rateArrow");
-    bindAccordion("whitepaperToggleBtn", "whitepaperPanel", "whitepaperArrow");
-    bindAccordion("faqToggleBtn", "faqPanel", "faqArrow");
-
-    const whitepaperListEl = document.getElementById("whitepaperList");
-    const whitepaperSearchEl = document.getElementById("whitepaperSearch");
-
-    function renderWhitepaper(keyword = "") {
-      const q = keyword.trim().toLowerCase();
-      const rows = WHITEPAPER_100
-        .map((text, idx) => ({ num: idx + 1, text }))
-        .filter((row) => !q || row.text.toLowerCase().includes(q) || String(row.num) === q);
-
-      whitepaperListEl.innerHTML = rows.length
-        ? rows.map((r) => `
-            <div class="wp-item">
-              <span class="wp-num">#${String(r.num).padStart(2, "0")}</span>
-              <span>${r.text}</span>
-            </div>
-          `).join("")
-        : `<div class="wp-item"><span>검색 결과가 없습니다.</span></div>`;
-    }
-
-    whitepaperSearchEl.addEventListener("input", (e) => renderWhitepaper(e.target.value));
-    renderWhitepaper();
-
-    const faqListEl = document.getElementById("faqList");
-    const faqSearchEl = document.getElementById("faqSearch");
-
-    function renderFaq(keyword = "") {
-      const q = keyword.trim().toLowerCase();
-      const rows = FAQ_20.filter(
-        (item) => !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)
+    function tr(key, vars = {}) {
+      const raw = getCurrentDict()[key] ?? EN_DICT[key] ?? "";
+      return Object.entries(vars).reduce(
+        (acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)),
+        raw
       );
-
-      faqListEl.innerHTML = rows.length
-        ? rows.map((item) => `
-            <div class="faq-item">
-              <div class="faq-q">${item.q}</div>
-              <div class="faq-a">${item.a}</div>
-            </div>
-          `).join("")
-        : `<div class="faq-item"><div class="faq-a">검색 결과가 없습니다.</div></div>`;
     }
 
-    faqSearchEl.addEventListener("input", (e) => renderFaq(e.target.value));
-    renderFaq();
+    function getCoreItems() {
+      const d = getCurrentDict();
+      return [
+        { title: d.c1t, body: d.c1b },
+        { title: d.c2t, body: d.c2b },
+        { title: d.c3t, body: d.c3b },
+        { title: d.c4t, body: d.c4b },
+        { title: d.c5t, body: d.c5b }
+      ];
+    }
 
-    const liveInterestEl = document.getElementById("liveInterest");
-    let accrued = 0;
+    function getHubItems() {
+      const d = getCurrentDict();
+      return [
+        { title: d.h1t, body: d.h1b, url: "" },
+        { title: d.h2t, body: d.h2b, url: "https://ljw2358.github.io/HK-NEXUS" },
+        { title: d.h3t, body: d.h3b, url: "" },
+        { title: d.h4t, body: d.h4b, url: "" },
+        { title: d.h5t, body: d.h5b, url: "" },
+        { title: d.h6t, body: d.h6b, url: "" },
+        { title: d.h7t, body: d.h7b, url: "" },
+        { title: d.h8t, body: d.h8b, url: "" },
+        { title: d.h9t, body: d.h9b, url: "" }
+      ];
+    }
+
+    function getTenNodes() {
+      const d = getCurrentDict();
+      return [
+        { id: 1, icon: "🔗", name: d.n1, tag: d.n1t },
+        { id: 2, icon: "➤", name: d.n2, tag: d.n2t },
+        { id: 3, icon: "💳", name: d.n3, tag: d.n3t },
+        { id: 4, icon: "🏦", name: d.n4, tag: d.n4t },
+        { id: 5, icon: "🎁", name: d.n5, tag: d.n5t },
+        { id: 6, icon: "🌱", name: d.n6, tag: d.n6t },
+        { id: 7, icon: "⇄", name: d.n7, tag: d.n7t },
+        { id: 8, icon: "⚡", name: d.n8, tag: d.n8t },
+        { id: 9, icon: "◈", name: d.n9, tag: d.n9t },
+        { id: 10, icon: "π", name: d.n10, tag: d.n10t }
+      ];
+    }
+
+    function getTermRates() {
+      const d = getCurrentDict();
+      return [
+        { period: d.p6m, rate: "4~7%", midRate: 0.055 },
+        { period: d.p1y, rate: "6~10%", midRate: 0.08 },
+        { period: d.p2y, rate: "8~17%", midRate: 0.125 },
+        { period: d.p3y, rate: "10~18%", midRate: 0.14 }
+      ];
+    }
+
+    function loadSavedLangIndex() {
+      const savedCode = localStorage.getItem(STORAGE_KEY);
+      if (!savedCode) return 0;
+      const found = LANGS_60.findIndex((l) => l.code === savedCode);
+      return found >= 0 ? found : 0;
+    }
+
+    let langIdx = loadSavedLangIndex();
+    let selectedNodeId = 4;
+    let openLayers = { l1: true, l2: true, l3: true };
+    let walletLinked = true;
+    let piHoldings = 11778.8954;
+    let accumulatedInterest = 142.3810;
+    let activeDepositPrincipal = 100.0;
+    let activeDepositTerm = "1년 (6~10%)";
+    let chatMessages = [];
+
+    const langSelect = document.getElementById("langSelect");
+    LANGS_60.forEach((item, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = item.label;
+      langSelect.appendChild(opt);
+    });
+    langSelect.value = String(langIdx);
+
+    function setLanguageByIndex(newIdx) {
+      const safeIdx = Math.max(0, Math.min(LANGS_60.length - 1, Number(newIdx) || 0));
+      langIdx = safeIdx;
+      langSelect.value = String(safeIdx);
+      const langObj = getCurrentLangObj();
+      localStorage.setItem(STORAGE_KEY, langObj.code);
+      rebuildChatWithLang();
+      applyAll();
+    }
+
+    langSelect.addEventListener("change", (e) => {
+      setLanguageByIndex(e.target.value);
+    });
+
+    function rebuildChatWithLang() {
+      const holdStr = piHoldings.toFixed(4);
+      const accStr = accumulatedInterest.toFixed(4);
+      chatMessages = [
+        { cls: "bubble-asi", text: tr("chatGreeting") },
+        { cls: "bubble-asi", text: tr("chatReply", { hold: holdStr, acc: accStr }) }
+      ];
+      renderChat();
+    }
+
+    function renderChat() {
+      const chatBox = document.getElementById("chatBox");
+      chatBox.innerHTML = "";
+      chatMessages.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = m.cls;
+        div.textContent = m.text;
+        chatBox.appendChild(div);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function applyAll() {
+      const l = getCurrentLangObj();
+      const d = getCurrentDict();
+      document.documentElement.lang = l.code;
+      document.documentElement.dir = RTL_CODES.has(l.code) ? "rtl" : "ltr";
+      document.title = `HKWB — ${d.hero}`;
+      document.getElementById("langBadge").textContent = l.label;
+      document.getElementById("heroTitle").textContent = d.hero;
+      document.getElementById("drawerCoreTitle").textContent = d.coreTitle;
+      document.getElementById("drawerHubTitle").textContent = d.hubTitle;
+      document.getElementById("dashTitle").textContent = d.dashTitle;
+      document.getElementById("piHoldLabel").textContent = d.piHold;
+      document.getElementById("accIntLabel").textContent = d.accInt;
+      document.getElementById("tenTitle").textContent = d.tenTitle;
+      document.getElementById("ratesTitle").textContent = d.ratesTitle;
+      document.getElementById("supportTitle").textContent = d.supportTitle;
+      document.getElementById("asiTitle").textContent = d.asiTitle;
+      document.getElementById("asiSub").textContent = d.asiSub;
+      document.getElementById("chatInput").placeholder = d.chatPlaceholder;
+      document.getElementById("chatSendBtn").textContent = d.send;
+      document.getElementById("mediaTitle").textContent = d.mediaTitle;
+      document.getElementById("mediaSub").textContent = d.mediaSub;
+      document.getElementById("bHomeLbl").textContent = d.home;
+      document.getElementById("bRateLbl").textContent = d.rate;
+      document.getElementById("bBankLbl").textContent = d.bank;
+      document.getElementById("bGlassesLbl").textContent = d.glasses;
+      document.getElementById("bigModalLink").textContent = d.openLink;
+      document.getElementById("bigModalClose").textContent = d.close;
+
+      renderBalances();
+      renderDrawer();
+      renderTenGrid();
+      renderOnionLayers();
+      renderTermRates();
+      renderChat();
+    }
+
+    function renderBalances() {
+      document.getElementById("piHoldVal").textContent = `${piHoldings.toLocaleString("en-US", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+      })} π`;
+      document.getElementById("accIntVal").textContent = `+ ${accumulatedInterest.toLocaleString("en-US", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+      })} π`;
+    }
+
     setInterval(() => {
-      accrued += 0.000014;
-      liveInterestEl.textContent = `+${accrued.toFixed(6)} PI`;
+      accumulatedInterest = Number((accumulatedInterest + 0.0004).toFixed(4));
+      renderBalances();
     }, 1000);
 
-    let savedLang = "ko";
-    try {
-      savedLang = localStorage.getItem(STORAGE_KEY) || "ko";
-    } catch (_) {}
-    applyLanguage(savedLang);
+    const bigModalBg = document.getElementById("bigModalBg");
+    const bigModalTitle = document.getElementById("bigModalTitle");
+    const bigModalBody = document.getElementById("bigModalBody");
+    const bigModalLink = document.getElementById("bigModalLink");
+
+    function openBigModal(title, body, url) {
+      bigModalTitle.textContent = title;
+      bigModalBody.textContent = body;
+      if (url) {
+        bigModalLink.href = url;
+        bigModalLink.style.display = "inline-block";
+      } else {
+        bigModalLink.style.display = "none";
+      }
+      bigModalBg.classList.add("open");
+    }
+
+    function closeBigModal() {
+      bigModalBg.classList.remove("open");
+    }
+
+    document.getElementById("bigModalX").addEventListener("click", closeBigModal);
+    document.getElementById("bigModalClose").addEventListener("click", closeBigModal);
+    bigModalBg.addEventListener("click", (e) => {
+      if (e.target === bigModalBg) closeBigModal();
+    });
+
+    const drawer = document.getElementById("drawer");
+    const drawerBg = document.getElementById("drawerBg");
+    function openDrawer() { drawer.classList.add("open"); drawerBg.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); drawerBg.classList.remove("open"); }
+    document.getElementById("hamBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBg.addEventListener("click", closeDrawer);
+
+    function renderDrawer() {
+      const coreEl = document.getElementById("drawerCoreList");
+      const hubEl = document.getElementById("drawerHubList");
+      coreEl.innerHTML = "";
+      hubEl.innerHTML = "";
+
+      getCoreItems().forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "drawer-card";
+        btn.innerHTML = `<div class="drawer-item-head"><span>${item.title}</span><span>›</span></div><div class="drawer-item-body">${item.body}</div>`;
+        btn.onclick = () => { closeDrawer(); openBigModal(item.title, item.body, ""); };
+        coreEl.appendChild(btn);
+      });
+
+      getHubItems().forEach((hub) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "drawer-card";
+        btn.innerHTML = `<div class="drawer-item-head"><span>${hub.title}</span><span>✦</span></div><div class="drawer-item-body">${hub.body}</div>`;
+        btn.onclick = () => { closeDrawer(); openBigModal(hub.title, hub.body, hub.url || ""); };
+        hubEl.appendChild(btn);
+      });
+    }
+
+    function renderTenGrid() {
+      const grid = document.getElementById("tenGrid");
+      grid.innerHTML = "";
+      getTenNodes().forEach((node) => {
+        const card = document.createElement("div");
+        card.className = "node-card" + (node.id === selectedNodeId ? " active" : "");
+        card.onclick = () => {
+          selectedNodeId = node.id;
+          openLayers = { l1: true, l2: true, l3: true };
+          renderTenGrid();
+          renderOnionLayers();
+        };
+        card.innerHTML = `
+          <div class="node-icon-box">${node.icon}</div>
+          <div class="node-name">${node.name}</div>
+          <div class="node-tag">${node.tag}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function makeLayer(layerKey, headText, innerHtml) {
+      const wrap = document.createElement("div");
+      wrap.className = "onion-layer" + (openLayers[layerKey] ? " open" : "");
+
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "onion-head";
+      head.innerHTML = `<span>${headText}</span><span class="arrow">${openLayers[layerKey] ? "▾" : "▸"}</span>`;
+      head.onclick = () => {
+        openLayers[layerKey] = !openLayers[layerKey];
+        renderOnionLayers();
+      };
+
+      const body = document.createElement("div");
+      body.className = "onion-body";
+      body.innerHTML = innerHtml;
+
+      wrap.appendChild(head);
+      wrap.appendChild(body);
+      return wrap;
+    }
+
+    function renderOnionLayers() {
+      const panel = document.getElementById("onionPanel");
+      panel.innerHTML = "";
+      const nodes = getTenNodes();
+      const rates = getTermRates();
+      const node = nodes.find((n) => n.id === selectedNodeId) || nodes[3];
+      const title = `${node.id}. ${node.name}`;
+
+      if (node.id === 4) {
+        const termOptionsHtml = rates.map((r, idx) =>
+          `<option value="${r.midRate}|${r.period} (${r.rate})" ${idx === 1 ? "selected" : ""}>${r.period} · ${r.rate}</option>`
+        ).join("");
+
+        panel.appendChild(
+          makeLayer(
+            "l1",
+            `🧅 ${tr("depLayer1", { title })}`,
+            `
+            <div class="field-row">
+              <input id="depAmt" class="ctrl-input" type="number" step="0.0001" min="0" value="100" />
+              <select id="depTerm" class="ctrl-select">${termOptionsHtml}</select>
+            </div>
+            `
+          )
+        );
+        panel.appendChild(
+          makeLayer("l2", `🧅 ${tr("depLayer2")}`, `<div id="depCalcBox" class="calc-box"></div>`)
+        );
+        panel.appendChild(
+          makeLayer(
+            "l3",
+            `🧅 ${tr("depLayer3")}`,
+            `
+            <div class="field-row">
+              <button id="depStartBtn" class="gold-btn" type="button">${tr("depStartBtn")}</button>
+              <button id="depEarlyBtn" class="sub-btn" type="button">${tr("depEarlyBtn")}</button>
+            </div>
+            <div id="depResultLog" class="calc-box">${tr("depCurrentLog", { principal: activeDepositPrincipal.toFixed(4), term: activeDepositTerm })}</div>
+            `
+          )
+        );
+
+        const refreshDepCalc = () => {
+          const amt = Math.max(0, Number(document.getElementById("depAmt").value) || 0);
+          const [rateStr, termLabel] = document.getElementById("depTerm").value.split("|");
+          const rate = Number(rateStr);
+          const estMaturityInt = (amt * rate).toFixed(4);
+          const early2Pct = (amt * 0.02).toFixed(4);
+          document.getElementById("depCalcBox").textContent = tr("depCalcText", {
+            term: termLabel,
+            est: estMaturityInt,
+            early: early2Pct,
+            total: (amt + Number(early2Pct)).toFixed(4)
+          });
+        };
+
+        document.getElementById("depAmt").addEventListener("input", refreshDepCalc);
+        document.getElementById("depTerm").addEventListener("change", refreshDepCalc);
+        refreshDepCalc();
+
+        document.getElementById("depStartBtn").addEventListener("click", () => {
+          const amt = Number(document.getElementById("depAmt").value);
+          if (!Number.isFinite(amt) || amt <= 0 || piHoldings < amt) return;
+          const [, termLabel] = document.getElementById("depTerm").value.split("|");
+          piHoldings = Number((piHoldings - amt).toFixed(4));
+          activeDepositPrincipal = Number((activeDepositPrincipal + amt).toFixed(4));
+          activeDepositTerm = termLabel;
+          renderBalances();
+          document.getElementById("depResultLog").textContent = tr("depDoneLog", {
+            amt: amt.toFixed(4),
+            term: termLabel,
+            total: activeDepositPrincipal.toFixed(4)
+          });
+        });
+
+        document.getElementById("depEarlyBtn").addEventListener("click", () => {
+          if (activeDepositPrincipal <= 0) return;
+          const prevPrincipal = activeDepositPrincipal;
+          const earlyYield = Number((prevPrincipal * 0.02).toFixed(4));
+          const returned = Number((prevPrincipal + earlyYield).toFixed(4));
+          piHoldings = Number((piHoldings + returned).toFixed(4));
+          accumulatedInterest = Number((accumulatedInterest + earlyYield).toFixed(4));
+          document.getElementById("depResultLog").textContent = tr("depEarlyDoneLog", {
+            principal: prevPrincipal.toFixed(4),
+            yieldAmt: earlyYield.toFixed(4),
+            returned: returned.toFixed(4)
+          });
+          activeDepositPrincipal = 0;
+          renderBalances();
+        });
+        return;
+      }
+
+      let body1 = `<div class="field-row"><input id="nAmt" class="ctrl-input" type="number" step="0.0001" min="0" value="10" /><input id="nExtra" class="ctrl-input" type="text" placeholder="${tr("addrMemoPlaceholder")}" /></div>`;
+      if (node.id === 1) {
+        body1 = `<div class="field-row"><select id="nSel" class="ctrl-select"><option value="Pi Wallet">Pi Browser Wallet</option><option value="Multi-Sig">HK Multi-Sig Vault</option></select></div>`;
+      } else if (node.id === 6) {
+        body1 = `
+          <div class="ubi-only-banner">${tr("ubiRewardLine")}</div>
+          <div class="field-row"><input id="nAmt" class="ctrl-input" type="number" step="0.0001" min="0" value="12.5" /></div>
+        `;
+      } else if (node.id === 10) {
+        body1 = `<div class="calc-box">${tr("piLedgerText", { hold: piHoldings.toFixed(4), acc: accumulatedInterest.toFixed(4) })}</div>`;
+      }
+
+      panel.appendChild(makeLayer("l1", `🧅 ${tr("layer1Title", { title })}`, body1));
+      panel.appendChild(
+        makeLayer("l2", `🧅 ${tr("layer2Title")}`, `<div id="nPreview" class="calc-box">${walletLinked ? tr("statusConnected") : tr("statusDisconnected")}</div>`)
+      );
+      panel.appendChild(
+        makeLayer(
+          "l3",
+          `🧅 ${tr("layer3Title")}`,
+          `<div class="field-row"><button id="nRunBtn" class="gold-btn" type="button">${tr("runActionBtn", { name: node.name })}</button></div><div id="nLog" class="calc-box">${tr("waitingMsg")}</div>`
+        )
+      );
+
+      document.getElementById("nRunBtn").addEventListener("click", () => {
+        if (node.id === 1) {
+          walletLinked = !walletLinked;
+          document.getElementById("nPreview").textContent = walletLinked ? tr("statusConnected") : tr("statusDisconnected");
+          document.getElementById("nLog").textContent = walletLinked ? tr("walletConnectedMsg") : tr("walletDisconnectedMsg");
+          return;
+        }
+        if (node.id === 10) {
+          renderBalances();
+          document.getElementById("nLog").textContent = tr("piSyncedMsg", { hold: piHoldings.toFixed(4) });
+          return;
+        }
+        const amt = Number(document.getElementById("nAmt")?.value);
+        if (!Number.isFinite(amt) || amt <= 0) return;
+
+        if ([2, 3, 7, 8, 9].includes(node.id)) {
+          if (piHoldings < amt) return;
+          piHoldings = Number((piHoldings - amt).toFixed(4));
+          if (node.id === 9) accumulatedInterest = Number((accumulatedInterest + amt * 0.08).toFixed(4));
+          document.getElementById("nLog").textContent = tr("spentDoneMsg", {
+            name: node.name,
+            amt: amt.toFixed(4),
+            hold: piHoldings.toFixed(4)
+          });
+        } else if ([5, 6].includes(node.id)) {
+          piHoldings = Number((piHoldings + amt).toFixed(4));
+          document.getElementById("nLog").textContent = tr("rewardDoneMsg", {
+            name: node.name,
+            amt: amt.toFixed(4),
+            hold: piHoldings.toFixed(4)
+          });
+        }
+        renderBalances();
+      });
+    }
+
+    function renderTermRates() {
+      const grid = document.getElementById("ratesGrid");
+      grid.innerHTML = "";
+      getTermRates().forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "rate-card";
+        card.onclick = () => {
+          selectedNodeId = 4;
+          openLayers = { l1: true, l2: true, l3: true };
+          renderTenGrid();
+          renderOnionLayers();
+          const sel = document.getElementById("depTerm");
+          if (sel) {
+            sel.value = `${item.midRate}|${item.period} (${item.rate})`;
+            sel.dispatchEvent(new Event("change"));
+          }
+          document.getElementById("secTen").scrollIntoView({ behavior: "smooth" });
+        };
+        card.innerHTML = `<div class="rate-period">${item.period}</div><div class="rate-range">${item.rate}</div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    function addMsg(cls, text) {
+      chatMessages.push({ cls, text });
+      renderChat();
+    }
+
+    rebuildChatWithLang();
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      if (!q) return;
+      addMsg("bubble-user", q);
+      chatInput.value = "";
+      setTimeout(() => {
+        addMsg("bubble-asi", tr("chatReply", {
+          hold: piHoldings.toFixed(4),
+          acc: accumulatedInterest.toFixed(4)
+        }));
+      }, 150);
+    });
+
+    function setBottomActive(id) {
+      ["bHome", "bRate", "bBank", "bGlasses"].forEach((k) => {
+        document.getElementById(k).classList.toggle("active", k === id);
+      });
+    }
+
+    function onBottomClick(tab) {
+      if (tab === "home") {
+        setBottomActive("bHome");
+        document.getElementById("secHome").scrollIntoView({ behavior: "smooth" });
+      } else if (tab === "rate") {
+        setBottomActive("bRate");
+        document.getElementById("secRates").scrollIntoView({ behavior: "smooth" });
+      } else if (tab === "bank") {
+        setBottomActive("bBank");
+        openBigModal(tr("bankModalTitle"), tr("bankModalBody"), "https://ljw2358.github.io/HK-BANK");
+      } else if (tab === "glasses") {
+        setBottomActive("bGlasses");
+        openBigModal(tr("glassesModalTitle"), tr("glassesModalBody"), "https://ljw2358.github.io/HK-NEXUS");
+      }
+    }
+
+    applyAll();
   </script>
 </body>
 </html>
