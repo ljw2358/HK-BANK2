@@ -69,13 +69,13 @@
       justify-content: center;
     }
 
-    /* 제일 위 HKWB: 34px 크게 강조 */
+    /* 제일 위 HKWB: 좀 더 크게 */
     .top-brand {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 900;
       color: var(--gold-bright);
-      letter-spacing: 1.6px;
-      text-shadow: 0 0 18px rgba(255, 234, 0, 0.72);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 18px rgba(255, 234, 0, 0.7);
       white-space: nowrap;
       line-height: 1;
     }
@@ -91,7 +91,7 @@
       cursor: pointer;
     }
 
-    /* 화면 고정 언어창 (단 1개: #fixedLangSelect) */
+    /* 화면 고정 언어창 */
     .fixed-lang-dock {
       position: fixed;
       top: 76px;
@@ -173,7 +173,7 @@
     }
 
     .entry-brand {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--gold-bright);
       text-align: center;
@@ -478,12 +478,12 @@
       gap: 5px;
     }
 
-    /* 그 밑에 있는 HKWB: 19px로 차분하게 축소 */
+    /* 그 밑에 있는 HKWB: 좀 작게 */
     .hero-brand-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 900;
       color: var(--gold);
-      letter-spacing: 0.7px;
+      letter-spacing: 0.8px;
     }
 
     .hero-ref-info {
@@ -960,7 +960,7 @@
     <button id="lockQuickBtn" class="lock-quick-btn" type="button" onclick="reopenEntryGate()">🔒 1차 잠금</button>
   </header>
 
-  <!-- 화면 고정 언어창 (단 1개) -->
+  <!-- 화면 고정 언어창 -->
   <div id="fixedLangDock" class="fixed-lang-dock" aria-label="Language Selector">
     <span class="fixed-lang-tag" id="fixedLangTag">🌐 60 LANGS</span>
     <select id="fixedLangSelect" class="lang-select" aria-label="60 Languages"></select>
@@ -1947,27 +1947,10 @@
 
     const RTL_CODES = new Set(["ar", "he", "fa", "ur"]);
 
-    function buildLocalizedFallback(langObj, baseMap) {
-      const n = langObj.name;
-      return {
-        ...baseMap,
-        hero: `HKWB (${n}) — ${baseMap.hero}`,
-        dashTitle: `${baseMap.dashTitle} · ${n}`,
-        tenTitle: `${baseMap.tenTitle} · ${n}`,
-        ratesTitle: `${baseMap.ratesTitle} · ${n}`,
-        supportTitle: `${baseMap.supportTitle} · ${n}`,
-        home: `${baseMap.home} (${n})`,
-        rate: `${baseMap.rate} (${n})`,
-        bank: `${baseMap.bank} (${n})`,
-        glasses: `${baseMap.glasses} (${n})`
-      };
-    }
-
     function buildFullDictionary(langObj) {
       if (langObj.code === "ko") return { ...BASE_DICT };
-      const custom = CUSTOM_LANGS[langObj.code];
-      const base = custom ? { ...EN_BASE, ...custom } : buildLocalizedFallback(langObj, EN_BASE);
-      const out = { ...base };
+      const custom = CUSTOM_LANGS[langObj.code] || {};
+      const out = { ...EN_BASE, ...custom };
       Object.keys(BASE_DICT).forEach((k) => {
         if (!out[k]) out[k] = EN_BASE[k] || BASE_DICT[k];
       });
