@@ -32,12 +32,12 @@
       background: radial-gradient(circle at 20% 0%, var(--bg-2), var(--bg-0) 64%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(var(--bottom-h) + 56px);
+      padding-bottom: calc(var(--bottom-h) + 28px);
       line-height: 1.5;
       top: 0 !important;
     }
 
-    /* 상단 헤더 */
+    /* 상단 헤더 (우상단 언어창 배치, 기존 '즉시 접속 활성' 삭제) */
     .topbar {
       position: sticky;
       top: 0;
@@ -46,90 +46,73 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 16px;
+      padding: 10px 14px;
       background: rgba(5, 9, 24, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .ham-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--gold);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    /* 제일 위 HKWB: 좀 더 크게 */
     .top-brand {
-      font-size: 32px;
+      font-size: clamp(24px, 5vw, 32px);
       font-weight: 900;
       color: var(--gold-bright);
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       text-shadow: 0 0 18px rgba(255, 234, 0, 0.7);
       white-space: nowrap;
       line-height: 1;
     }
 
-    .lock-quick-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(16, 27, 66, 0.9);
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* 화면 고정 언어창 */
+    /* 우상단 언어 선택 창 */
     .fixed-lang-dock {
-      position: fixed;
-      top: 76px;
-      right: 14px;
-      z-index: 85;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 11px;
-      border-radius: 14px;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 12px;
       background: rgba(8, 14, 36, 0.96);
       border: 1px solid rgba(255, 212, 59, 0.65);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
     }
 
     .fixed-lang-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       color: var(--cyan);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       white-space: nowrap;
     }
 
     .lang-select {
-      min-width: 185px;
-      max-width: 250px;
-      padding: 8px 12px;
-      border-radius: 11px;
+      min-width: 112px;
+      max-width: 190px;
+      padding: 6px 9px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 212, 59, 0.5);
       background: linear-gradient(135deg, #1b153d, #0f1b3d);
       color: #fde68a;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       outline: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
     .lang-select:hover,
@@ -137,7 +120,6 @@
       background: linear-gradient(135deg, #251c52, #15244f);
       border-color: var(--gold);
       color: var(--gold-bright);
-      box-shadow: 0 0 12px rgba(255, 212, 59, 0.25);
     }
 
     .lang-select option {
@@ -146,144 +128,7 @@
       font-weight: 700;
     }
 
-    /* 1차 진입 인증 게이트 (패턴 / 지문 / 숫자 택1) */
-    .entry-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: radial-gradient(circle at 50% 15%, #2a1363, #050918 70%);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow-y: auto;
-    }
-    .entry-gate.open { display: flex; }
-
-    .entry-card {
-      width: min(460px, 96vw);
-      background: rgba(12, 21, 54, 0.96);
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .entry-brand {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--gold-bright);
-      text-align: center;
-    }
-
-    .entry-sub {
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .auth-tab {
-      padding: 10px 8px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(5, 9, 24, 0.7);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .auth-tab.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-    }
-
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 68px);
-      gap: 14px;
-      justify-content: center;
-      margin: 6px auto;
-    }
-
-    .pat-dot {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 2px solid rgba(148, 163, 184, 0.35);
-      background: #080f26;
-      color: var(--cyan);
-      font-weight: 900;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .pat-dot.picked {
-      border-color: var(--gold-bright);
-      background: rgba(255, 212, 59, 0.22);
-      color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(255, 234, 0, 0.45);
-    }
-
-    .fp-box {
-      padding: 20px 14px;
-      border-radius: 16px;
-      border: 1px dashed rgba(56, 189, 248, 0.55);
-      background: rgba(8, 15, 38, 0.85);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .fp-sensor {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      border: 2px solid var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--cyan);
-      font-size: 38px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pin-input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 212, 59, 0.45);
-      background: #070d22;
-      color: var(--gold-bright);
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 8px;
-      text-align: center;
-      outline: none;
-    }
-
-    .auth-status {
-      min-height: 20px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--green);
-      text-align: center;
-    }
-
-    /* 삼선 메뉴 내 얼굴 등록 패널 */
+    /* 삼선 메뉴 내 6자세 얼굴인식 및 신분증 등록 패널 */
     .face-gate-card {
       background: rgba(8, 15, 38, 0.92);
       border: 1px solid var(--cyan);
@@ -478,7 +323,6 @@
       gap: 5px;
     }
 
-    /* 그 밑에 있는 HKWB: 좀 작게 */
     .hero-brand-title {
       font-size: 20px;
       font-weight: 900;
@@ -510,6 +354,20 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 212, 59, 0.3);
+    }
+
+    .qr-guide-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      cursor: pointer;
     }
 
     /* 섹션 공통 */
@@ -906,65 +764,37 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
     }
     .b-btn.active { color: var(--gold-bright); background: var(--gold-soft); }
+    .b-sub { font-size: 9.5px; color: var(--cyan); font-weight: 800; line-height: 1; }
 
-    @media (max-width: 640px) {
-      .fixed-lang-dock {
-        top: auto;
-        bottom: calc(var(--bottom-h) + 8px);
-        right: 10px;
-        left: 10px;
-        justify-content: space-between;
-      }
-      .lang-select {
-        min-width: 0;
-        max-width: none;
-        flex: 1;
-      }
+    @media (max-width: 480px) {
+      .fixed-lang-tag { display: none; }
+      .lang-select { min-width: 98px; max-width: 132px; font-size: 11.5px; padding: 6px 7px; }
     }
   </style>
 </head>
 <body>
-  <!-- 1차 진입 인증 게이트: 패턴 / 지문 / 숫자 택1 -->
-  <div id="entryGate" class="entry-gate open" role="dialog" aria-modal="true">
-    <div class="entry-card">
-      <div class="entry-brand" translate="no">HKWB</div>
-      <div id="entrySub" class="entry-sub">처음 진입 1차 인증: 패턴 · 지문 · 6자리 숫자 중 1개를 선택하세요.</div>
-
-      <div class="auth-tabs">
-        <button id="tabPattern" class="auth-tab active" type="button" onclick="switchAuthMode('pattern')">패턴</button>
-        <button id="tabFingerprint" class="auth-tab" type="button" onclick="switchAuthMode('fingerprint')">지문</button>
-        <button id="tabPin" class="auth-tab" type="button" onclick="switchAuthMode('pin')">숫자(6자리)</button>
-      </div>
-
-      <div id="authModeArea"></div>
-      <div id="authStatus" class="auth-status"></div>
-      <button id="unlockEntryBtn" class="gold-btn" type="button" onclick="completeEntryAuth()">인증 완료 &amp; 입장</button>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="header-left">
       <button id="hamBtn" class="ham-btn" type="button" aria-label="Navigator">☰</button>
       <span class="top-brand" translate="no">HKWB</span>
     </div>
-    <button id="lockQuickBtn" class="lock-quick-btn" type="button" onclick="reopenEntryGate()">🔒 1차 잠금</button>
-  </header>
 
-  <!-- 화면 고정 언어창 -->
-  <div id="fixedLangDock" class="fixed-lang-dock" aria-label="Language Selector">
-    <span class="fixed-lang-tag" id="fixedLangTag">🌐 60 LANGS</span>
-    <select id="fixedLangSelect" class="lang-select" aria-label="60 Languages"></select>
-  </div>
+    <!-- 우상단 고정 언어 창 -->
+    <div id="fixedLangDock" class="fixed-lang-dock" aria-label="Language Selector">
+      <span class="fixed-lang-tag" id="fixedLangTag">🌐 60 LANGS</span>
+      <select id="fixedLangSelect" class="lang-select" aria-label="60 Languages"></select>
+    </div>
+  </header>
 
   <div id="drawerBg" class="drawer-bg"></div>
   <aside id="drawer" class="drawer" aria-label="HKWB Navigator">
@@ -972,9 +802,9 @@
       <span class="drawer-title" id="drawerNavTitle">HKWB 네비게이터</span>
       <button id="closeDrawerBtn" class="close-btn" type="button" aria-label="Close">✕</button>
     </div>
-    <div class="drawer-sec" id="drawerFaceTitle">10대 분산 연동망 — 얼굴 등록</div>
+    <div class="drawer-sec" id="drawerFaceTitle">10대 분산 연동망 — 6자세 얼굴인식 &amp; 신분증 등록</div>
     <div id="drawerFaceBox"></div>
-    <div class="drawer-sec" id="drawerCoreTitle">5대 핵심 규정 &amp; 정책</div>
+    <div class="drawer-sec" id="drawerCoreTitle">이용약관 · 개인정보 · AML/KYC &amp; 핵심 규정</div>
     <div id="drawerCoreList" class="drawer-list"></div>
     <div class="drawer-sec" id="drawerHubTitle">9대 글로벌 에코시스템 허브</div>
     <div id="drawerHubList" class="drawer-list"></div>
@@ -994,6 +824,7 @@
 
       <div class="hero-meta-row">
         <span class="lang-pill" id="langBadge">1. 한국어</span>
+        <button class="qr-guide-chip" type="button" onclick="openNavigatorDocument('qrGuide')">▦ QR 코드 안내</button>
       </div>
     </section>
 
@@ -1101,10 +932,12 @@
     <button class="b-btn" id="bBank" type="button" onclick="onBottomClick('bank')">
       <span>🏦</span>
       <span id="bBankLbl">은행</span>
+      <span class="b-sub">COMING SOON</span>
     </button>
     <button class="b-btn" id="bGlasses" type="button" onclick="onBottomClick('glasses')">
       <span>👓</span>
       <span id="bGlassesLbl">안경폰</span>
+      <span class="b-sub">COMING SOON</span>
     </button>
   </nav>
 
@@ -1173,11 +1006,11 @@
     ];
 
     const CORE_5 = [
+      { key: "termsOfService", titleKey: "coreTermsTitle", bodyKey: "coreTermsBody" },
+      { key: "privacyPolicy", titleKey: "corePrivacyTitle", bodyKey: "corePrivacyBody" },
+      { key: "amlKycPolicy", titleKey: "coreAmlKycTitle", bodyKey: "coreAmlKycBody" },
       { key: "whitepaper100", titleKey: "core1Title", bodyKey: "core1Body" },
-      { key: "faq20", titleKey: "core2Title", bodyKey: "core2Body" },
-      { key: "policies3", titleKey: "core3Title", bodyKey: "core3Body" },
-      { key: "laws21", titleKey: "core4Title", bodyKey: "core4Body" },
-      { key: "fatf", titleKey: "core5Title", bodyKey: "core5Body" }
+      { key: "faq20", titleKey: "core2Title", bodyKey: "core2Body" }
     ];
 
     const HUBS_9 = [
@@ -1210,17 +1043,46 @@
       { periodKey: "p1y", rate: "6~10%", midRate: 0.08 },
       { periodKey: "p2y", rate: "8~14%", midRate: 0.11 },
       { periodKey: "p3y", rate: "10~18%", midRate: 0.14 },
-      { periodKey: "p5y", rate: "12~22%", midRate: 0.17 },
+      { periodKey: "p5y", rate: "15~23%", midRate: 0.19 },
       { periodKey: "pPromo", rateKey: "rPromo", midRate: 0.314 }
     ];
 
     const FACE_MOTIONS = [
+      { key: "front", labelKey: "faceFront" },
       { key: "right", labelKey: "faceRight" },
       { key: "left", labelKey: "faceLeft" },
       { key: "up", labelKey: "faceUp" },
       { key: "down", labelKey: "faceDown" },
       { key: "smile", labelKey: "faceSmile" }
     ];
+
+    const TERMS_OF_SERVICE_DETAIL = [
+      "■ HKWB 이용약관 (Terms of Service)",
+      "제1조 (목적) 본 약관은 HKWB 플랫폼이 제공하는 디지털 금융 연계, 예치·보상 안내 및 생태계 정보 서비스의 이용 조건과 절차를 규정합니다.",
+      "제2조 (이용자의 의무) 이용자는 관계 법령 및 본 약관을 준수해야 하며, 타인의 계정·인증 정보 도용이나 시스템 부정 이용 행위를 해서는 안 됩니다.",
+      "제3조 (서비스 변경 및 고지) 이율 고시 및 시스템 정책은 운영 상황에 따라 변경될 수 있으며 주요 사항은 공지 및 고객센터(support@hkwb.world)를 통해 안내합니다."
+    ].join("\n");
+
+    const PRIVACY_POLICY_DETAIL = [
+      "■ HKWB 개인정보 처리방침 (Privacy Policy)",
+      "1. 개인정보 수집 및 이용 목적: 본인 확인 및 보안 인증, 서비스 이용 문의 응대(support@hkwb.world), 법령상 의무 이행을 목적으로 처리합니다.",
+      "2. 보관 및 파기 원칙: 수집된 정보는 목적 달성 또는 법정 보유 기간 경과 후 지체 없이 파기하며, 외부 무단 제공 및 유출을 금지합니다.",
+      "3. 이용자 권리: 이용자는 언제든 자신의 개인정보 열람·정정·삭제 및 처리 정지를 요청할 수 있습니다."
+    ].join("\n");
+
+    const AML_KYC_POLICY_DETAIL = [
+      "■ HKWB AML / KYC 컴플라이언스 정책 안내",
+      "1. KYC(고객확인제도): 비정상 거래 예방과 투명한 계정 운영을 위해 단계적 신원·연동 확인 절차를 적용합니다.",
+      "2. AML(자금세탁방지): 고위험 거래 패턴 모니터링, 자금 출처 확인 및 글로벌 제재 리스트 대조 절차를 운영합니다.",
+      "3. 트래블룰 및 규제 준수: 주요 국제 기준 및 디지털 자산 규제 프레임워크에 부합하는 내부 통제 기준을 따릅니다."
+    ].join("\n");
+
+    const QR_GUIDE_DETAIL = [
+      "■ HKWB QR 코드 연동 안내",
+      "- 공식 도메인(hkwb.world / ljw2358.github.io/HKWB) 및 추천인 코드(ljw2358) 기반 연결을 지원합니다.",
+      "- 회사 공식 발급 QR 코드 및 연동 키가 확정되는 대로 해당 QR 스캔·연동 모듈에 반영할 수 있습니다.",
+      "- 문의 및 발급 확인: support@hkwb.world"
+    ].join("\n");
 
     const WHITEPAPER_100_ITEMS = Array.from({ length: 100 }, (_, i) => {
       const n = i + 1;
@@ -1234,7 +1096,7 @@
         "제7장. 다중서명 보안 & 원장 검증 구조",
         "제8장. 9대 글로벌 에코시스템 허브 & T165 랜드마크",
         "제9장. HK-NEXUS 안경폰 & HK-BANK 무점포 인터넷 은행 연계",
-        "제10장. 글로벌 컴플라이언스·21개국 법·FATF 트래블룰"
+        "제10장. 글로벌 컴플라이언스 & FATF 트래블룰"
       ];
       const ch = chapters[Math.floor((n - 1) / 10)];
       return `조항 ${String(n).padStart(3, "0")} [${ch}]: HKWB(hkwb.world / ljw2358.github.io/HKWB, 추천인 ljw2358)는 투명한 원장 검증과 UBI·구호 환원을 결합해 지속 가능한 디지털 금융 생태계를 구축합니다.`;
@@ -1243,19 +1105,19 @@
     const FAQ_20_ITEMS = [
       "Q01. HKWB와 HK-BANK의 차이는 무엇인가요? — HKWB는 파이코인 등 디지털 자산 기반 웹3 뱅킹(hkwb.world)이며, HK-BANK는 무점포 인터넷 은행(ljw2358.github.io/HK-BANK)입니다.",
       "Q02. 추천인 코드 기본값은 무엇인가요? — 소문자 ljw2358 입니다.",
-      "Q03. 순이익 배분 원칙은 어떻게 되나요? — UBI 30%, 회사 경영비 30%, HK 사회재단 30% 원칙이며 플랫폼 사회환원 기준 최대 60%까지 안내됩니다.",
+      "Q03. 순이익 배분 원칙은 어떻게 되나요? — UBI 30%, 회사 경영비 30%, HK 사회재단 30% 원칙이며 전략적 투자자본 필요 시 HK 사회재단이 활용됩니다.",
       "Q04. HK 사회재단의 자금은 언제 쓰이나요? — 기업 인수 등 전략적 투자자본이 필요한 핵심 국면에 활용됩니다.",
       "Q05. 인도주의 구호 후원 대상은 어디인가요? — 국경없는의사회, 세이브더칠드런, 유엔난민기구 3곳입니다.",
-      "Q06. 기간별 이율은 어떻게 운영되나요? — 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 12~22%, 프로모션 최대 31.4%로 운영되며 ASI 삐니가 시간마다 고시합니다.",
+      "Q06. 기간별 이율은 어떻게 운영되나요? — 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 프로모션 최대 31.4%로 운영되며 ASI 삐니가 시간마다 고시합니다.",
       "Q07. 중도 해지 시 이율은 어떻게 적용되나요? — 중도 해지 시 2% 이율이 적용됩니다.",
       "Q08. 양파까기식 3겹 패널은 어떻게 작동하나요? — 1겹 조건 설정, 2겹 반영 내역 확인, 3겹 즉시 실행으로 단계별 확인이 가능합니다.",
       "Q09. 10대 분산 연동망에는 어떤 기능이 있나요? — 지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량 10가지입니다.",
       "Q10. 기본소득(UBI) 탭에서는 무엇을 하나요? — 이자 외 UBI 보상으로 파이가 늘어나는 구조를 확인하고 수령을 진행합니다.",
-      "Q11. 60개국어 번역은 어떻게 전환하나요? — 고정 언어 드롭다운에서 1번 한국어부터 60번 시할라어까지 즉시 선택할 수 있습니다.",
+      "Q11. 60개국어 번역은 어떻게 전환하나요? — 우상단 고정 언어 드롭다운에서 1번 한국어부터 60번 시할라어까지 즉시 선택할 수 있습니다.",
       "Q12. ASI 컨설팅 '삐니'는 어떤 역할을 하나요? — 자산 운용 안내, 이율 고시 흐름, 연동 상태 안내를 지원합니다.",
       "Q13. 공식 유튜브와 틱톡 채널은 어디인가요? — @Hyekong2026 채널을 통해 안내됩니다.",
       "Q14. 고객 지원 이메일은 무엇인가요? — support@hkwb.world 입니다.",
-      "Q15. 21개국 디지털 자산법과 FATF 트래블룰은 왜 중요한가요? — 국경 간 송·수신 투명성과 규제 준수, 제재 리스트 검증을 위해 필수입니다.",
+      "Q15. 얼굴인식과 신분증 등록은 어떻게 되나요? — 6자세(정면·오른쪽·왼쪽·위·아래·미소 각 3초) 얼굴 인식 후 운전면허증 또는 주민등록증을 등록하고 성함을 기억해 인사합니다.",
       "Q16. 9대 글로벌 에코시스템 허브에는 무엇이 포함되나요? — 로봇, 스마트 글래스(HK-NEXUS), 도심항공교통, 인공태양, 퀀텀바이오, 우주모빌리티, 부품뱅크, 국방기술, T165 초특급 랜드마크 허브입니다.",
       "Q17. HK-NEXUS 안경폰의 핵심 기준은 무엇인가요? — 30g 이하 무게, 36시간 배터리, 스마트폰 없는 단독 구동, 다초점·변색 렌즈, 1인칭/3인칭 촬영, 피로 건강체크, SK·KT·LG A/S 연계입니다.",
       "Q18. T165 랜드마크 허브에는 어떤 특징이 있나요? — 165층 초특급 허브 구상으로 구호단체 입주 우선권이 반영됩니다.",
@@ -1263,62 +1125,13 @@
       "Q20. LP 스테이킹과 DEX 스왑은 어떻게 동작하나요? — 수량을 입력한 뒤 2겹 미리보기와 3겹 즉시 실행으로 잔고에 반영됩니다."
     ];
 
-    const THREE_POLICIES_DETAIL = [
-      "■ 정책 1: AML (자금세탁방지 · Anti-Money Laundering)",
-      "- 비정상 거래 패턴 탐지 및 고위험 주소 스크리닝",
-      "- 투명한 출처 확인과 거래 기록 보존 기준 준수",
-      "",
-      "■ 정책 2: 원장 무결성 & 거래 검증",
-      "- 실시간 원장 반영 및 거래 내역 검증 절차",
-      "- 투명한 잔고 및 이자 계산 기준 적용",
-      "",
-      "■ 정책 3: 다중서명(Multi-Sig) & 보안 정책",
-      "- 핵심 금고 및 대규모 이동 시 다중 서명 승인 구조",
-      "- 암호화 키 분리 및 접근 이력 감사 체계"
-    ].join("\n");
-
-    const TWENTY_ONE_COUNTRIES_LAW = [
-      "HKWB 준수 대상 주요 21개국 디지털 자산 규제 기준:",
-      "01. 대한민국 (가상자산이용자보호법 및 금융당국 가이드라인)",
-      "02. 미국 (연방·주별 디지털 자산 및 송금 규제 체계)",
-      "03. 유럽연합 EU (MiCA 가상자산시장법)",
-      "04. 일본 (자금결제법 및 스테이블·암호자산 규제)",
-      "05. 영국 (FCA 금융행위감독청 암호자산 규정)",
-      "06. 싱가포르 (MAS 지급결제법 및 DPT 라이선스)",
-      "07. 홍콩 (SFC 가상자산 거래·수탁 규제 프레임워크)",
-      "08. 아랍에미리트 UAE (VARA / ADGM 디지털 자산 규정)",
-      "09. 스위스 (FINMA 블록체인·DLT 규제)",
-      "10. 캐나다 (CSA 증권·암호자산 플랫폼 규제)",
-      "11. 호주 (ASIC 디지털 자산 및 AFSL 기준)",
-      "12. 독일 (BaFin 암호자산 수탁 및 라이선스)",
-      "13. 프랑스 (AMF / DASP 디지털 자산 서비스 규정)",
-      "14. 네덜란드 (DNB 암호자산 등록 및 AML 규정)",
-      "15. 스페인 (CNMV / Banco de España 규제)",
-      "16. 이탈리아 (OAM 가상자산 사업자 등록 및 EU MiCA)",
-      "17. 노르웨이 (금융당국 AML/가상자산 기준)",
-      "18. 스웨덴 (FI 금융감독청 가상자산 감독)",
-      "19. 브라질 (가상자산 법제 및 중앙은행 감독)",
-      "20. 인도 (FIU-IND 가상디지털자산 보고 및 규제)",
-      "21. 남아프리카공화국 (FSCA 암호자산 라이선스 체계)"
-    ].join("\n");
-
-    const FATF_TRAVEL_RULE_DETAIL = [
-      "■ FATF 트래블룰 (Travel Rule · 권고안 16) 이행",
-      "- 가상자산 송·수신 시 발신인 및 수취인 정보 검증 체계",
-      "- VASP(가상자산사업자) 간 안전한 원장 데이터 연계",
-      "",
-      "■ 글로벌 제재 리스트 대조 (Sanctions Screening)",
-      "- UN·OFAC·EU 등 국제 제재 명단 및 고위험 지갑 대조",
-      "- 제재 대상 의심 트랜잭션 자동 보류 및 컴플라이언스 검토"
-    ].join("\n");
-
-    const BASE_DICT = {
+    const KO_DICT = {
       hero: "인류와 기술이 공존하는 차세대 디지털 금융",
       refCodeLabel: "추천인 코드 (기본값):",
       domainLabel: "공식 도메인:",
       drawerNavTitle: "HKWB 네비게이터",
-      drawerFaceTitle: "10대 분산 연동망 — 얼굴 등록",
-      coreTitle: "5대 핵심 규정 & 정책",
+      drawerFaceTitle: "10대 분산 연동망 — 6자세 얼굴인식 & 신분증 등록",
+      coreTitle: "이용약관 · 개인정보 · AML/KYC & 핵심 규정",
       hubTitle: "9대 글로벌 에코시스템 허브",
       dashTitle: "개인 자산 대시보드",
       allocBadge: "순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30%",
@@ -1348,36 +1161,25 @@
       glasses: "안경폰",
       openLink: "바로 이동",
       close: "닫기",
-      lockQuick: "🔒 1차 잠금",
-      entrySub: "처음 진입 1차 인증: 패턴 · 지문 · 6자리 숫자 중 1개를 선택하세요.",
-      tabPattern: "패턴",
-      tabFingerprint: "지문",
-      tabPin: "숫자(6자리)",
-      unlockEntryBtn: "인증 완료 & 입장",
-      patGuide: "패턴 점 4개 이상을 순서대로 터치하세요.",
-      patClear: "패턴 초기화",
-      patPickedMsg: "선택된 패턴: {seq}",
-      patShortMsg: "점 4개 이상을 연결해 주세요.",
-      fpGuide: "아래 지문 센서를 눌러 생체 인증을 완료하세요.",
-      fpBtnTitle: "지문 스캔",
-      fpDoneMsg: "지문 인증이 확인되었습니다.",
-      pinPlaceholder: "6자리 숫자 입력 (예: 235800)",
-      pinShortMsg: "숫자 6자리를 입력해 주세요.",
-      pinDoneMsg: "6자리 숫자 인증이 확인되었습니다.",
-      faceGateTitle: "라이브 얼굴 등록",
-      faceGateDesc: "5가지 얼굴 동작(오른쪽·왼쪽·위로·아래로·웃기)을 순서대로 등록하세요.",
-      faceRight: "오른쪽 보기",
-      faceLeft: "왼쪽 보기",
-      faceUp: "위로 보기",
-      faceDown: "아래로 보기",
-      faceSmile: "웃기(미소)",
+      faceGateTitle: "6자세(각 3초) 얼굴인식 & 신분증 등록",
+      faceGateDesc: "정면·오른쪽·왼쪽·위·아래·미소(각 3초) 순서로 얼굴을 등록한 뒤 운전면허증 또는 주민등록증을 입력하세요.",
+      faceFront: "정면 3초",
+      faceRight: "오른쪽 3초",
+      faceLeft: "왼쪽 3초",
+      faceUp: "위로 3초",
+      faceDown: "아래로 3초",
+      faceSmile: "미소 3초",
       faceCameraBtn: "카메라 켜기",
-      faceCaptureBtn: "동작 등록 ({step})",
+      faceCaptureBtn: "3초 등록 ({step})",
       faceResetBtn: "초기화",
-      faceNeedAllMsg: "5가지 얼굴 동작({count}/5) 등록 대기 중",
-      faceAllDoneMsg: "5가지 얼굴 등록 완료!",
-      faceCurrentPrompt: "요청 동작: {motion}",
-      faceCameraErr: "카메라 권한이 없어 가상 스캔으로 등록됩니다.",
+      faceNeedAllMsg: "6자세 얼굴 인식({count}/6) 진행 중",
+      faceAllDoneMsg: "6자세 얼굴 인식 완료 — 신분증 성함을 등록하세요.",
+      faceCurrentPrompt: "현재 자세: {motion}",
+      faceCameraErr: "카메라 권한이 없어 가상 3초 스캔으로 진행됩니다.",
+      idNamePlaceholder: "신분증 성함 (예: 홍길동)",
+      idDocSelectLabel: "운전면허증 / 주민등록증 선택",
+      idSaveBtn: "신분증 등록 & 인사 확인",
+      idGreetMsg: "{name}님 어서오세요! HKWB 10대 분산 연동망 인증이 완료되었습니다.",
       n1Name: "지갑연결", n1Tag: "연동·상태",
       n2Name: "송금", n2Tag: "주소·전송",
       n3Name: "결제", n3Tag: "수단·승인",
@@ -1386,19 +1188,19 @@
       n6Name: "기본소득", n6Tag: "UBI·수령",
       n7Name: "스왑", n7Tag: "자산·교환",
       n8Name: "DEX 스왑", n8Tag: "풀·체결",
-      n9Name: "LP 스테이킹", n9Tag: "풀수량·수익",
+      n9Name: "LP 스테이킹", n9Tag: "풀·수익",
       n10Name: "PI 수량", n10Tag: "원장·동기화",
       p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년", pPromo: "프로모션", rPromo: "최대 31.4%",
-      core1Title: "1. 백서 100선",
-      core1Body: "• HKWB 웹3 디지털 금융 구조 및 10대 분산 연동망\n• 순이익 배분: UBI 30% · 회사 경영비 30% · HK 사회재단 30% (플랫폼 사회환원 최대 60%)\n• 구호 후원 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구\n• 공식 도메인: hkwb.world (ljw2358.github.io/HKWB) · 추천인: ljw2358",
-      core2Title: "2. FAQ 20선",
-      core2Body: "• 기간별 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 12~22%, 프로모션 최대 31.4%) 및 중도 해지(2% 적용)\n• 삐니(ASI) 매시간 변동 이율 고시 안내",
-      core3Title: "3. 3대 POLICIES",
-      core3Body: "• AML(자금세탁방지) · 원장 검증 · 다중서명(Multi-Sig) 보안 정책",
-      core4Title: "4. 21개국 디지털 자산법",
-      core4Body: "• 한국·미국·EU·일본·영국·싱가포르·홍콩·UAE·스위스 등 주요 21개국 디지털 자산 규제 기준 준수",
-      core5Title: "5. FATF 트래블룰 & 제재 검증",
-      core5Body: "• 송·수신 원장 검증 및 글로벌 제재 리스트 대조 시스템",
+      coreTermsTitle: "1. 이용약관 (Terms of Service)",
+      coreTermsBody: "• HKWB 서비스 이용 조건, 이용자 의무 및 공지 기준 안내",
+      corePrivacyTitle: "2. 개인정보 처리방침 (Privacy Policy)",
+      corePrivacyBody: "• 수집 목적, 보유·파기 원칙 및 이용자 권리 보호 기준 안내",
+      coreAmlKycTitle: "3. AML / KYC 정책 (Compliance)",
+      coreAmlKycBody: "• 고객확인(KYC), 자금세탁방지(AML) 및 트래블룰 준수 기준 안내",
+      core1Title: "4. 백서 100선",
+      core1Body: "• HKWB 웹3 디지털 금융 구조 및 10대 분산 연동망\n• 순이익 배분: UBI 30% · 회사 경영비 30% · HK 사회재단 30%\n• 구호 후원 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+      core2Title: "5. FAQ 20선",
+      core2Body: "• 기간별 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%, 프로모션 최대 31.4%) 및 중도 해지(2% 적용)",
       hub1Title: "1. 로봇: HK-ROBOT", hub1Body: "• 휴머노이드·산업·서비스 로봇 연계",
       hub2Title: "2. 스마트 글래스: HK-NEXUS", hub2Body: "• 30g 이하·36시간 배터리·단독 구동 안경폰\n• 다초점/변색 렌즈·1인칭/3인칭 촬영·피로 체크·SK·KT·LG A/S",
       hub3Title: "3. 도심항공교통: HK-UAM", hub3Body: "• 도심 항공 모빌리티 및 버티포트 연계",
@@ -1425,7 +1227,7 @@
       statusDisconnected: "상태: 미연결",
       walletConnectedMsg: "지갑이 연결되었습니다.",
       walletDisconnectedMsg: "지갑이 해제되었습니다.",
-      piLedgerText: "현재 연동 잔고: {hold} π · 누적이자: +{acc} π",
+      piLedgerText: "현재 연동 잔고: {hold} π · 누적이자: +{acc}",
       piSyncedMsg: "메인넷 동기화 완료: {hold} π",
       runActionBtn: "{name} 실행",
       waitingMsg: "대기 중",
@@ -1433,20 +1235,20 @@
       spentDoneMsg: "{name} {amt} π 실행 완료 · 잔고 {hold} π",
       rewardDoneMsg: "{name} +{amt} π 지급 완료 · 총 잔고 {hold} π",
       chatGreeting: "삐니: ASI 컨설팅을 이용해 보세요. 무엇을 도와드릴까요?",
-      chatReply: "삐니: ASI 컨설팅 안내 · 잔고 {hold} π · 누적이자 +{acc} π",
-      bankModalTitle: "HK-BANK (ljw2358.github.io/HK-BANK)",
-      bankModalBody: "무점포 인터넷 은행 · 송금·입금·출금·예치·적금·대출·신용조회",
-      glassesModalTitle: "HK-NEXUS (ljw2358.github.io/HK-NEXUS)",
-      glassesModalBody: "30g 이하·36시간 배터리·단독 구동 안경폰"
+      chatReply: "삐니: ASI 컨설팅 안내 · 잔고 {hold} π · 누적이자 +{acc}",
+      bankModalTitle: "HK-BANK (ljw2358.github.io/HK-BANK) — COMING SOON",
+      bankModalBody: "COMING SOON · 무점포 인터넷 은행 서비스 준비 중입니다.",
+      glassesModalTitle: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) — COMING SOON",
+      glassesModalBody: "COMING SOON · 30g 이하·36시간 배터리·단독 구동 안경폰 서비스 준비 중입니다."
     };
 
-    const EN_BASE = {
+    const FOREIGN_BASE = {
       hero: "Next-Gen Digital Finance Where Humanity & Tech Coexist",
       refCodeLabel: "Referral Code (Default):",
       domainLabel: "Official Domain:",
       drawerNavTitle: "HKWB NAVIGATOR",
-      drawerFaceTitle: "10-Node Interconnect — Face ID",
-      coreTitle: "5 Core Rules & Policies",
+      drawerFaceTitle: "10-Node Interconnect — 6-Pose Face & ID",
+      coreTitle: "Terms · Privacy · AML/KYC & Core Rules",
       hubTitle: "9 Global Ecosystem Hubs",
       dashTitle: "Personal Asset Dashboard",
       allocBadge: "Net Profit: UBI 30% · Ops 30% · HK Foundation 30%",
@@ -1476,36 +1278,25 @@
       glasses: "Glasses",
       openLink: "Open",
       close: "Close",
-      lockQuick: "🔒 Lock",
-      entrySub: "Initial Entry Auth: Choose 1 of Pattern, Fingerprint, or 6-Digit PIN.",
-      tabPattern: "Pattern",
-      tabFingerprint: "Fingerprint",
-      tabPin: "6-Digit PIN",
-      unlockEntryBtn: "Verify & Enter",
-      patGuide: "Tap at least 4 pattern dots in order.",
-      patClear: "Reset Pattern",
-      patPickedMsg: "Selected pattern: {seq}",
-      patShortMsg: "Please connect at least 4 dots.",
-      fpGuide: "Tap the fingerprint sensor below to verify.",
-      fpBtnTitle: "Scan Fingerprint",
-      fpDoneMsg: "Fingerprint verified.",
-      pinPlaceholder: "Enter 6-digit PIN (e.g. 235800)",
-      pinShortMsg: "Please enter a 6-digit PIN.",
-      pinDoneMsg: "6-digit PIN verified.",
-      faceGateTitle: "Live Face Enrollment",
-      faceGateDesc: "Complete all 5 face motions (Right · Left · Up · Down · Smile).",
-      faceRight: "Look Right",
-      faceLeft: "Look Left",
-      faceUp: "Look Up",
-      faceDown: "Look Down",
-      faceSmile: "Smile",
+      faceGateTitle: "6-Pose (3s each) Face ID & ID Registration",
+      faceGateDesc: "Complete Front · Right · Left · Up · Down · Smile (3s each), then enter ID name.",
+      faceFront: "Front 3s",
+      faceRight: "Right 3s",
+      faceLeft: "Left 3s",
+      faceUp: "Up 3s",
+      faceDown: "Down 3s",
+      faceSmile: "Smile 3s",
       faceCameraBtn: "Enable Camera",
-      faceCaptureBtn: "Capture ({step})",
+      faceCaptureBtn: "3s Capture ({step})",
       faceResetBtn: "Reset",
-      faceNeedAllMsg: "Motions completed: {count}/5",
-      faceAllDoneMsg: "All 5 face motions registered!",
-      faceCurrentPrompt: "Required motion: {motion}",
-      faceCameraErr: "Camera unavailable; using simulated capture.",
+      faceNeedAllMsg: "6-pose face scan ({count}/6) in progress",
+      faceAllDoneMsg: "All 6 face poses completed — Enter ID holder name.",
+      faceCurrentPrompt: "Current pose: {motion}",
+      faceCameraErr: "Camera unavailable; using simulated 3s scan.",
+      idNamePlaceholder: "ID Name",
+      idDocSelectLabel: "Driver's License / Resident ID",
+      idSaveBtn: "Register ID & Greet",
+      idGreetMsg: "Welcome, {name}! 10-node interconnect verification complete.",
       n1Name: "Wallet Link", n1Tag: "Link·Status",
       n2Name: "Transfer", n2Tag: "Addr·Send",
       n3Name: "Payment", n3Tag: "Pay·Approve",
@@ -1517,16 +1308,16 @@
       n9Name: "LP Staking", n9Tag: "Pool·Yield",
       n10Name: "PI Balance", n10Tag: "Ledger·Sync",
       p6m: "6 Months", p1y: "1 Year", p2y: "2 Years", p3y: "3 Years", p5y: "5 Years", pPromo: "Promo", rPromo: "Up to 31.4%",
-      core1Title: "1. Whitepaper 100",
-      core1Body: "• HKWB Web3 digital finance & 10-node interconnect\n• Net profit: UBI 30% · Ops 30% · HK Foundation 30% (up to 60% social return)\n• Relief partners: MSF · Save the Children · UNHCR\n• Domain: hkwb.world (ljw2358.github.io/HKWB) · Ref: ljw2358",
-      core2Title: "2. FAQ 20",
-      core2Body: "• Term rates (6m 4~7%, 1y 6~10%, 2y 8~14%, 3y 10~18%, 5y 12~22%, promo up to 31.4%) & early exit (2%)\n• Hourly dynamic rate announcements by ASI Bbi-ni",
-      core3Title: "3. 3 Core Policies",
-      core3Body: "• AML · Ledger Integrity Verification · Multi-Sig Security",
-      core4Title: "4. 21-Country Digital Asset Laws",
-      core4Body: "• Alignment with digital asset frameworks across 21 major jurisdictions",
-      core5Title: "5. FATF Travel Rule & Screening",
-      core5Body: "• Sender/receiver ledger verification & global sanctions screening",
+      coreTermsTitle: "1. Terms of Service",
+      coreTermsBody: "• HKWB platform usage terms, user responsibilities, and notices",
+      corePrivacyTitle: "2. Privacy Policy",
+      corePrivacyBody: "• Data collection purposes, retention/destruction, and user rights",
+      coreAmlKycTitle: "3. AML / KYC Policy",
+      coreAmlKycBody: "• Know Your Customer (KYC), Anti-Money Laundering (AML), and Travel Rule standards",
+      core1Title: "4. Whitepaper 100",
+      core1Body: "• HKWB Web3 digital finance & 10-node interconnect\n• Net profit: UBI 30% · Ops 30% · HK Foundation 30%\n• Relief partners: MSF · Save the Children · UNHCR",
+      core2Title: "5. FAQ 20",
+      core2Body: "• Term rates (6m 4~7%, 1y 6~10%, 2y 8~14%, 3y 10~18%, 5y 15~23%, promo up to 31.4%) & early exit (2%)",
       hub1Title: "1. Robotics: HK-ROBOT", hub1Body: "• Humanoid, industrial & service robotics integration",
       hub2Title: "2. Smart Glasses: HK-NEXUS", hub2Body: "• Under 30g · 36h battery · Standalone glasses phone\n• Multifocal/photochromic lenses · 1st/3rd-person video · Fatigue check · SK·KT·LG A/S",
       hub3Title: "3. Urban Air Mobility: HK-UAM", hub3Body: "• Urban air mobility & vertiport network",
@@ -1553,7 +1344,7 @@
       statusDisconnected: "Status: Disconnected",
       walletConnectedMsg: "Wallet connected.",
       walletDisconnectedMsg: "Wallet disconnected.",
-      piLedgerText: "Linked Balance: {hold} π · Accrued Interest: +{acc} π",
+      piLedgerText: "Linked Balance: {hold} π · Accrued Interest: +{acc}",
       piSyncedMsg: "Mainnet synced: {hold} π",
       runActionBtn: "Run {name}",
       waitingMsg: "Standing by",
@@ -1561,413 +1352,26 @@
       spentDoneMsg: "{name} {amt} π executed · Balance {hold} π",
       rewardDoneMsg: "{name} +{amt} π credited · Total {hold} π",
       chatGreeting: "Bbi-ni: Welcome to ASI Consulting. How can I help?",
-      chatReply: "Bbi-ni: ASI Consulting · Balance {hold} π · Interest +{acc} π",
-      bankModalTitle: "HK-BANK (ljw2358.github.io/HK-BANK)",
-      bankModalBody: "Branchless Internet Bank · Transfer, Deposit, Withdraw, Savings, Loan, Credit",
-      glassesModalTitle: "HK-NEXUS (ljw2358.github.io/HK-NEXUS)",
-      glassesModalBody: "Under 30g · 36h Battery · Standalone Smart Glasses Phone"
-    };
-
-    const CUSTOM_LANGS = {
-      ko: BASE_DICT,
-      en: EN_BASE,
-      ja: {
-        hero: "人類と技術が共存する次世代デジタル金融",
-        refCodeLabel: "紹介コード（既定値）:",
-        domainLabel: "公式ドメイン:",
-        drawerNavTitle: "HKWB ナビゲーター",
-        drawerFaceTitle: "10大分散連動 — 顔登録",
-        coreTitle: "5大コア規定・ポリシー",
-        hubTitle: "9大グローバル・エコシステム・ハブ",
-        dashTitle: "個人資産ダッシュボード",
-        allocBadge: "純利益配分: UBI 30% · 運営費 30% · HK社会財団 30%",
-        totAsset: "統合推定資産",
-        totAssetSub: "HKWB統合資産基準",
-        piHold: "Piコイン連動資産",
-        piHoldSub: "メインネット台帳残高",
-        accInt: "リアルタイム累積利息",
-        accIntSub: "秒単位でリアルタイム反映",
-        tenTitle: "10大分散連動ネットワーク",
-        reliefBadge: "救援パートナー: 国境なき医師団 · セーブ・ザ・チルドレン · UNHCR",
-        ratesTitle: "期間別金利",
-        asiRateBadge: "ASI 삐니 毎時金利公示 · 中途解約 2% 適用",
-        rateCardSub: "毎時公示 · 中途 2%",
-        supportTitle: "ASIコンサルティング＆サポート 삐니",
-        asiTitle: "🤖 ASIコンサルティング · 삐니",
-        asiSub: "ASIコンサルティングで資産運用案内をご確認ください。",
-        chatPlaceholder: "ASIコンサルティング · 삐니へ質問",
-        send: "送信",
-        mediaTitle: "📺 YouTube & TikTok",
-        mediaSub: "ASIコンサルティング案内 · グローバル公式",
-        inqLabel: "お問い合わせ:",
-        refShortLabel: "紹介:",
-        home: "ホーム", rate: "金利", bank: "銀行", glasses: "メガネ型",
-        openLink: "開く", close: "閉じる", lockQuick: "🔒 1次ロック",
-        entrySub: "初回入場1次認証: パターン・指紋・6桁数字から1つ選択してください。",
-        tabPattern: "パターン", tabFingerprint: "指紋", tabPin: "数字(6桁)", unlockEntryBtn: "認証完了＆入場",
-        faceGateTitle: "ライブ顔登録",
-        faceGateDesc: "5つの顔動作（右・左・上・下・笑顔）を順に登録してください。",
-        faceRight: "右を見る", faceLeft: "左を見る", faceUp: "上を見る", faceDown: "下を見る", faceSmile: "笑顔",
-        n1Name: "ウォレット連携", n2Name: "送金", n3Name: "決済", n4Name: "預け入れ", n5Name: "報酬",
-        n6Name: "ベーシックインカム", n7Name: "スワップ", n8Name: "DEXスワップ", n9Name: "LPステーキング", n10Name: "PI残高",
-        p6m: "6ヶ月", p1y: "1年", p2y: "2年", p3y: "3年", p5y: "5年", pPromo: "プロモーション", rPromo: "最大 31.4%",
-        chatGreeting: "삐니: ASIコンサルティングへようこそ。どのようなご用件ですか？",
-        chatReply: "삐니: ASIコンサルティング案内 · 残高 {hold} π · 累積利息 +{acc} π"
-      },
-      "zh-CN": {
-        hero: "人类与科技共生的下一代数字金融",
-        refCodeLabel: "推荐码（默认）:",
-        domainLabel: "官方网站:",
-        drawerNavTitle: "HKWB 导航器",
-        drawerFaceTitle: "十大联动网络 — 人脸注册",
-        coreTitle: "五大核心规范与政策",
-        hubTitle: "九大全球生态枢纽",
-        dashTitle: "个人资产仪表盘",
-        allocBadge: "净利润分配: UBI 30% · 运营费 30% · HK社会基金会 30%",
-        totAsset: "综合预估资产",
-        totAssetSub: "HKWB 综合资产基准",
-        piHold: "Pi币关联资产",
-        piHoldSub: "主网账本余额",
-        accInt: "实时累计利息",
-        accIntSub: "按秒实时累计更新",
-        tenTitle: "十大分布式联动网络",
-        reliefBadge: "救援伙伴: 无国界医生 · 救助儿童会 · 联合国难民署",
-        ratesTitle: "期限利率",
-        asiRateBadge: "ASI 삐니 每小时公布利率 · 提前赎回 2%",
-        rateCardSub: "每小时公布 · 提前 2%",
-        supportTitle: "ASI咨询与客服 삐니",
-        asiTitle: "🤖 ASI咨询 · 삐니",
-        asiSub: "使用 ASI 咨询获取资产配置指引。",
-        chatPlaceholder: "向 ASI咨询 · 삐니 提问",
-        send: "发送",
-        mediaTitle: "📺 YouTube 与 TikTok",
-        mediaSub: "ASI咨询指引 · 全球频道",
-        inqLabel: "联系:",
-        refShortLabel: "推荐人:",
-        home: "首页", rate: "利率", bank: "银行", glasses: "眼镜手机",
-        openLink: "前往", close: "关闭", lockQuick: "🔒 一级锁定",
-        entrySub: "首次进入一级认证：请选择图案、指纹或6位数字之一。",
-        tabPattern: "图案", tabFingerprint: "指纹", tabPin: "6位数字", unlockEntryBtn: "验证并进入",
-        faceGateTitle: "活体人脸注册",
-        faceGateDesc: "依次完成5种面部动作（向右·向左·向上·向下·微笑）。",
-        faceRight: "向右看", faceLeft: "向左看", faceUp: "向上看", faceDown: "向下看", faceSmile: "微笑",
-        n1Name: "连接钱包", n2Name: "转账", n3Name: "支付", n4Name: "存入", n5Name: "奖励",
-        n6Name: "基本收入", n7Name: "兑换", n8Name: "DEX兑换", n9Name: "LP质押", n10Name: "PI数量",
-        p6m: "6个月", p1y: "1年", p2y: "2年", p3y: "3年", p5y: "5年", pPromo: "促销", rPromo: "最高 31.4%",
-        chatGreeting: "삐니: 欢迎使用 ASI 咨询，请问有什么可以帮您？",
-        chatReply: "삐니: ASI咨询指引 · 余额 {hold} π · 累计利息 +{acc} π"
-      },
-      "zh-TW": {
-        hero: "人類與科技共生的下一代數位金融",
-        refCodeLabel: "推薦碼（預設）:",
-        domainLabel: "官方網域:",
-        drawerNavTitle: "HKWB 導覽器",
-        drawerFaceTitle: "十大連動網路 — 人臉註冊",
-        coreTitle: "五大核心規範與政策",
-        hubTitle: "九大全球生態樞紐",
-        dashTitle: "個人資產儀表板",
-        allocBadge: "淨利分配: UBI 30% · 營運費 30% · HK社會基金會 30%",
-        totAsset: "綜合預估資產",
-        totAssetSub: "HKWB 綜合資產基準",
-        piHold: "Pi幣連動資產",
-        piHoldSub: "主網帳本餘額",
-        accInt: "即時累計利息",
-        accIntSub: "每秒即時累計更新",
-        tenTitle: "十大分散式連動網路",
-        reliefBadge: "救援夥伴: 無國界醫生 · 救助兒童會 · 聯合國難民署",
-        ratesTitle: "期間利率",
-        asiRateBadge: "ASI 삐니 每小時公告利率 · 提前解約 2%",
-        rateCardSub: "每小時公告 · 提前 2%",
-        supportTitle: "ASI諮詢與客服 삐니",
-        asiTitle: "🤖 ASI諮詢 · 삐니",
-        asiSub: "使用 ASI 諮詢取得資產配置指引。",
-        chatPlaceholder: "向 ASI諮詢 · 삐니 提問",
-        send: "送出",
-        mediaTitle: "📺 YouTube 與 TikTok",
-        mediaSub: "ASI諮詢指引 · 全球頻道",
-        inqLabel: "聯繫:",
-        refShortLabel: "推薦人:",
-        home: "首頁", rate: "利率", bank: "銀行", glasses: "眼鏡手機",
-        openLink: "前往", close: "關閉", lockQuick: "🔒 第一層鎖定",
-        entrySub: "首次進入第一層驗證：請選擇圖案、指紋或6位數字其中一項。",
-        tabPattern: "圖案", tabFingerprint: "指紋", tabPin: "6位數字", unlockEntryBtn: "驗證並進入",
-        faceGateTitle: "活體人臉註冊",
-        faceGateDesc: "依序完成5種臉部動作（向右·向左·向上·向下·微笑）。",
-        faceRight: "向右看", faceLeft: "向左看", faceUp: "向上看", faceDown: "向下看", faceSmile: "微笑",
-        n1Name: "連接錢包", n2Name: "轉帳", n3Name: "支付", n4Name: "存入", n5Name: "獎勵",
-        n6Name: "基本收入", n7Name: "兌換", n8Name: "DEX兌換", n9Name: "LP質押", n10Name: "PI數量",
-        p6m: "6個月", p1y: "1年", p2y: "2年", p3y: "3年", p5y: "5年", pPromo: "促銷", rPromo: "最高 31.4%",
-        chatGreeting: "삐니: 歡迎使用 ASI 諮詢，請問有什麼可以協助您？",
-        chatReply: "삐니: ASI諮詢指引 · 餘額 {hold} π · 累計利息 +{acc} π"
-      },
-      es: {
-        hero: "Finanzas Digitales de Próxima Generación Donde Conviven Humanidad y Tecnología",
-        drawerNavTitle: "NAVEGADOR HKWB",
-        drawerFaceTitle: "Red de 10 Nodos — Registro Facial",
-        dashTitle: "Panel de Activos Personales",
-        tenTitle: "Red Distribuida de 10 Nodos",
-        ratesTitle: "Tasas por Plazo",
-        supportTitle: "Consultoría ASI y Soporte Bbi-ni",
-        asiTitle: "🤖 Consultoría ASI · Bbi-ni",
-        asiSub: "Usa la consultoría ASI para orientación en gestión de activos.",
-        chatPlaceholder: "Pregunta a Consultoría ASI · Bbi-ni",
-        send: "Enviar",
-        mediaTitle: "📺 YouTube y TikTok",
-        mediaSub: "Guía Consultoría ASI · Canales Globales",
-        inqLabel: "Soporte:",
-        refShortLabel: "Referido:",
-        home: "Inicio", rate: "Tasas", bank: "Banco", glasses: "Gafas",
-        openLink: "Abrir", close: "Cerrar", lockQuick: "🔒 Bloquear",
-        tabPattern: "Patrón", tabFingerprint: "Huella", tabPin: "PIN (6 dígitos)", unlockEntryBtn: "Verificar y Entrar",
-        faceGateTitle: "Registro Facial en Vivo",
-        faceRight: "Mirar Derecha", faceLeft: "Mirar Izquierda", faceUp: "Mirar Arriba", faceDown: "Mirar Abajo", faceSmile: "Sonreír",
-        n1Name: "Conectar Billetera", n2Name: "Transferir", n3Name: "Pago", n4Name: "Depósito", n5Name: "Recompensa",
-        n6Name: "UBI", n7Name: "Swap", n8Name: "DEX Swap", n9Name: "Staking LP", n10Name: "Saldo PI",
-        p6m: "6 Meses", p1y: "1 Año", p2y: "2 Años", p3y: "3 Años", p5y: "5 Años", pPromo: "Promo", rPromo: "Hasta 31.4%",
-        chatGreeting: "Bbi-ni: Bienvenido a Consultoría ASI. ¿En qué puedo ayudarte?",
-        chatReply: "Bbi-ni: Consultoría ASI · Saldo {hold} π · Interés +{acc} π"
-      },
-      fr: {
-        hero: "Finance Numérique Nouvelle Génération Où Humanité et Technologie Coexistent",
-        drawerNavTitle: "NAVIGATEUR HKWB",
-        drawerFaceTitle: "Réseau à 10 Nœuds — Visage",
-        dashTitle: "Tableau de Bord des Actifs",
-        tenTitle: "Réseau Distribué à 10 Nœuds",
-        ratesTitle: "Taux par Durée",
-        supportTitle: "Conseil ASI et Support Bbi-ni",
-        asiTitle: "🤖 Conseil ASI · Bbi-ni",
-        asiSub: "Utilisez le conseil ASI pour la gestion de vos actifs.",
-        chatPlaceholder: "Demander à Conseil ASI · Bbi-ni",
-        send: "Envoyer",
-        mediaTitle: "📺 YouTube et TikTok",
-        mediaSub: "Guide Conseil ASI · Chaînes Mondiales",
-        inqLabel: "Support :",
-        refShortLabel: "Parrain :",
-        home: "Accueil", rate: "Taux", bank: "Banque", glasses: "Lunettes",
-        openLink: "Ouvrir", close: "Fermer", lockQuick: "🔒 Verrouiller",
-        tabPattern: "Schéma", tabFingerprint: "Empreinte", tabPin: "Code (6 chiffres)", unlockEntryBtn: "Vérifier et Entrer",
-        faceGateTitle: "Enregistrement Facial",
-        faceRight: "À Droite", faceLeft: "À Gauche", faceUp: "En Haut", faceDown: "En Bas", faceSmile: "Sourire",
-        n1Name: "Lier Portefeuille", n2Name: "Transfert", n3Name: "Paiement", n4Name: "Dépôt", n5Name: "Récompense",
-        n6Name: "UBI", n7Name: "Swap", n8Name: "DEX Swap", n9Name: "Staking LP", n10Name: "Solde PI",
-        p6m: "6 Mois", p1y: "1 An", p2y: "2 Ans", p3y: "3 Ans", p5y: "5 Ans", pPromo: "Promo", rPromo: "Jusqu'à 31.4%",
-        chatGreeting: "Bbi-ni : Bienvenue au Conseil ASI. Comment puis-je vous aider ?",
-        chatReply: "Bbi-ni : Conseil ASI · Solde {hold} π · Intérêts +{acc} π"
-      },
-      de: {
-        hero: "Digitale Finanzwelt der nächsten Generation im Einklang von Mensch und Technik",
-        drawerNavTitle: "HKWB NAVIGATOR",
-        drawerFaceTitle: "10-Knoten-Netzwerk — Gesicht",
-        dashTitle: "Persönliches Vermögens-Dashboard",
-        tenTitle: "10-Knoten-Verbundnetzwerk",
-        ratesTitle: "Laufzeitzinsen",
-        supportTitle: "ASI-Beratung & Support Bbi-ni",
-        asiTitle: "🤖 ASI-Beratung · Bbi-ni",
-        asiSub: "Nutzen Sie die ASI-Beratung für Hinweise zur Vermögensverwaltung.",
-        chatPlaceholder: "Frage an ASI-Beratung · Bbi-ni",
-        send: "Senden",
-        mediaTitle: "📺 YouTube & TikTok",
-        mediaSub: "ASI-Beratung · Globale Kanäle",
-        inqLabel: "Support:",
-        refShortLabel: "Empfehlung:",
-        home: "Start", rate: "Zinsen", bank: "Bank", glasses: "Brille",
-        openLink: "Öffnen", close: "Schließen", lockQuick: "🔒 Sperren",
-        tabPattern: "Muster", tabFingerprint: "Fingerabdruck", tabPin: "PIN (6-stellig)", unlockEntryBtn: "Prüfen & Eintreten",
-        faceGateTitle: "Live-Gesichtserfassung",
-        faceRight: "Nach Rechts", faceLeft: "Nach Links", faceUp: "Nach Oben", faceDown: "Nach Unten", faceSmile: "Lächeln",
-        n1Name: "Wallet verbinden", n2Name: "Überweisen", n3Name: "Zahlung", n4Name: "Einlage", n5Name: "Prämie",
-        n6Name: "UBI", n7Name: "Swap", n8Name: "DEX-Swap", n9Name: "LP-Staking", n10Name: "PI-Guthaben",
-        p6m: "6 Monate", p1y: "1 Jahr", p2y: "2 Jahre", p3y: "3 Jahre", p5y: "5 Jahre", pPromo: "Aktion", rPromo: "Bis zu 31.4%",
-        chatGreeting: "Bbi-ni: Willkommen bei der ASI-Beratung. Wie kann ich helfen?",
-        chatReply: "Bbi-ni: ASI-Beratung · Guthaben {hold} π · Zinsen +{acc} π"
-      },
-      vi: {
-        hero: "Tài Chính Số Thế Hệ Mới Nơi Con Người và Công Nghệ Cùng Phát Triển",
-        drawerNavTitle: "ĐIỀU HƯỚNG HKWB",
-        drawerFaceTitle: "Mạng 10 Thành Phần — Khuôn Mặt",
-        dashTitle: "Bảng Điều Khiển Tài Sản Cá Nhân",
-        tenTitle: "Mạng Liên Kết Phân Tán 10 Thành Phần",
-        ratesTitle: "Lãi Suất Theo Kỳ Hạn",
-        supportTitle: "Tư Vấn ASI & Hỗ Trợ 삐니",
-        asiTitle: "🤖 Tư Vấn ASI · 삐니",
-        asiSub: "Sử dụng tư vấn ASI để nhận hướng dẫn quản lý tài sản.",
-        chatPlaceholder: "Hỏi Tư Vấn ASI · 삐니",
-        send: "Gửi",
-        mediaTitle: "📺 YouTube & TikTok",
-        mediaSub: "Hướng Dẫn Tư Vấn ASI · Kênh Toàn Cầu",
-        inqLabel: "Hỗ trợ:",
-        refShortLabel: "Giới thiệu:",
-        home: "Trang chủ", rate: "Lãi suất", bank: "Ngân hàng", glasses: "Kính thông minh",
-        openLink: "Mở ngay", close: "Đóng", lockQuick: "🔒 Khóa",
-        tabPattern: "Hình vẽ", tabFingerprint: "Vân tay", tabPin: "Mã 6 số", unlockEntryBtn: "Xác thực & Vào",
-        faceGateTitle: "Đăng Ký Khuôn Mặt",
-        faceRight: "Nhìn Phải", faceLeft: "Nhìn Trái", faceUp: "Nhìn Lên", faceDown: "Nhìn Xuống", faceSmile: "Mỉm Cười",
-        n1Name: "Kết nối ví", n2Name: "Chuyển tiền", n3Name: "Thanh toán", n4Name: "Gửi tiền", n5Name: "Thưởng",
-        n6Name: "UBI", n7Name: "Hoán đổi", n8Name: "DEX Swap", n9Name: "LP Staking", n10Name: "Số dư PI",
-        p6m: "6 Tháng", p1y: "1 Năm", p2y: "2 Năm", p3y: "3 Năm", p5y: "5 Năm", pPromo: "Ưu đãi", rPromo: "Tối đa 31.4%",
-        chatGreeting: "삐니: Chào mừng đến với Tư Vấn ASI. Tôi có thể giúp gì?",
-        chatReply: "삐니: Tư Vấn ASI · Số dư {hold} π · Lãi tích lũy +{acc} π"
-      },
-      th: {
-        hero: "การเงินดิจิทัลยุคใหม่ที่มนุษย์และเทคโนโลยีอยู่ร่วมกัน",
-        drawerNavTitle: "ตัวนำทาง HKWB",
-        drawerFaceTitle: "เครือข่าย 10 ด้าน — ใบหน้า",
-        dashTitle: "แดชบอร์ดสินทรัพย์ส่วนบุคคล",
-        tenTitle: "เครือข่ายเชื่อมโยงแบบกระจาย 10 ด้าน",
-        ratesTitle: "อัตราดอกเบี้ยตามระยะเวลา",
-        supportTitle: "ที่ปรึกษา ASI และศูนย์บริการ 삐니",
-        asiTitle: "🤖 ที่ปรึกษา ASI · 삐니",
-        asiSub: "ใช้บริการที่ปรึกษา ASI เพื่อรับคำแนะนำการบริหารสินทรัพย์",
-        chatPlaceholder: "สอบถาม ที่ปรึกษา ASI · 삐니",
-        send: "ส่ง",
-        mediaTitle: "📺 YouTube & TikTok",
-        mediaSub: "คำแนะนำที่ปรึกษา ASI · ช่องทางทั่วโลก",
-        inqLabel: "ติดต่อ:",
-        refShortLabel: "ผู้แนะนำ:",
-        home: "หน้าแรก", rate: "ดอกเบี้ย", bank: "ธนาคาร", glasses: "แว่นอัจฉริยะ",
-        openLink: "เปิดดู", close: "ปิด", lockQuick: "🔒 ล็อก",
-        tabPattern: "รูปแบบ", tabFingerprint: "ลายนิ้วมือ", tabPin: "รหัส 6 หลัก", unlockEntryBtn: "ยืนยันและเข้าสู่ระบบ",
-        faceGateTitle: "ลงทะเบียนใบหน้า",
-        faceRight: "มองขวา", faceLeft: "มองซ้าย", faceUp: "มองขึ้น", faceDown: "มองลง", faceSmile: "ยิ้ม",
-        n1Name: "เชื่อมกระเป๋า", n2Name: "โอนเงิน", n3Name: "ชำระเงิน", n4Name: "ฝากเงิน", n5Name: "รางวัล",
-        n6Name: "รายได้พื้นฐาน", n7Name: "สวอป", n8Name: "DEX สวอป", n9Name: "LP สเตก", n10Name: "ยอด PI",
-        p6m: "6 เดือน", p1y: "1 ปี", p2y: "2 ปี", p3y: "3 ปี", p5y: "5 ปี", pPromo: "โปรโมชัน", rPromo: "สูงสุด 31.4%",
-        chatGreeting: "삐니: ยินดีต้อนรับสู่ที่ปรึกษา ASI มีอะไรให้ช่วยเหลือไหมครับ?",
-        chatReply: "삐니: คำแนะนำ ASI · ยอดคงเหลือ {hold} π · ดอกเบี้ยสะสม +{acc} π"
-      },
-      id: {
-        hero: "Keuangan Digital Generasi Baru Tempat Manusia & Teknologi Hidup Berdampingan",
-        drawerNavTitle: "NAVIGATOR HKWB",
-        drawerFaceTitle: "Jaringan 10 Modul — Wajah",
-        dashTitle: "Dasbor Aset Pribadi",
-        tenTitle: "Jaringan Terdistribusi 10 Modul",
-        ratesTitle: "Suku Bunga Berjangka",
-        supportTitle: "Konsultasi ASI & Layanan 삐니",
-        asiTitle: "🤖 Konsultasi ASI · 삐니",
-        asiSub: "Gunakan konsultasi ASI untuk panduan pengelolaan aset.",
-        chatPlaceholder: "Tanya Konsultasi ASI · 삐니",
-        send: "Kirim",
-        mediaTitle: "📺 YouTube & TikTok",
-        mediaSub: "Panduan Konsultasi ASI · Kanal Global",
-        inqLabel: "Kontak:",
-        refShortLabel: "Referal:",
-        home: "Beranda", rate: "Bunga", bank: "Bank", glasses: "Kacamata",
-        openLink: "Buka", close: "Tutup", lockQuick: "🔒 Kunci",
-        tabPattern: "Pola", tabFingerprint: "Sidik Jari", tabPin: "PIN 6 Digit", unlockEntryBtn: "Verifikasi & Masuk",
-        faceGateTitle: "Pendaftaran Wajah",
-        faceRight: "Lihat Kanan", faceLeft: "Lihat Kiri", faceUp: "Lihat Atas", faceDown: "Lihat Bawah", faceSmile: "Senyum",
-        n1Name: "Hubung Dompet", n2Name: "Transfer", n3Name: "Bayar", n4Name: "Deposito", n5Name: "Hadiah",
-        n6Name: "UBI", n7Name: "Swap", n8Name: "DEX Swap", n9Name: "LP Staking", n10Name: "Saldo PI",
-        p6m: "6 Bulan", p1y: "1 Tahun", p2y: "2 Tahun", p3y: "3 Tahun", p5y: "5 Tahun", pPromo: "Promo", rPromo: "Hingga 31.4%",
-        chatGreeting: "삐니: Selamat datang di Konsultasi ASI. Ada yang bisa dibantu?",
-        chatReply: "삐니: Panduan ASI · Saldo {hold} π · Bunga +{acc} π"
-      },
-      ru: {
-        hero: "Цифровые финансы нового поколения на стыке человека и технологий",
-        drawerNavTitle: "НАВИГАТОР HKWB",
-        drawerFaceTitle: "Сеть из 10 модулей — Лицо",
-        dashTitle: "Личный кабинет активов",
-        tenTitle: "Распределённая сеть из 10 модулей",
-        ratesTitle: "Ставки по срокам",
-        supportTitle: "Консалтинг ASI и поддержка 삐니",
-        asiTitle: "🤖 Консалтинг ASI · 삐니",
-        asiSub: "Используйте консалтинг ASI для сопровождения активов.",
-        chatPlaceholder: "Спросить Консалтинг ASI · 삐니",
-        send: "Отправить",
-        mediaTitle: "📺 YouTube и TikTok",
-        mediaSub: "Гид по Консалтингу ASI · Глобальные каналы",
-        inqLabel: "Связь:",
-        refShortLabel: "Реферал:",
-        home: "Главная", rate: "Ставки", bank: "Банк", glasses: "Очки",
-        openLink: "Открыть", close: "Закрыть", lockQuick: "🔒 Блок",
-        tabPattern: "Узор", tabFingerprint: "Отпечаток", tabPin: "PIN (6 цифр)", unlockEntryBtn: "Подтвердить и войти",
-        faceGateTitle: "Регистрация лица",
-        faceRight: "Вправо", faceLeft: "Влево", faceUp: "Вверх", faceDown: "Вниз", faceSmile: "Улыбка",
-        n1Name: "Кошелёк", n2Name: "Перевод", n3Name: "Оплата", n4Name: "Депозит", n5Name: "Награда",
-        n6Name: "БД / UBI", n7Name: "Обмен", n8Name: "DEX Swap", n9Name: "LP Стейкинг", n10Name: "Баланс PI",
-        p6m: "6 мес.", p1y: "1 год", p2y: "2 года", p3y: "3 года", p5y: "5 лет", pPromo: "Промо", rPromo: "До 31.4%",
-        chatGreeting: "삐니: Добро пожаловать в Консалтинг ASI. Чем помочь?",
-        chatReply: "삐니: Гид ASI · Баланс {hold} π · Проценты +{acc} π"
-      },
-      ar: {
-        hero: "التمويل الرقمي للجيل القادم حيث تتعايش البشرية والتقنية",
-        drawerNavTitle: "مستكشف HKWB",
-        drawerFaceTitle: "شبكة 10 وحدات — الوجه",
-        dashTitle: "لوحة الأصول الشخصية",
-        tenTitle: "شبكة الربط الموزعة من 10 وحدات",
-        ratesTitle: "أسعار الفائدة حسب المدة",
-        supportTitle: "استشارات ASI وخدمة العملاء 삐니",
-        asiTitle: "🤖 استشارات ASI · 삐니",
-        asiSub: "استفد من استشارات ASI لإرشادات إدارة الأصول.",
-        chatPlaceholder: "اسأل استشارات ASI · 삐니",
-        send: "إرسال",
-        mediaTitle: "📺 يوتيوب وتيك توك",
-        mediaSub: "إرشادات استشارات ASI · القنوات العالمية",
-        inqLabel: "تواصل:",
-        refShortLabel: "الإحالة:",
-        home: "الرئيسية", rate: "الفائدة", bank: "البنك", glasses: "النظارات",
-        openLink: "فتح", close: "إغلاق", lockQuick: "🔒 قفل",
-        tabPattern: "نمط", tabFingerprint: "بصمة", tabPin: "رمز 6 أرقام", unlockEntryBtn: "تحقق ودخول",
-        faceGateTitle: "تسجيل الوجه المباشر",
-        faceRight: "انظر يميناً", faceLeft: "انظر يساراً", faceUp: "انظر لأعلى", faceDown: "انظر لأسفل", faceSmile: "ابتسم",
-        n1Name: "ربط المحفظة", n2Name: "تحويل", n3Name: "دفع", n4Name: "إيداع", n5Name: "مكافأة",
-        n6Name: "دخل أساسي", n7Name: "مبادلة", n8Name: "مبادلة DEX", n9Name: "تخزين LP", n10Name: "رصيد PI",
-        p6m: "6 أشهر", p1y: "سنة واحدة", p2y: "سنتان", p3y: "3 سنوات", p5y: "5 سنوات", pPromo: "عرض", rPromo: "حتى 31.4%",
-        chatGreeting: "삐니: أهلاً بك في استشارات ASI. كيف يمكنني مساعدتك؟",
-        chatReply: "삐니: إرشادات ASI · الرصيد {hold} π · الفائدة +{acc} π"
-      },
-      hi: {
-        hero: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
-        drawerNavTitle: "HKWB नेविगेटर",
-        drawerFaceTitle: "10-मॉड्यूल नेटवर्क — चेहरा",
-        dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड",
-        tenTitle: "10-मॉड्यूल वितरित इंटरकनेक्ट नेटवर्क",
-        ratesTitle: "अवधि के अनुसार ब्याज दरें",
-        supportTitle: "ASI परामर्श और सहायता केंद्र 삐니",
-        asiTitle: "🤖 ASI परामर्श · 삐니",
-        asiSub: "संपत्ति प्रबंधन मार्गदर्शन के लिए ASI परामर्श का उपयोग करें।",
-        chatPlaceholder: "ASI परामर्श · 삐नी से पूछें",
-        send: "भेजें",
-        mediaTitle: "📺 YouTube और TikTok",
-        mediaSub: "ASI परामर्श गाइड · वैश्विक चैनल",
-        inqLabel: "संपर्क:",
-        refShortLabel: "रेफ़रल:",
-        home: "होम", rate: "दरें", bank: "बैंक", glasses: "स्मार्ट चश्मा",
-        openLink: "खोलें", close: "बंद करें", lockQuick: "🔒 लॉक",
-        tabPattern: "पैटर्न", tabFingerprint: "फ़िंगरप्रिंट", tabPin: "6-अंक PIN", unlockEntryBtn: "सत्यापित करें और प्रवेश करें",
-        faceGateTitle: "लाइव फ़ेस पंजीकरण",
-        faceRight: "दाएँ देखें", faceLeft: "बाएँ देखें", faceUp: "ऊपर देखें", faceDown: "नीचे देखें", faceSmile: "मुस्कान",
-        n1Name: "वॉलेट लिंक", n2Name: "ट्रांसफ़र", n3Name: "भुगतान", n4Name: "जमा", n5Name: "रिवॉर्ड",
-        n6Name: "UBI", n7Name: "स्वैप", n8Name: "DEX स्वैप", n9Name: "LP स्टेकिंग", n10Name: "PI शेष",
-        p6m: "6 माह", p1y: "1 वर्ष", p2y: "2 वर्ष", p3y: "3 वर्ष", p5y: "5 वर्ष", pPromo: "प्रोमो", rPromo: "31.4% तक",
-        chatGreeting: "삐니: ASI परामर्श में आपका स्वागत है। मैं क्या सहायता कर सकता हूँ?",
-        chatReply: "삐니: ASI परामर्श · शेष {hold} π · ब्याज +{acc} π"
-      }
+      chatReply: "Bbi-ni: ASI Consulting · Balance {hold} π · Interest +{acc}",
+      bankModalTitle: "HK-BANK (ljw2358.github.io/HK-BANK) — COMING SOON",
+      bankModalBody: "COMING SOON · Branchless Internet Bank is coming soon.",
+      glassesModalTitle: "HK-NEXUS (ljw2358.github.io/HK-NEXUS) — COMING SOON",
+      glassesModalBody: "COMING SOON · Under 30g · 36h Battery standalone glasses phone is coming soon."
     };
 
     const RTL_CODES = new Set(["ar", "he", "fa", "ur"]);
 
-    function buildFullDictionary(langObj) {
-      if (langObj.code === "ko") return { ...BASE_DICT };
-      const custom = CUSTOM_LANGS[langObj.code] || {};
-      const out = { ...EN_BASE, ...custom };
-      Object.keys(BASE_DICT).forEach((k) => {
-        if (!out[k]) out[k] = EN_BASE[k] || BASE_DICT[k];
-      });
-      return out;
-    }
-
     const FULL_DICTS = {};
     LANGS_60.forEach((l) => {
-      FULL_DICTS[l.code] = buildFullDictionary(l);
+      FULL_DICTS[l.code] = l.code === "ko" ? { ...KO_DICT } : { ...FOREIGN_BASE };
     });
 
     function getDict(langObj) {
-      return FULL_DICTS[langObj.code] || FULL_DICTS.en;
+      return FULL_DICTS[langObj.code] || FULL_DICTS.ko;
     }
 
     function t(key, vars = {}) {
-      const raw = curDict()[key] ?? BASE_DICT[key] ?? "";
+      const raw = curDict()[key] ?? KO_DICT[key] ?? "";
       return Object.entries(vars).reduce(
         (acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)),
         raw
@@ -1975,16 +1379,14 @@
     }
 
     let langIdx = 0;
-    let entryUnlocked = false;
-    let authMode = "pattern";
-    let selectedPattern = [];
-    let fingerprintVerified = false;
 
     let faceRegistered = false;
     let faceStepIdx = 0;
-    let faceCompleted = [false, false, false, false, false];
+    let faceCompleted = [false, false, false, false, false, false];
     let faceStream = null;
     let faceSimNotice = false;
+    let registeredIdName = "";
+    let registeredIdType = "운전면허증";
 
     let selectedNodeId = 4;
     let openLayers = { l1: true, l2: true, l3: true };
@@ -2004,105 +1406,14 @@
       return getDict(curLang());
     }
 
-    /* 1차 진입 인증(패턴 / 지문 / 숫자 택1) */
-    function reopenEntryGate() {
-      entryUnlocked = false;
-      selectedPattern = [];
-      fingerprintVerified = false;
-      document.getElementById("authStatus").textContent = "";
-      document.getElementById("entryGate").classList.add("open");
-      renderAuthModeArea();
+    function formatKRW(val) {
+      return `₩ ${Number(val).toLocaleString("en-US", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+      })}`;
     }
 
-    function switchAuthMode(mode) {
-      authMode = mode;
-      ["tabPattern", "tabFingerprint", "tabPin"].forEach((id) => {
-        document.getElementById(id).classList.remove("active");
-      });
-      if (mode === "pattern") document.getElementById("tabPattern").classList.add("active");
-      if (mode === "fingerprint") document.getElementById("tabFingerprint").classList.add("active");
-      if (mode === "pin") document.getElementById("tabPin").classList.add("active");
-      document.getElementById("authStatus").textContent = "";
-      renderAuthModeArea();
-    }
-
-    function renderAuthModeArea() {
-      const area = document.getElementById("authModeArea");
-      if (authMode === "pattern") {
-        const dots = Array.from({ length: 9 }, (_, i) => i + 1);
-        area.innerHTML = `
-          <div class="entry-sub">${t("patGuide")}</div>
-          <div class="pattern-grid">
-            ${dots
-              .map(
-                (n) => `<button type="button" class="pat-dot ${
-                  selectedPattern.includes(n) ? "picked" : ""
-                }" onclick="togglePatternDot(${n})">${n}</button>`
-              )
-              .join("")}
-          </div>
-          <div style="text-align:center;">
-            <button type="button" class="sub-btn" onclick="resetPattern()">${t("patClear")}</button>
-          </div>
-        `;
-      } else if (authMode === "fingerprint") {
-        area.innerHTML = `
-          <div class="fp-box">
-            <div class="entry-sub">${t("fpGuide")}</div>
-            <button type="button" class="fp-sensor" title="${t("fpBtnTitle")}" onclick="scanFingerprint()">🫆</button>
-          </div>
-        `;
-      } else {
-        area.innerHTML = `
-          <input id="pinCodeInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="${t("pinPlaceholder")}" />
-        `;
-      }
-    }
-
-    function togglePatternDot(n) {
-      if (!selectedPattern.includes(n)) {
-        selectedPattern.push(n);
-      }
-      document.getElementById("authStatus").textContent = t("patPickedMsg", {
-        seq: selectedPattern.join(" → ")
-      });
-      renderAuthModeArea();
-    }
-
-    function resetPattern() {
-      selectedPattern = [];
-      document.getElementById("authStatus").textContent = "";
-      renderAuthModeArea();
-    }
-
-    function scanFingerprint() {
-      fingerprintVerified = true;
-      document.getElementById("authStatus").textContent = t("fpDoneMsg");
-    }
-
-    function completeEntryAuth() {
-      const statusEl = document.getElementById("authStatus");
-      if (authMode === "pattern") {
-        if (selectedPattern.length < 4) {
-          statusEl.textContent = t("patShortMsg");
-          return;
-        }
-      } else if (authMode === "fingerprint") {
-        if (!fingerprintVerified) {
-          scanFingerprint();
-        }
-      } else {
-        const pinVal = (document.getElementById("pinCodeInput")?.value || "").trim();
-        if (!/^\d{6}$/.test(pinVal)) {
-          statusEl.textContent = t("pinShortMsg");
-          return;
-        }
-      }
-      entryUnlocked = true;
-      document.getElementById("entryGate").classList.remove("open");
-    }
-
-    /* 삼선 메뉴 내 얼굴 등록(오른쪽·왼쪽·위로·아래로·웃기) */
+    /* 삼선 메뉴 내 6자세(각 3초) 얼굴인식 & 신분증 등록 */
     async function enableFaceCamera() {
       const video = document.getElementById("faceVideo");
       const statusEl = document.getElementById("faceStatusMsg");
@@ -2148,11 +1459,22 @@
       }
     }
 
+    function saveIdRegistration() {
+      const nameInput = document.getElementById("idHolderName");
+      const typeSelect = document.getElementById("idDocType");
+      const rawName = (nameInput?.value || "").trim();
+      if (!rawName) return;
+      registeredIdName = rawName;
+      registeredIdType = typeSelect?.value || "운전면허증";
+      renderDrawerFace();
+    }
+
     function resetFaceEnrollment() {
       faceRegistered = false;
       faceStepIdx = 0;
-      faceCompleted = [false, false, false, false, false];
+      faceCompleted = [false, false, false, false, false, false];
       faceSimNotice = false;
+      registeredIdName = "";
       renderDrawerFace();
     }
 
@@ -2171,7 +1493,9 @@
         return `<span class="face-step-pill ${cls}">${idx + 1}. ${t(m.labelKey)} ${faceCompleted[idx] ? "✓" : ""}</span>`;
       }).join("");
 
-      const statusText = faceRegistered
+      const statusText = registeredIdName
+        ? `${t("idGreetMsg", { name: registeredIdName })} (${registeredIdType})`
+        : faceRegistered
         ? t("faceAllDoneMsg")
         : faceSimNotice
         ? t("faceCameraErr")
@@ -2192,6 +1516,14 @@
           <div class="field-row">
             <button type="button" class="sub-btn" onclick="enableFaceCamera()">${t("faceCameraBtn")}</button>
             <button type="button" class="gold-btn" onclick="captureFaceMotion()">${t("faceCaptureBtn", { step: activeLabel })}</button>
+          </div>
+          <div class="field-row">
+            <select id="idDocType" class="ctrl-select" aria-label="${t("idDocSelectLabel")}">
+              <option value="운전면허증" ${registeredIdType === "운전면허증" ? "selected" : ""}>운전면허증</option>
+              <option value="주민등록증" ${registeredIdType === "주민등록증" ? "selected" : ""}>주민등록증</option>
+            </select>
+            <input id="idHolderName" class="ctrl-input" type="text" value="${registeredIdName}" placeholder="${t("idNamePlaceholder")}" />
+            <button type="button" class="gold-btn" onclick="saveIdRegistration()">${t("idSaveBtn")}</button>
           </div>
           <div id="faceStatusMsg" class="calc-box">${statusText}</div>
         </div>
@@ -2218,10 +1550,10 @@
 
     function rebuildChatWithLang() {
       const holdStr = piHoldings.toFixed(4);
-      const accStr = accumulatedInterestKRW.toFixed(4);
+      const accStr = formatKRW(accumulatedInterestKRW);
       chatMessages = [
         { cls: "bubble-asi", text: t("chatGreeting") },
-        { cls: "bubble-asi", text: t("chatReply", { hold: holdStr, acc: `₩ ${accStr}` }) }
+        { cls: "bubble-asi", text: t("chatReply", { hold: holdStr, acc: accStr }) }
       ];
       renderChat();
     }
@@ -2249,12 +1581,6 @@
       document.getElementById("heroTitle").textContent = d.hero;
       document.getElementById("refCodeLabel").textContent = d.refCodeLabel;
       document.getElementById("domainLabel").textContent = d.domainLabel;
-      document.getElementById("lockQuickBtn").textContent = t("lockQuick");
-      document.getElementById("entrySub").textContent = t("entrySub");
-      document.getElementById("tabPattern").textContent = t("tabPattern");
-      document.getElementById("tabFingerprint").textContent = t("tabFingerprint");
-      document.getElementById("tabPin").textContent = t("tabPin");
-      document.getElementById("unlockEntryBtn").textContent = t("unlockEntryBtn");
       document.getElementById("drawerNavTitle").textContent = d.drawerNavTitle;
       document.getElementById("drawerFaceTitle").textContent = t("drawerFaceTitle");
       document.getElementById("drawerCoreTitle").textContent = d.coreTitle;
@@ -2288,7 +1614,6 @@
       document.getElementById("bigModalClose").textContent = d.close;
 
       renderBalances();
-      renderAuthModeArea();
       renderDrawerFace();
       renderDrawer();
       renderTenGrid();
@@ -2303,10 +1628,7 @@
         minimumFractionDigits: 4,
         maximumFractionDigits: 4
       })} π`;
-      document.getElementById("accIntVal").textContent = `₩ ${accumulatedInterestKRW.toLocaleString("en-US", {
-        minimumFractionDigits: 4,
-        maximumFractionDigits: 4
-      })}`;
+      document.getElementById("accIntVal").textContent = formatKRW(accumulatedInterestKRW);
     }
 
     setInterval(() => {
@@ -2342,16 +1664,18 @@
     });
 
     function openNavigatorDocument(docKey) {
-      if (docKey === "whitepaper100") {
+      if (docKey === "termsOfService") {
+        openBigModal(t("coreTermsTitle"), TERMS_OF_SERVICE_DETAIL, "");
+      } else if (docKey === "privacyPolicy") {
+        openBigModal(t("corePrivacyTitle"), PRIVACY_POLICY_DETAIL, "");
+      } else if (docKey === "amlKycPolicy") {
+        openBigModal(t("coreAmlKycTitle"), AML_KYC_POLICY_DETAIL, "");
+      } else if (docKey === "whitepaper100") {
         openBigModal(t("core1Title"), WHITEPAPER_100_ITEMS.join("\n\n"), "https://hkwb.world");
       } else if (docKey === "faq20") {
         openBigModal(t("core2Title"), FAQ_20_ITEMS.join("\n\n"), "");
-      } else if (docKey === "policies3") {
-        openBigModal(t("core3Title"), THREE_POLICIES_DETAIL, "");
-      } else if (docKey === "laws21") {
-        openBigModal(t("core4Title"), TWENTY_ONE_COUNTRIES_LAW, "");
-      } else if (docKey === "fatf") {
-        openBigModal(t("core5Title"), FATF_TRAVEL_RULE_DETAIL, "");
+      } else if (docKey === "qrGuide") {
+        openBigModal("HKWB QR 코드 안내", QR_GUIDE_DETAIL, "https://hkwb.world");
       }
     }
 
@@ -2464,7 +1788,7 @@
                 <option value="0.08|${t("p1y")} (6~10%)" selected>${t("p1y")} · 6~10%</option>
                 <option value="0.11|${t("p2y")} (8~14%)">${t("p2y")} · 8~14%</option>
                 <option value="0.14|${t("p3y")} (10~18%)">${t("p3y")} · 10~18%</option>
-                <option value="0.17|${t("p5y")} (12~22%)">${t("p5y")} · 12~22%</option>
+                <option value="0.19|${t("p5y")} (15~23%)">${t("p5y")} · 15~23%</option>
                 <option value="0.314|${t("pPromo")} (${t("rPromo")})">${t("pPromo")} · ${t("rPromo")}</option>
               </select>
             </div>
@@ -2547,7 +1871,7 @@
           <div class="field-row"><input id="nAmt" class="ctrl-input" type="number" step="0.0001" min="0" value="12.5" /></div>
         `;
       } else if (node.id === 10) {
-        body1 = `<div class="calc-box">${t("piLedgerText", { hold: piHoldings.toFixed(4), acc: accumulatedInterestKRW.toFixed(4) })}</div>`;
+        body1 = `<div class="calc-box">${t("piLedgerText", { hold: piHoldings.toFixed(4), acc: formatKRW(accumulatedInterestKRW) })}</div>`;
       }
 
       panel.appendChild(makeLayer("l1", `🧅 ${t("layer1Title", { title })}`, body1));
@@ -2640,7 +1964,7 @@
       setTimeout(() => {
         addMsg("bubble-asi", t("chatReply", {
           hold: piHoldings.toFixed(4),
-          acc: `₩ ${accumulatedInterestKRW.toFixed(4)}`
+          acc: formatKRW(accumulatedInterestKRW)
         }));
       }, 150);
     });
