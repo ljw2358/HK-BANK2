@@ -6,32 +6,34 @@
   <title>HK-BANK · 기회가 모두에게 흐르는 열린 금융 HK은행</title>
   <style>
     :root {
-      --bg: #060811;
-      --panel: rgba(17, 23, 44, 0.96);
-      --panel-2: rgba(26, 35, 65, 0.98);
+      --bg: #050711;
+      --panel: rgba(16, 22, 43, 0.96);
+      --panel-2: rgba(25, 34, 64, 0.98);
       --border: rgba(245, 200, 76, 0.38);
       --text: #f4f6fb;
-      --muted: #9aa7c9;
+      --muted: #9ba8ca;
       --gold: #f5c84c;
       --purple: #9b6bff;
       --cyan: #38e8ff;
+      --ok: #34d399;
+      --warn: #fb7185;
       --radius: 18px;
-      --shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; min-height: 100vh; color: var(--text);
       font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 14% 12%, rgba(155, 107, 255, 0.25), transparent 42%),
-        radial-gradient(circle at 86% 15%, rgba(245, 200, 76, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 92%, rgba(56, 232, 255, 0.10), transparent 45%),
+        radial-gradient(circle at 15% 10%, rgba(155, 107, 255, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 14%, rgba(245, 200, 76, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(56, 232, 255, 0.10), transparent 45%),
         var(--bg);
     }
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 18px; background: rgba(8, 12, 24, 0.94); backdrop-filter: blur(14px);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px; background: rgba(7, 11, 22, 0.94); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -43,8 +45,8 @@
       width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
       font-weight: 900; color: #090c14; background: linear-gradient(135deg, var(--gold), var(--purple));
     }
-    .brand h1 { margin: 0; font-size: 1.06rem; }
-    .brand small { display: block; color: var(--muted); font-size: 0.74rem; }
+    .brand h1 { margin: 0; font-size: 1.08rem; }
+    .brand small { display: block; color: var(--muted); font-size: 0.75rem; }
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     select, button, input {
       font: inherit; color: var(--text); background: var(--panel-2);
@@ -56,85 +58,85 @@
     .btn-purple { background: linear-gradient(135deg, #9b6bff, #5d3fd3); color: #fff; font-weight: 800; border: none; }
     .btn-ghost { background: rgba(255,255,255,0.07); }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 22px 18px 40px; }
     .hero {
-      background: linear-gradient(135deg, rgba(155,107,255,0.22), rgba(245,200,76,0.16));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(155,107,255,0.22), rgba(245,200,76,0.15));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 16px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
-    .hero h2 { margin: 0; font-size: 1.42rem; }
-    .hero p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .hero h2 { margin: 0; font-size: 1.45rem; }
+    .hero p { margin: 6px 0 0; color: var(--muted); font-size: 0.93rem; }
 
     .social-bar {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-      padding: 20px; border-radius: 18px;
-      background: linear-gradient(90deg, rgba(255,0,0,0.15), rgba(155,107,255,0.16), rgba(245,200,76,0.16));
-      border: 1px solid rgba(245,200,76,0.45); margin-bottom: 18px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      padding: 22px; border-radius: 18px; text-align: center; margin-bottom: 20px;
+      background: linear-gradient(90deg, rgba(255,42,42,0.14), rgba(155,107,255,0.16), rgba(245,200,76,0.15));
+      border: 1px solid rgba(245,200,76,0.45);
     }
-    .social-links { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+    .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
     .yt-btn, .tt-btn, .mail-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 24px; border-radius: 14px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 210px; padding: 15px 24px; border-radius: 14px; text-decoration: none;
       font-size: 1.06rem; font-weight: 900; border: 1px solid rgba(255,255,255,0.2);
     }
-    .yt-btn { background: linear-gradient(135deg, #ff2a2a, #b30000); color: #fff; }
-    .tt-btn { background: linear-gradient(135deg, #1b2238, #0b0e18); color: var(--cyan); border-color: var(--cyan); }
+    .yt-btn { background: linear-gradient(135deg, #ff2a2a, #a80000); color: #fff; }
+    .tt-btn { background: linear-gradient(135deg, #1b2440, #0a0e19); color: var(--cyan); border-color: var(--cyan); }
     .mail-btn { background: rgba(245,200,76,0.18); color: var(--gold); border-color: var(--gold); }
 
     .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
-    .kpi-label { color: var(--muted); font-size: 0.82rem; }
-    .kpi-value { font-size: 1.42rem; font-weight: 900; margin-top: 6px; color: var(--gold); }
-    .kpi-sub { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .kpi-label { color: var(--muted); font-size: 0.83rem; }
+    .kpi-value { font-size: 1.45rem; font-weight: 900; margin-top: 6px; color: var(--gold); }
+    .kpi-sub { color: var(--muted); font-size: 0.79rem; margin-top: 4px; }
 
     .center-hub {
-      margin: 24px auto 10px; max-width: 1120px; padding: 26px; border-radius: 22px;
-      background: linear-gradient(180deg, rgba(25,34,66,0.9), rgba(10,14,28,0.97));
-      border: 1.5px solid rgba(245,200,76,0.5); box-shadow: 0 26px 80px rgba(0,0,0,0.72);
+      margin: 24px auto 12px; max-width: 1120px; padding: 28px 24px; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(25,35,68,0.92), rgba(9,13,27,0.98));
+      border: 1.5px solid rgba(245,200,76,0.5); box-shadow: 0 28px 80px rgba(0,0,0,0.72);
     }
-    .center-title { text-align: center; margin-bottom: 18px; }
-    .center-title h3 { margin: 0; font-size: 1.5rem; color: var(--gold); }
+    .center-title { text-align: center; margin-bottom: 20px; }
+    .center-title h3 { margin: 0; font-size: 1.52rem; color: var(--gold); }
     .center-title p { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; }
 
     .bank-2x3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     @media (max-width: 960px) { .bank-2x3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 580px) { .bank-2x3 { grid-template-columns: 1fr; } }
     .bank-btn {
-      min-height: 158px; text-align: left; padding: 24px; border-radius: 18px;
-      background: linear-gradient(155deg, rgba(39,53,96,0.96), rgba(14,19,38,0.98));
+      min-height: 162px; text-align: left; padding: 24px; border-radius: 18px;
+      background: linear-gradient(155deg, rgba(39,54,98,0.96), rgba(13,18,36,0.99));
       border: 1.5px solid rgba(155,107,255,0.48); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .bank-btn:hover { border-color: var(--gold); box-shadow: 0 0 28px rgba(245,200,76,0.24); }
+    .bank-btn:hover { border-color: var(--gold); box-shadow: 0 0 30px rgba(245,200,76,0.24); }
     .bank-top { display: flex; justify-content: space-between; align-items: center; font-size: 1.32rem; font-weight: 900; }
     .tag { font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: rgba(56,232,255,0.16); color: var(--cyan); }
-    .bank-desc { color: var(--muted); font-size: 0.94rem; }
+    .bank-desc { color: var(--muted); font-size: 0.93rem; }
     .bank-cta { color: var(--gold); font-size: 0.88rem; font-weight: 800; }
 
-    .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-top: 20px; }
+    .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; margin-top: 22px; }
     @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
 
-    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .rate-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
     .rate-table th, .rate-table td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
     .rate-table th { color: var(--muted); font-weight: 700; }
 
     .log-box {
       margin-top: 12px; background: #05070e; border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px; padding: 12px; height: 170px; overflow: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.5; color: #cad6f5;
+      border-radius: 12px; padding: 12px; height: 175px; overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.55; color: #cad6f5;
       white-space: pre-wrap;
     }
 
     .pattern-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .pattern-canvas { width: 220px; height: 220px; border-radius: 16px; background: #070b16; border: 1px solid var(--border); touch-action: none; }
     .chat-log { height: 150px; overflow: auto; background: #060913; border-radius: 12px; padding: 10px; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
-    .msg-user { align-self: flex-end; background: rgba(155,107,255,0.32); padding: 8px 12px; border-radius: 12px; max-width: 82%; }
+    .msg-user { align-self: flex-end; background: rgba(155,107,255,0.34); padding: 8px 12px; border-radius: 12px; max-width: 82%; }
     .msg-bot { align-self: flex-start; background: rgba(245,200,76,0.14); border: 1px solid rgba(245,200,76,0.25); padding: 8px 12px; border-radius: 12px; max-width: 86%; }
 
     .wallet-strip { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
     .addr-code { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--cyan); word-break: break-all; margin-top: 6px; }
 
     .footer-eco {
-      margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: rgba(8,12,24,0.95);
+      margin-top: 24px; padding: 18px 20px; border-radius: 16px; background: rgba(8,12,24,0.95);
       border: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
     }
     .eco-links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -158,12 +160,15 @@
     details { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; }
     summary { cursor: pointer; font-weight: 700; }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(2, 5, 13, 0.78); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(2, 5, 13, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal-window { width: min(580px, 100%); background: #10172d; border: 1.5px solid var(--gold); border-radius: 20px; overflow: hidden; box-shadow: 0 28px 90px rgba(0,0,0,0.88); }
     .modal-header { padding: 14px 18px; background: linear-gradient(90deg, rgba(155,107,255,0.3), rgba(245,200,76,0.24)); display: flex; justify-content: space-between; align-items: center; }
     .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; max-height: 78vh; overflow: auto; }
     .calc-box { padding: 13px; border-radius: 12px; background: rgba(56,232,255,0.08); border: 1px solid rgba(56,232,255,0.26); font-size: 0.88rem; line-height: 1.55; }
+    .feedback { font-size: 0.85rem; min-height: 20px; }
+    .feedback.ok { color: var(--ok); }
+    .feedback.err { color: var(--warn); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
   </style>
@@ -216,7 +221,7 @@
     <section class="hero">
       <div>
         <h2>기회가 모두에게 흐르는 열린 금융 HK은행</h2>
-        <p>6대 핵심 뱅킹 각각 독립 팝업·새 창 지원 · 받는 분/금액/기간 입력 → 승인 → 3×3 패턴락 게이트</p>
+        <p>6대 핵심 뱅킹 각각 독립 팝업·새 창 지원 · 대상/금액/기간 입력 → 승인 → 3×3 패턴락 게이트</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-gold" id="btnQuickTransfer">빠른 송금 팝업</button>
@@ -224,7 +229,7 @@
     </section>
 
     <div class="social-bar">
-      <strong style="font-size:1.08rem">공식 채널 @Hyekong2026</strong>
+      <strong style="font-size:1.1rem">공식 채널 @Hyekong2026</strong>
       <div class="social-links">
         <a class="yt-btn" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener">▶ YouTube 공식 채널</a>
         <a class="tt-btn" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener">♪ TikTok 공식 채널</a>
@@ -236,7 +241,7 @@
       <div class="card">
         <div class="kpi-label">보통예금 잔액</div>
         <div class="kpi-value" id="kpiDep">₩2,500,000</div>
-        <div class="kpi-sub">기본 4.50% (HKWB 6.50%)</div>
+        <div class="kpi-sub">HK-BANK 4.50% (HKWB 6.50%)</div>
       </div>
       <div class="card">
         <div class="kpi-label">정기예금·적금</div>
@@ -266,12 +271,12 @@
     <section class="workspace">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <h3 style="margin:0">기간별 예치 이율 (HK-BANK 기준 · Web3 +2.0%p)</h3>
+          <h3 style="margin:0">기간별 예치 이율 안내 (HK-BANK 이율 & HKWB 이율 +2.0%p)</h3>
           <button class="btn-ghost" id="btnClearLog">로그 삭제</button>
         </div>
         <table class="rate-table">
           <thead>
-            <tr><th>기간</th><th>HK-BANK</th><th>HKWB (+2.0%p)</th><th>중도해지</th></tr>
+            <tr><th>기간</th><th>HK-BANK 이율</th><th>HKWB 이율</th><th>중도해지</th></tr>
           </thead>
           <tbody>
             <tr><td>3개월</td><td>4.10%</td><td>6.10%</td><td>2.0%</td></tr>
@@ -337,7 +342,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = "hk_bank_console_v5";
+      const STORAGE_KEY = "hk_bank_console_v9";
       const RTL_PREFIXES = new Set(["ar", "he", "fa", "ur", "ps", "sd", "ug", "yi"]);
       const CORE_60 = [
         ["ko-KR","한국어"],["en-US","English (US)"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["ja-JP","日本語"],
@@ -393,10 +398,11 @@
         pattern: { saved: null, pending: null, unlocked: false },
         drafts: {},
         logs: [],
-        chat: [{ role: "bot", text: "안녕하세요 혜공 형님, 삐니예요! 6대 핵심 뱅킹 팝업에서 수취인·금액·기간을 넣고 승인하면 3×3 패턴락이 떠요." }]
+        chat: [{ role: "bot", text: "안녕하세요 혜공 형님, 삐니예요! 6대 핵심 뱅킹 팝업에서 대상·금액·기간을 넣고 승인하면 3×3 패턴락이 떠요." }]
       };
-      function cloneDefault() {
-        return typeof structuredClone === "function" ? structuredClone(defaultState) : JSON.parse(JSON.stringify(defaultState));
+      function cloneDefault() { return JSON.parse(JSON.stringify(defaultState)); }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
       }
       let state = loadState();
       let activeAction = null;
@@ -405,7 +411,13 @@
       function loadState() {
         try {
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-          return { ...cloneDefault(), ...parsed, pattern: { ...cloneDefault().pattern, ...(parsed.pattern || {}) } };
+          const base = cloneDefault();
+          return {
+            ...base,
+            ...parsed,
+            pattern: { ...base.pattern, ...(parsed.pattern || {}) },
+            drafts: parsed.drafts && typeof parsed.drafts === "object" ? parsed.drafts : {}
+          };
         } catch { return cloneDefault(); }
       }
       function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
@@ -432,12 +444,13 @@
 
       function requirePatternGate(cb) {
         pendingAction = cb;
+        state.pattern.pending = null;
         document.getElementById("modalTitle").textContent = "3×3 패턴락 인증 (실행 승인)";
         document.getElementById("modalBody").innerHTML = `
           <div class="calc-box">${state.pattern.saved ? "등록된 3×3 패턴을 1회 그려주세요." : "최초 등록: 3×3 패턴을 2회 연속 그려주세요."}</div>
           <div class="pattern-wrap">
             <canvas class="pattern-canvas" id="gateCanvas" width="220" height="220"></canvas>
-            <div id="gateHint" style="font-size:0.84rem;color:var(--muted)">대기 중</div>
+            <div id="gateHint" class="feedback">대기 중</div>
           </div>
         `;
         document.getElementById("modalBackdrop").classList.add("open");
@@ -456,6 +469,11 @@
         const pts = [];
         for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) pts.push({ id: r * 3 + c + 1, x: 40 + c * 70, y: 40 + r * 70 });
         let drawing = false, seq = [];
+        function setHint(text, type = "") {
+          if (!hint) return;
+          hint.textContent = text;
+          hint.className = `feedback ${type}`.trim();
+        }
         function draw() {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           if (seq.length > 1) {
@@ -480,17 +498,19 @@
         canvas.onpointermove = e => { if (!drawing) return; const p = hit(e); if (p && !seq.includes(p.id)) { seq.push(p.id); draw(); } };
         const end = () => {
           if (!drawing) return; drawing = false;
-          if (seq.length < 3) { seq = []; draw(); return; }
+          if (seq.length < 3) { setHint("점 3개 이상 연결해 주세요.", "err"); seq = []; draw(); return; }
           const code = seq.join("-");
           if (!state.pattern.saved) {
-            if (!state.pattern.pending) { state.pattern.pending = code; hint.textContent = "1/2 완료 · 한 번 더 그리세요"; }
+            if (!state.pattern.pending) { state.pattern.pending = code; setHint("1/2 완료 · 한 번 더 그리세요", "ok"); }
             else if (state.pattern.pending === code) {
               state.pattern.saved = code; state.pattern.pending = null; state.pattern.unlocked = true;
-              saveState(); renderKPIs(); log("3×3 패턴 등록 완료"); if (onSuccess) onSuccess();
-            } else { state.pattern.pending = null; hint.textContent = "불일치 · 처음부터 다시"; }
+              saveState(); renderKPIs(); setHint("3×3 패턴 등록 완료", "ok"); log("3×3 패턴 등록 완료");
+              if (onSuccess) setTimeout(onSuccess, 180);
+            } else { state.pattern.pending = null; setHint("불일치 · 처음부터 다시 그려주세요", "err"); }
           } else if (state.pattern.saved === code) {
-            state.pattern.unlocked = true; saveState(); renderKPIs(); log("3×3 패턴 인증 완료"); if (onSuccess) onSuccess();
-          } else { hint.textContent = "패턴이 일치하지 않습니다"; }
+            state.pattern.unlocked = true; saveState(); renderKPIs(); setHint("3×3 패턴 인증 완료", "ok"); log("3×3 패턴 인증 완료");
+            if (onSuccess) setTimeout(onSuccess, 180);
+          } else { setHint("패턴이 일치하지 않습니다", "err"); }
           setTimeout(() => { seq = []; draw(); }, 300);
         };
         canvas.onpointerup = end; canvas.onpointercancel = end; draw();
@@ -504,24 +524,26 @@
         document.getElementById("modalTitle").textContent = `HK-BANK · ${label} 독립 팝업`;
         document.getElementById("modalBody").innerHTML = `
           <div class="row-2">
-            <input id="actTarget" value="${draft.target.replace(/"/g, "&quot;")}" placeholder="${id === "transfer" ? "받는 분 / 계좌번호" : "입금자·계좌·메모"}" />
-            <input id="actAmt" type="number" min="1000" step="1000" value="${draft.amount}" />
+            <input id="actTarget" value="${escapeHtml(draft.target)}" placeholder="${id === "transfer" ? "받는 분 / 계좌번호" : "입금자·계좌·메모"}" />
+            <input id="actAmt" type="number" min="1000" step="1000" value="${Number(draft.amount) || 50000}" />
           </div>
           ${isTerm ? `
             <select id="actTerm">
-              <option value="3" ${draft.term === "3" ? "selected" : ""}>3개월 (4.10%)</option>
-              <option value="6" ${draft.term === "6" ? "selected" : ""}>6개월 (4.35%)</option>
-              <option value="12" ${draft.term === "12" ? "selected" : ""}>12개월 (4.50%)</option>
-              <option value="24" ${draft.term === "24" ? "selected" : ""}>24개월 (4.80%)</option>
+              <option value="3" ${draft.term === "3" ? "selected" : ""}>3개월 (HK-BANK 4.10% / HKWB 6.10%)</option>
+              <option value="6" ${draft.term === "6" ? "selected" : ""}>6개월 (HK-BANK 4.35% / HKWB 6.35%)</option>
+              <option value="12" ${draft.term === "12" ? "selected" : ""}>12개월 (HK-BANK 4.50% / HKWB 6.50%)</option>
+              <option value="24" ${draft.term === "24" ? "selected" : ""}>24개월 (HK-BANK 4.80% / HKWB 6.80%)</option>
             </select>
           ` : ""}
           <div class="calc-box" id="actCalc"></div>
+          <div class="feedback" id="actFeedback"></div>
           <button class="btn-gold" id="actConfirm">${label} 승인 (3×3 패턴락 실행)</button>
         `;
         const targetEl = document.getElementById("actTarget");
         const amtEl = document.getElementById("actAmt");
         const termEl = document.getElementById("actTerm");
         const calcEl = document.getElementById("actCalc");
+        const fbEl = document.getElementById("actFeedback");
         const saveDraft = () => {
           state.drafts[id] = {
             target: targetEl.value,
@@ -545,6 +567,11 @@
           const target = (targetEl.value || "").trim() || "기본계좌";
           const amount = Math.max(0, Number(amtEl.value) || 0);
           const term = termEl ? termEl.value : "-";
+          if (amount < 1000) {
+            fbEl.textContent = "1,000원 이상 입력해 주세요.";
+            fbEl.className = "feedback err";
+            return;
+          }
           requirePatternGate(() => runBankAction(id, amount, target, term));
         };
         document.getElementById("modalBackdrop").classList.add("open");
@@ -553,18 +580,18 @@
       function runBankAction(id, amount, target, term) {
         if (id === "transfer") {
           const fee = amount * 0.005;
-          if (state.dep < amount + fee) return log("잔액 부족");
+          if (state.dep < amount + fee) return log(`송금 실패: 잔액 부족 (${fmtKRW(amount + fee)} 필요)`);
           state.dep -= (amount + fee); log(`송금(${target}) ${fmtKRW(amount)} · 수수료 ${fmtKRW(fee)}`);
         } else if (id === "deposit") {
           state.dep += amount; log(`입금(${target}) +${fmtKRW(amount)}`);
         } else if (id === "withdraw") {
-          if (state.dep < amount) return log("잔액 부족");
+          if (state.dep < amount) return log("출금 실패: 잔액 부족");
           state.dep -= amount; log(`출금(${target}) -${fmtKRW(amount)}`);
         } else if (id === "timedep" || id === "installment") {
-          if (state.dep < amount) return log("잔액 부족");
+          if (state.dep < amount) return log("예치 실패: 보통예금 잔액 부족");
           state.dep -= amount; state.sav += amount; log(`${id === "timedep" ? "정기예금" : "적금"}(${term}개월) +${fmtKRW(amount)}`);
         } else if (id === "loan") {
-          if (state.loanUsed + amount > state.loanLimit) return log("대출 한도 초과");
+          if (state.loanUsed + amount > state.loanLimit) return log("대출 실패: 한도 초과");
           state.loanUsed += amount; state.dep += amount; log(`대출(${term}개월) +${fmtKRW(amount)}`);
         }
         saveState(); renderKPIs();
@@ -618,13 +645,13 @@
 
       function renderChat() {
         const el = document.getElementById("chatLog");
-        el.innerHTML = state.chat.map(m => `<div class="${m.role === "user" ? "msg-user" : "msg-bot"}">${m.text}</div>`).join("");
+        el.innerHTML = state.chat.map(m => `<div class="${m.role === "user" ? "msg-user" : "msg-bot"}">${escapeHtml(m.text)}</div>`).join("");
         el.scrollTop = el.scrollHeight;
       }
 
       function initLangs() {
         const sel = document.getElementById("langSelect");
-        sel.innerHTML = LOCALES_230.map(([tag, label], i) => `<option value="${tag}">${i + 1}. ${label} (${tag})</option>`).join("");
+        sel.innerHTML = LOCALES_230.map(([tag, label], i) => `<option value="${tag}">${i + 1}. ${escapeHtml(label)} (${tag})</option>`).join("");
         sel.value = state.lang;
         sel.addEventListener("change", () => {
           state.lang = sel.value; saveState();
@@ -658,7 +685,7 @@
       document.getElementById("btnChatSend").addEventListener("click", () => {
         const inp = document.getElementById("chatInput"); const q = inp.value.trim(); if (!q) return;
         state.chat.push({ role: "user", text: q }); inp.value = "";
-        const ans = q.includes("이율") || q.includes("예금") ? "HK-BANK 기준 4.50%이며 Web3 HKWB는 +2.0%p(6.50%)입니다." : "6대 핵심 뱅킹 팝업에서 승인 버튼을 누르면 3×3 패턴락이 먼저 떠요.";
+        const ans = q.includes("이율") || q.includes("예금") ? "HK-BANK 이율은 4.50%이며 HKWB 이율은 +2.0%p 상향된 6.50%입니다." : "6대 핵심 뱅킹 팝업에서 승인 버튼을 누르면 3×3 패턴락이 먼저 떠요.";
         state.chat.push({ role: "bot", text: ans }); saveState(); renderChat();
       });
 
