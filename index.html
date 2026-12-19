@@ -127,7 +127,7 @@
     }
 
     .pattern-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .pattern-canvas { width: 220px; height: 220px; border-radius: 16px; background: #070b16; border: 1px solid var(--border); touch-action: none; }
+    .pattern-canvas { width: 220px; height: 220px; border-radius: 16px; background: #070b16; border: 1px solid var(--border); touch-action: none; cursor: crosshair; }
     .chat-log { height: 150px; overflow: auto; background: #060913; border-radius: 12px; padding: 10px; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
     .msg-user { align-self: flex-end; background: rgba(155,107,255,0.34); padding: 8px 12px; border-radius: 12px; max-width: 82%; }
     .msg-bot { align-self: flex-start; background: rgba(245,200,76,0.14); border: 1px solid rgba(245,200,76,0.25); padding: 8px 12px; border-radius: 12px; max-width: 86%; }
@@ -221,7 +221,7 @@
     <section class="hero">
       <div>
         <h2>기회가 모두에게 흐르는 열린 금융 HK은행</h2>
-        <p>6대 핵심 뱅킹 각각 독립 팝업·새 창 지원 · 대상/금액/기간 입력 → 승인 → 3×3 패턴락 게이트</p>
+        <p>6대 핵심 뱅킹 각각 독립 팝업·새 창 지원 · 대상/금액/기간 입력 → 승인 → 선 그리기 3×3 패턴락</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn-gold" id="btnQuickTransfer">빠른 송금 팝업</button>
@@ -290,12 +290,12 @@
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <h3 style="margin:0">3×3 패턴락 & 삐니 ASI</h3>
+          <h3 style="margin:0">3×3 선 그리기 패턴락 & 삐니 ASI</h3>
           <button class="btn-ghost" id="btnResetPattern">초기화</button>
         </div>
         <div class="pattern-wrap">
           <canvas class="pattern-canvas" id="patternCanvas" width="220" height="220"></canvas>
-          <div id="patternHint" style="font-size:0.83rem;color:var(--muted);text-align:center">2회 연속 등록 · 송금/결제 시 1회 인증</div>
+          <div id="patternHint" style="font-size:0.83rem;color:var(--muted);text-align:center">손가락·마우스로 3점 이상 선 그리기 · 2회 등록 / 1회 인증</div>
         </div>
         <hr style="border:0;border-top:1px solid rgba(255,255,255,0.1);margin:12px 0" />
         <div class="chat-log" id="chatLog"></div>
@@ -342,7 +342,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = "hk_bank_console_v10";
+      const STORAGE_KEY = "hk_bank_console_final_v2";
       const RTL_PREFIXES = new Set(["ar", "he", "fa", "ur", "ps", "sd", "ug", "yi"]);
       const CORE_60 = [
         ["ko-KR","한국어"],["en-US","English (US)"],["zh-CN","简体中文"],["zh-TW","繁體中文"],["ja-JP","日本語"],
@@ -398,7 +398,7 @@
         pattern: { saved: null, pending: null, unlocked: false },
         drafts: {},
         logs: [],
-        chat: [{ role: "bot", text: "안녕하세요 혜공 형님, 삐니예요! 6대 핵심 뱅킹 팝업에서 대상·금액·기간을 넣고 승인하면 3×3 패턴락이 떠요." }]
+        chat: [{ role: "bot", text: "안녕하세요 혜공 형님, 삐니예요! 6대 핵심 뱅킹 팝업에서 승인하면 선 그리기 3×3 패턴락이 떠요." }]
       };
       function cloneDefault() { return JSON.parse(JSON.stringify(defaultState)); }
       function escapeHtml(s) {
@@ -445,12 +445,12 @@
       function requirePatternGate(cb) {
         pendingAction = cb;
         state.pattern.pending = null;
-        document.getElementById("modalTitle").textContent = "3×3 패턴락 인증 (실행 승인)";
+        document.getElementById("modalTitle").textContent = "3×3 선 그리기 패턴락 인증 (실행 승인)";
         document.getElementById("modalBody").innerHTML = `
-          <div class="calc-box">${state.pattern.saved ? "등록된 3×3 패턴을 1회 그려주세요." : "최초 등록: 3×3 패턴을 2회 연속 그려주세요."}</div>
+          <div class="calc-box">${state.pattern.saved ? "등록된 3×3 패턴을 선으로 1회 이어 그리세요." : "최초 등록: 3×3 패턴을 선으로 2회 연속 이어 그리세요."}</div>
           <div class="pattern-wrap">
             <canvas class="pattern-canvas" id="gateCanvas" width="220" height="220"></canvas>
-            <div id="gateHint" class="feedback">대기 중</div>
+            <div id="gateHint" class="feedback">선 그리기 대기 중</div>
           </div>
         `;
         document.getElementById("modalBackdrop").classList.add("open");
@@ -468,7 +468,8 @@
         const ctx = canvas.getContext("2d");
         const pts = [];
         for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) pts.push({ id: r * 3 + c + 1, x: 40 + c * 70, y: 40 + r * 70 });
-        let drawing = false, seq = [];
+        let drawing = false, seq = [], pointerPos = null, strokeColor = "#f5c84c", resetTimer = null;
+
         function setHint(text, type = "") {
           if (!hint) return;
           hint.textContent = text;
@@ -476,44 +477,116 @@
         }
         function draw() {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          if (seq.length > 1) {
+          if (seq.length > 0) {
             ctx.beginPath();
             seq.forEach((id, i) => { const p = pts[id - 1]; i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
-            ctx.strokeStyle = "#f5c84c"; ctx.lineWidth = 4; ctx.stroke();
+            if (drawing && pointerPos) ctx.lineTo(pointerPos.x, pointerPos.y);
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 5;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.stroke();
           }
           pts.forEach(p => {
             const on = seq.includes(p.id);
-            ctx.beginPath(); ctx.arc(p.x, p.y, on ? 12 : 9, 0, Math.PI * 2);
+            ctx.beginPath(); ctx.arc(p.x, p.y, on ? 13 : 9, 0, Math.PI * 2);
             ctx.fillStyle = on ? "#9b6bff" : "#28355c"; ctx.fill();
-            ctx.lineWidth = 2; ctx.strokeStyle = on ? "#f5c84c" : "#6c7ca8"; ctx.stroke();
+            ctx.lineWidth = 2.5; ctx.strokeStyle = on ? strokeColor : "#6c7ca8"; ctx.stroke();
           });
         }
-        function hit(e) {
+        function getCanvasPoint(e) {
           const r = canvas.getBoundingClientRect();
-          const x = (e.clientX - r.left) * (canvas.width / r.width);
-          const y = (e.clientY - r.top) * (canvas.height / r.height);
-          return pts.find(p => Math.hypot(p.x - x, p.y - y) < 26);
+          return {
+            x: (e.clientX - r.left) * (canvas.width / r.width),
+            y: (e.clientY - r.top) * (canvas.height / r.height)
+          };
         }
-        canvas.onpointerdown = e => { drawing = true; seq = []; const p = hit(e); if (p) seq.push(p.id); draw(); };
-        canvas.onpointermove = e => { if (!drawing) return; const p = hit(e); if (p && !seq.includes(p.id)) { seq.push(p.id); draw(); } };
-        const end = () => {
-          if (!drawing) return; drawing = false;
-          if (seq.length < 3) { setHint("점 3개 이상 연결해 주세요.", "err"); seq = []; draw(); return; }
+        function hit(pos) {
+          return pts.find(p => Math.hypot(p.x - pos.x, p.y - pos.y) < 26);
+        }
+        function scheduleReset(delay = 360) {
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            seq = [];
+            pointerPos = null;
+            strokeColor = "#f5c84c";
+            draw();
+          }, delay);
+        }
+
+        canvas.onpointerdown = e => {
+          e.preventDefault();
+          clearTimeout(resetTimer);
+          canvas.setPointerCapture?.(e.pointerId);
+          drawing = true;
+          seq = [];
+          strokeColor = "#f5c84c";
+          const pos = getCanvasPoint(e);
+          pointerPos = pos;
+          const p = hit(pos);
+          if (p) seq.push(p.id);
+          draw();
+        };
+        canvas.onpointermove = e => {
+          if (!drawing) return;
+          e.preventDefault();
+          const pos = getCanvasPoint(e);
+          pointerPos = pos;
+          const p = hit(pos);
+          if (p && !seq.includes(p.id)) seq.push(p.id);
+          draw();
+        };
+        const end = e => {
+          if (!drawing) return;
+          drawing = false;
+          pointerPos = null;
+          canvas.releasePointerCapture?.(e.pointerId);
+          if (seq.length < 3) {
+            strokeColor = "#fb7185";
+            setHint("점 3개 이상 선으로 이어 주세요.", "err");
+            draw();
+            scheduleReset(420);
+            return;
+          }
           const code = seq.join("-");
           if (!state.pattern.saved) {
-            if (!state.pattern.pending) { state.pattern.pending = code; setHint("1/2 완료 · 한 번 더 그리세요", "ok"); }
-            else if (state.pattern.pending === code) {
+            if (!state.pattern.pending) {
+              state.pattern.pending = code;
+              strokeColor = "#34d399";
+              setHint("1/2 패턴 등록됨 · 같은 선을 한 번 더 그리세요", "ok");
+              draw();
+              scheduleReset(450);
+            } else if (state.pattern.pending === code) {
               state.pattern.saved = code; state.pattern.pending = null; state.pattern.unlocked = true;
-              saveState(); renderKPIs(); setHint("3×3 패턴 등록 완료", "ok"); log("3×3 패턴 등록 완료");
-              if (onSuccess) setTimeout(onSuccess, 180);
-            } else { state.pattern.pending = null; setHint("불일치 · 처음부터 다시 그려주세요", "err"); }
+              strokeColor = "#34d399";
+              saveState(); renderKPIs(); setHint("3×3 패턴 등록 완료", "ok"); log("3×3 선 그리기 패턴 등록 완료");
+              draw();
+              scheduleReset(320);
+              if (onSuccess) setTimeout(onSuccess, 220);
+            } else {
+              state.pattern.pending = null;
+              strokeColor = "#fb7185";
+              setHint("불일치 · 처음부터 다시 선을 그리세요", "err");
+              draw();
+              scheduleReset(450);
+            }
           } else if (state.pattern.saved === code) {
-            state.pattern.unlocked = true; saveState(); renderKPIs(); setHint("3×3 패턴 인증 완료", "ok"); log("3×3 패턴 인증 완료");
-            if (onSuccess) setTimeout(onSuccess, 180);
-          } else { setHint("패턴이 일치하지 않습니다", "err"); }
-          setTimeout(() => { seq = []; draw(); }, 300);
+            state.pattern.unlocked = true;
+            strokeColor = "#34d399";
+            saveState(); renderKPIs(); setHint("3×3 패턴 인증 완료", "ok"); log("3×3 선 그리기 패턴 인증 완료");
+            draw();
+            scheduleReset(320);
+            if (onSuccess) setTimeout(onSuccess, 220);
+          } else {
+            strokeColor = "#fb7185";
+            setHint("패턴이 일치하지 않습니다 · 다시 선을 그리세요", "err");
+            draw();
+            scheduleReset(450);
+          }
         };
-        canvas.onpointerup = end; canvas.onpointercancel = end; draw();
+        canvas.onpointerup = end;
+        canvas.onpointercancel = end;
+        draw();
       }
 
       function openActionPopup(id) {
@@ -537,7 +610,7 @@
           ` : ""}
           <div class="calc-box" id="actCalc"></div>
           <div class="feedback" id="actFeedback"></div>
-          <button class="btn-gold" id="actConfirm">${label} 승인 (3×3 패턴락 실행)</button>
+          <button class="btn-gold" id="actConfirm">${label} 승인 (3×3 선 그리기 패턴락)</button>
         `;
         const targetEl = document.getElementById("actTarget");
         const amtEl = document.getElementById("actAmt");
@@ -685,7 +758,7 @@
       document.getElementById("btnChatSend").addEventListener("click", () => {
         const inp = document.getElementById("chatInput"); const q = inp.value.trim(); if (!q) return;
         state.chat.push({ role: "user", text: q }); inp.value = "";
-        const ans = q.includes("이율") || q.includes("예금") ? "HK-BANK 이율은 4.50%이며 HKWB 이율은 +2.0%p 상향된 6.50%입니다." : "6대 핵심 뱅킹 팝업에서 승인 버튼을 누르면 3×3 패턴락이 먼저 떠요.";
+        const ans = q.includes("이율") || q.includes("예금") ? "HK-BANK 이율은 4.50%이며 HKWB 이율은 +2.0%p 상향된 6.50%입니다." : "6대 핵심 뱅킹 팝업에서 승인 버튼을 누르면 선 그리기 3×3 패턴락이 떠요.";
         state.chat.push({ role: "bot", text: ans }); saveState(); renderChat();
       });
 
