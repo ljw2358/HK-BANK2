@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,7 +103,7 @@
     }
 
     .lang-select {
-      width: 190px;
+      width: 200px;
       max-width: 44vw;
       padding: 8px 10px;
       border-radius: 11px;
@@ -175,7 +175,7 @@
       font-weight: 700;
     }
 
-    /* 계좌 요약 */
+    /* 계좌 요약: 데스크톱 3열, 모바일 위 2개 + 아래 1개 */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -209,12 +209,12 @@
       color: var(--gold-soft);
     }
 
-    /* 6대 핵심 뱅킹 */
+    /* 6대 핵심 뱅킹: 데스크톱 한 줄 6열, 모바일 2x3 */
     .service-edge-row {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .service-btn {
@@ -259,7 +259,7 @@
         font-size: 15px;
       }
       .lang-select {
-        width: 126px;
+        width: 124px;
         font-size: 11px;
         padding: 7px 6px;
       }
@@ -293,39 +293,17 @@
       }
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .field input {
-      width: 100%;
-      padding: 12px 14px;
+    .status-box {
+      padding: 14px 16px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(8, 6, 18, 0.85);
-      font-size: 15px;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+      background: rgba(8, 6, 18, 0.82);
+      border-inline-start: 4px solid var(--cyan);
+      font-size: 13px;
+      color: var(--text-main);
     }
 
     .btn-primary {
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, var(--gold), #ffb347);
@@ -336,7 +314,7 @@
     }
 
     .btn-secondary {
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 12px;
       border: 1px solid var(--border-gold);
       background: rgba(157, 107, 255, 0.25);
@@ -345,14 +323,12 @@
       cursor: pointer;
     }
 
-    .status-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(8, 6, 18, 0.82);
-      border-left: 4px solid var(--cyan);
-      font-size: 13px;
-      color: var(--text-main);
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ASI 고객센터 삐니 */
@@ -456,7 +432,7 @@
     .rate-table th, .rate-table td {
       padding: 11px 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: left;
+      text-align: start;
     }
 
     .rate-table th {
@@ -497,7 +473,7 @@
       width: min(460px, 92vw);
       height: 100%;
       background: #110b26;
-      border-right: 1px solid var(--border-gold);
+      border-inline-end: 1px solid var(--border-gold);
       overflow-y: auto;
       padding: 20px 18px 54px;
     }
@@ -535,17 +511,17 @@
     }
 
     .acc-list {
-      padding-left: 18px;
+      padding-inline-start: 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    /* 패턴 잠금 모달 */
+    /* 팝업 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       z-index: 80;
       display: none;
       align-items: center;
@@ -558,47 +534,92 @@
     }
 
     .modal-box {
-      width: min(390px, 100%);
+      width: min(440px, 100%);
       background: #150e2e;
       border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      color: var(--gold);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .modal-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 6, 18, 0.88);
+      font-size: 14px;
+    }
+
+    .modal-info {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(8, 6, 18, 0.75);
+      border: 1px solid rgba(92, 225, 230, 0.25);
+      font-size: 12px;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    /* 번호 없는 선긋기 패턴 캔버스 */
+    .pattern-canvas-wrap {
+      position: relative;
+      width: 288px;
+      height: 288px;
+      margin: 12px auto 10px;
       border-radius: 20px;
-      padding: 22px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      background: radial-gradient(circle at 50% 50%, rgba(157, 107, 255, 0.18), rgba(7, 5, 16, 0.96));
+      border: 1px solid rgba(255, 211, 105, 0.45);
+      touch-action: none;
     }
 
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 70px);
-      gap: 16px;
-      justify-content: center;
-      margin: 16px auto;
-    }
-
-    .dot-btn {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      background: rgba(8, 6, 18, 0.92);
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .dot-btn.selected {
-      background: linear-gradient(135deg, var(--gold), var(--purple));
-      color: #100b20;
-      border-color: #ffffff;
+    #patternCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      border-radius: 20px;
     }
 
     .pattern-seq {
       min-height: 22px;
       font-size: 13px;
       color: var(--cyan);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       font-weight: 700;
+      text-align: center;
     }
 
     footer {
@@ -645,49 +666,33 @@
     </section>
 
     <section class="card" id="bankingSection">
-      <h2 class="card-title" data-i18n="coreBankingTitle">6대 핵심 뱅킹 서비스 (송금 · 예금 · 출금 · 정기예금 · 적금 · 대출)</h2>
+      <h2 class="card-title" data-i18n="coreBankingTitle">6대 핵심 뱅킹 서비스 (클릭 시 각 전용 팝업 실행)</h2>
 
       <div class="service-edge-row" id="serviceGrid">
         <button type="button" class="service-btn active" data-service="remittance">
           <strong data-i18n="srvRemittance">1. 송금/입금</strong>
-          <span data-i18n="srvRemittanceDesc">실명확인·패턴</span>
+          <span data-i18n="srvRemittanceDesc">팝업 · 실명·선긋기</span>
         </button>
         <button type="button" class="service-btn" data-service="deposit">
           <strong data-i18n="srvDeposit">2. 예금</strong>
-          <span data-i18n="srvDepositDesc">자유입출금 예치</span>
+          <span data-i18n="srvDepositDesc">팝업 · 자유입출금</span>
         </button>
         <button type="button" class="service-btn" data-service="withdraw">
           <strong data-i18n="srvWithdraw">3. 출금</strong>
-          <span data-i18n="srvWithdrawDesc">안전 출금 실행</span>
+          <span data-i18n="srvWithdrawDesc">팝업 · 안전 출금</span>
         </button>
         <button type="button" class="service-btn" data-service="timeDeposit">
           <strong data-i18n="srvTimeDeposit">4. 정기예금</strong>
-          <span data-i18n="srvTimeDepositDesc">기간별 기준금리</span>
+          <span data-i18n="srvTimeDepositDesc">팝업 · 기간별 금리</span>
         </button>
         <button type="button" class="service-btn" data-service="installment">
           <strong data-i18n="srvInstallment">5. 적금</strong>
-          <span data-i18n="srvInstallmentDesc">정기 적립 저축</span>
+          <span data-i18n="srvInstallmentDesc">팝업 · 정기 적립</span>
         </button>
         <button type="button" class="service-btn" data-service="loan">
           <strong data-i18n="srvLoan">6. 대출</strong>
-          <span data-i18n="srvLoanDesc">신용·한도 조회</span>
+          <span data-i18n="srvLoanDesc">팝업 · 신용·한도</span>
         </button>
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="amountInput" data-i18n="amountLabel">금액 (원)</label>
-          <input type="number" id="amountInput" value="1000" min="1" step="1" />
-        </div>
-        <div class="field">
-          <label for="recipientInput" data-i18n="recipientLabel">수취인 / 계좌 메모</label>
-          <input type="text" id="recipientInput" value="혜공 테스트 계좌" />
-        </div>
-      </div>
-
-      <div class="action-row">
-        <button type="button" class="btn-secondary" id="realNameBtn" data-i18n="realNameBtn">실명 확인</button>
-        <button type="button" class="btn-primary" id="executeBtn" data-i18n="executeBtn">실행 (패턴 인증)</button>
       </div>
 
       <div class="status-box" id="bankingStatus"></div>
@@ -698,20 +703,21 @@
         <div>
           <h2 class="card-title" style="margin-bottom: 4px;" data-i18n="asiTitle">ASI 고객센터 · 삐니 (24시간 지능형 상담)</h2>
           <p style="font-size: 13px; color: var(--text-sub);" data-i18n="asiSub">
-            송금·실명확인·패턴잠금(최초 2회, 이후 1회)·금리표·UBI·MiCA/CLARITY·백서 50선·FAQ 20선을 즉시 안내합니다.
+            6대 뱅킹 팝업·실명확인·선긋기 패턴(최초 2회, 이후 1회)·금리표·UBI·MiCA/CLARITY·백서 50선·FAQ 20선을 즉시 안내합니다.
           </p>
         </div>
-        <span style="font-size: 12px; color: var(--success); font-weight: 800;" data-i18n="onlineBadge">● ONLINE · support@hkwb.world</span>
+        <span style="font-size: 12px; color: var(--success); font-weight: 800;" data-i18n="onlineStatus">● ONLINE · support@hkwb.world</span>
       </div>
 
       <div class="asi-chat-log" id="asiChatLog"></div>
 
       <div class="asi-input-row">
-        <input type="text" id="asiInput" />
+        <input type="text" id="asiInput" placeholder="삐니에게 질문하세요 (예: 패턴, 금리표, 백서, FAQ, 법제)" />
         <button type="button" class="btn-primary" id="asiSendBtn" data-i18n="sendBtn">전송</button>
       </div>
     </section>
 
+    <!-- ASI 고객센터 바로 아래 · 금리 정책 안내 바로 위: 유튜브 & 틱톡 한 줄 바 -->
     <div class="social-one-line" id="socialChannelBar" aria-label="공식 영상 채널">
       <span data-i18n="socialLabel">공식 영상 채널</span>
       <div class="social-links">
@@ -722,16 +728,16 @@
     </div>
 
     <section class="card" id="ratePolicySection">
-      <h2 class="card-title" data-i18n="rateTitle">기간별 예치 이율 안내 (기본 구상 이율 &amp; +2% 상향 반영 이율)</h2>
+      <h2 class="card-title" data-i18n="rateTitle">기간별 예치 이율 안내 (HK-BANK 이율 &amp; HKWB 이율)</h2>
       <p style="font-size: 13px; color: var(--text-sub);" data-i18n="rateDesc">
-        기간별 기본 구상 이율과 +2% 상향 반영 이율 기준입니다. (중도 해지 2%)
+        기간별 HK-BANK 이율과 Web3 HKWB 이율 (+2%p 상향 기준) 안내입니다. (중도 해지 2%)
       </p>
       <table class="rate-table">
         <thead>
           <tr>
             <th data-i18n="colPeriod">예치 기간</th>
-            <th data-i18n="colBaseRate">기본 구상 이율</th>
-            <th data-i18n="colBoostRate">+2% 상향 반영 이율</th>
+            <th data-i18n="colBaseRate">HK-BANK 이율</th>
+            <th data-i18n="colBoostRate">HKWB 이율 (+2%p)</th>
           </tr>
         </thead>
         <tbody id="rateTableBody"></tbody>
@@ -740,11 +746,12 @@
 
     <section class="eco-bar" aria-label="생태계 바로가기">
       <a class="eco-link" href="https://hkwb.world" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkwb">HKWB (hkwb.world)</a>
-      <a class="eco-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" data-i18n="ecoBank">HK-BANK (ljw2358.github.io/HK-BANK)</a>
-      <a class="eco-link" href="https://lzw2358.github.io/hk-nexus" target="_blank" rel="noopener noreferrer" data-i18n="ecoNexus">HK-NEXUS (안경폰)</a>
+      <a class="eco-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkBank">HK-BANK (ljw2358.github.io/HK-BANK)</a>
+      <a class="eco-link" href="https://lzw2358.github.io/hk-nexus" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkNexus">HK-NEXUS (안경폰)</a>
     </section>
   </main>
 
+  <!-- 햄버거 드로어 -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-panel">
       <div class="drawer-head">
@@ -755,18 +762,18 @@
       <details class="menu-acc" open>
         <summary data-i18n="accLegal">이용약관 · 개인정보처리방침 · AML/KYC</summary>
         <div class="acc-body">
-          <p id="legalTermsText"></p>
-          <p id="legalPrivacyText" style="margin-top: 8px;"></p>
-          <p id="legalAmlText" style="margin-top: 8px;"></p>
+          <p><strong data-i18n="termsHead">[이용약관]</strong> <span data-i18n="termsBody">HK-BANK는 송금, 예금, 출금, 정기예금, 적금, 대출 안내 및 UBI(30%)·HK홀딩스 및 국제구호(30%) 배분 정책을 운영합니다.</span></p>
+          <p style="margin-top: 8px;"><strong data-i18n="privacyHead">[개인정보처리방침]</strong> <span data-i18n="privacyBody">실명 확인 정보, 거래 기록, 선긋기 패턴 인증 정보는 보호 기준에 따라 관리됩니다. 문의: support@hkwb.world</span></p>
+          <p style="margin-top: 8px;"><strong data-i18n="amlHead">[AML / KYC]</strong> <span data-i18n="amlBody">자금세탁방지(AML) 및 고객확인제도(KYC) 절차를 준수합니다.</span></p>
         </div>
       </details>
 
       <details class="menu-acc">
         <summary data-i18n="accGlobalLaw">유럽 MiCA · 미국 CLARITY Act · 각국 디지털 법제</summary>
         <div class="acc-body">
-          <p id="lawMicaText"></p>
-          <p id="lawClarityText" style="margin-top: 8px;"></p>
-          <p id="lawGlobalText" style="margin-top: 8px;"></p>
+          <p><strong data-i18n="micaHead">[유럽연합 MiCA]</strong> <span data-i18n="micaBody">암호자산시장법(MiCA) 기준의 공시 투명성과 준비금 관리 원칙을 반영합니다.</span></p>
+          <p style="margin-top: 8px;"><strong data-i18n="clarityHead">[미국 CLARITY Act 등 디지털 자산 법제]</strong> <span data-i18n="clarityBody">디지털 자산 규제 명확화 법제와 커스터디 기준을 반영합니다.</span></p>
+          <p style="margin-top: 8px;"><strong data-i18n="globalLawHead">[각국 디지털 법제 대응]</strong> <span data-i18n="globalLawBody">주요 국가별 전자금융·가상자산·데이터 보호 법제와 60개국어를 지원합니다.</span></p>
         </div>
       </details>
 
@@ -786,468 +793,391 @@
     </aside>
   </div>
 
-  <div class="modal-backdrop" id="patternModal">
+  <!-- 6대 핵심 뱅킹 전용 팝업 -->
+  <div class="modal-backdrop" id="serviceModal">
     <div class="modal-box">
-      <h3 style="color: var(--gold); font-size: 18px;" id="patternModalTitle">패턴 인증</h3>
-      <p style="font-size: 12px; color: var(--text-sub); margin-top: 4px;" id="patternModalDesc"></p>
-      <div class="pattern-seq" id="patternSeqDisplay"></div>
+      <div class="modal-head">
+        <h3 class="modal-title" id="serviceModalTitle">6대 뱅킹 팝업</h3>
+        <button type="button" class="mini-btn" id="closeServiceModalBtn" data-i18n="closeBtn">닫기 ✕</button>
+      </div>
+      <p class="modal-desc" id="serviceModalDesc"></p>
 
-      <div class="pattern-grid" id="patternGrid">
-        <button type="button" class="dot-btn" data-dot="1">1</button>
-        <button type="button" class="dot-btn" data-dot="2">2</button>
-        <button type="button" class="dot-btn" data-dot="3">3</button>
-        <button type="button" class="dot-btn" data-dot="4">4</button>
-        <button type="button" class="dot-btn" data-dot="5">5</button>
-        <button type="button" class="dot-btn" data-dot="6">6</button>
-        <button type="button" class="dot-btn" data-dot="7">7</button>
-        <button type="button" class="dot-btn" data-dot="8">8</button>
-        <button type="button" class="dot-btn" data-dot="9">9</button>
+      <div class="field">
+        <label for="modalAmountInput" data-i18n="amountLabel">금액</label>
+        <input type="number" id="modalAmountInput" value="1000" min="1" step="1" />
       </div>
 
-      <div class="action-row" style="justify-content: center;">
-        <button type="button" class="btn-secondary" id="clearDotBtn" data-i18n="clearBtn">지우기</button>
-        <button type="button" class="btn-primary" id="confirmDotBtn" data-i18n="confirmPatternBtn">패턴 완료</button>
-        <button type="button" class="btn-secondary" id="cancelPatternBtn" data-i18n="cancelBtn">취소</button>
+      <div class="field">
+        <label for="modalRecipientInput" data-i18n="recipientLabel">수취인 / 계좌 메모</label>
+        <input type="text" id="modalRecipientInput" value="혜공 테스트 계좌" />
+      </div>
+
+      <div class="field" id="modalTermWrap" style="display:none;">
+        <label for="modalTermSelect" data-i18n="colPeriod">예치 기간</label>
+        <select id="modalTermSelect"></select>
+      </div>
+
+      <div class="modal-info" id="modalKycInfo"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn-secondary" id="modalRealNameBtn" data-i18n="realNameBtn">실명 확인</button>
+        <button type="button" class="btn-primary" id="modalExecuteBtn" data-i18n="executeBtn">실행 (선긋기 패턴)</button>
       </div>
     </div>
   </div>
 
-  <footer id="footerText"></footer>
+  <!-- 번호 없는 선긋기 패턴 인증 팝업 -->
+  <div class="modal-backdrop" id="patternModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="patternModalTitle">선긋기 패턴 인증</h3>
+        <button type="button" class="mini-btn" id="cancelPatternBtn" data-i18n="cancelBtn">취소</button>
+      </div>
+      <p class="modal-desc" id="patternModalDesc">
+        3×3 점 위를 마우스 또는 손가락으로 이어 선을 그리세요.
+      </p>
+
+      <div class="pattern-canvas-wrap">
+        <canvas id="patternCanvas" width="288" height="288"></canvas>
+      </div>
+
+      <div class="pattern-seq" id="patternSeqDisplay"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn-secondary" id="clearDotBtn" data-i18n="clearDots">지우기</button>
+        <button type="button" class="btn-primary" id="confirmDotBtn" data-i18n="confirmPattern">패턴 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footerBar"></footer>
 
   <script>
     (function () {
       const LANGUAGES_60 = [
-        { code: "ko", name: "한국어 (Korean)" },
-        { code: "en", name: "English (영어)" },
-        { code: "zh-CN", name: "简体中文 (중국어 간체)" },
-        { code: "zh-TW", name: "繁體中文 (중국어 번체)" },
-        { code: "ja", name: "日本語 (일본어)" },
-        { code: "es", name: "Español (스페인어)" },
-        { code: "fr", name: "Français (프랑스어)" },
-        { code: "de", name: "Deutsch (독일어)" },
-        { code: "it", name: "Italiano (이탈리아어)" },
-        { code: "pt", name: "Português (포르투갈어)" },
-        { code: "ru", name: "Русский (러시아어)" },
-        { code: "ar", name: "العربية (아랍어)" },
-        { code: "hi", name: "हिन्दी (힌디어)" },
-        { code: "bn", name: "বাংলা (벵골어)" },
-        { code: "pa", name: "ਪੰਜਾਬੀ (펀자브어)" },
-        { code: "vi", name: "Tiếng Việt (베트남어)" },
-        { code: "th", name: "ไทย (태국어)" },
-        { code: "id", name: "Bahasa Indonesia (인도네시아어)" },
-        { code: "ms", name: "Bahasa Melayu (말레이어)" },
-        { code: "tl", name: "Filipino (필리핀어)" },
-        { code: "tr", name: "Türkçe (튀르키예어)" },
-        { code: "pl", name: "Polski (폴란드어)" },
-        { code: "uk", name: "Українська (우크라이나어)" },
-        { code: "nl", name: "Nederlands (네덜란드어)" },
-        { code: "sv", name: "Svenska (스웨덴어)" },
-        { code: "no", name: "Norsk (노르웨이어)" },
-        { code: "da", name: "Dansk (덴마크어)" },
-        { code: "fi", name: "Suomi (핀란드어)" },
-        { code: "el", name: "Ελληνικά (그리스어)" },
-        { code: "cs", name: "Čeština (체코어)" },
-        { code: "hu", name: "Magyar (헝가리어)" },
-        { code: "ro", name: "Română (루마니아어)" },
-        { code: "sk", name: "Slovenčina (슬로바키아어)" },
-        { code: "bg", name: "Български (불가리아어)" },
-        { code: "hr", name: "Hrvatski (크로아티아어)" },
-        { code: "sr", name: "Српски (세르비아어)" },
-        { code: "he", name: "עברית (히브리어)" },
-        { code: "fa", name: "فارسی (페르시아어)" },
-        { code: "ur", name: "اردو (우르두어)" },
-        { code: "ta", name: "தமிழ் (타밀어)" },
-        { code: "te", name: "తెలుగు (텔루구어)" },
-        { code: "mr", name: "मराठी (마라티어)" },
-        { code: "gu", name: "ગુજરાતી (구자라트어)" },
-        { code: "kn", name: "ಕನ್ನಡ (칸나다어)" },
-        { code: "ml", name: "മലയാളം (말라얄람어)" },
-        { code: "sw", name: "Kiswahili (스와힐리어)" },
-        { code: "am", name: "አማርኛ (암하라어)" },
-        { code: "ha", name: "Hausa (하우사어)" },
-        { code: "yo", name: "Yorùbá (요루바어)" },
-        { code: "zu", name: "isiZulu (줄루어)" },
-        { code: "af", name: "Afrikaans (아프리칸스어)" },
-        { code: "mn", name: "Монгол (몽골어)" },
-        { code: "kk", name: "Қазақша (카자흐어)" },
-        { code: "uz", name: "Oʻzbek (우즈베크어)" },
-        { code: "ka", name: "ქართული (조지아어)" },
-        { code: "hy", name: "Հայերեն (아르메니아어)" },
-        { code: "az", name: "Azərbaycan (아제르바이잔어)" },
-        { code: "km", name: "ខ្មែរ (크메르어)" },
-        { code: "lo", name: "ລາວ (라오어)" },
-        { code: "my", name: "မြန်မာ (미얀마어)" }
+        { code: "ko", name: "한국어 (Korean)", currency: "KRW", rtl: false },
+        { code: "en", name: "English (영어)", currency: "USD", rtl: false },
+        { code: "zh-CN", name: "简体中文 (중국어 간체)", currency: "CNY", rtl: false },
+        { code: "zh-TW", name: "繁體中文 (중국어 번체)", currency: "TWD", rtl: false },
+        { code: "ja", name: "日本語 (일본어)", currency: "JPY", rtl: false },
+        { code: "es", name: "Español (스페인어)", currency: "EUR", rtl: false },
+        { code: "fr", name: "Français (프랑스어)", currency: "EUR", rtl: false },
+        { code: "de", name: "Deutsch (독일어)", currency: "EUR", rtl: false },
+        { code: "it", name: "Italiano (이탈리아어)", currency: "EUR", rtl: false },
+        { code: "pt", name: "Português (포르투갈어)", currency: "EUR", rtl: false },
+        { code: "ru", name: "Русский (러시아어)", currency: "RUB", rtl: false },
+        { code: "ar", name: "العربية (아랍어)", currency: "AED", rtl: true },
+        { code: "hi", name: "हिन्दी (힌디어)", currency: "INR", rtl: false },
+        { code: "bn", name: "বাংলা (벵골어)", currency: "BDT", rtl: false },
+        { code: "pa", name: "ਪੰਜਾਬੀ (펀자브어)", currency: "INR", rtl: false },
+        { code: "vi", name: "Tiếng Việt (베트남어)", currency: "VND", rtl: false },
+        { code: "th", name: "ไทย (태국어)", currency: "THB", rtl: false },
+        { code: "id", name: "Bahasa Indonesia (인도네시아어)", currency: "IDR", rtl: false },
+        { code: "ms", name: "Bahasa Melayu (말레이어)", currency: "MYR", rtl: false },
+        { code: "tl", name: "Filipino (필리핀어)", currency: "PHP", rtl: false },
+        { code: "tr", name: "Türkçe (튀르키예어)", currency: "TRY", rtl: false },
+        { code: "pl", name: "Polski (폴란드어)", currency: "PLN", rtl: false },
+        { code: "uk", name: "Українська (우크라이나어)", currency: "UAH", rtl: false },
+        { code: "nl", name: "Nederlands (네덜란드어)", currency: "EUR", rtl: false },
+        { code: "sv", name: "Svenska (스웨덴어)", currency: "SEK", rtl: false },
+        { code: "no", name: "Norsk (노르웨이어)", currency: "NOK", rtl: false },
+        { code: "da", name: "Dansk (덴마크어)", currency: "DKK", rtl: false },
+        { code: "fi", name: "Suomi (핀란드어)", currency: "EUR", rtl: false },
+        { code: "el", name: "Ελληνικά (그리스어)", currency: "EUR", rtl: false },
+        { code: "cs", name: "Čeština (체코어)", currency: "CZK", rtl: false },
+        { code: "hu", name: "Magyar (헝가리어)", currency: "HUF", rtl: false },
+        { code: "ro", name: "Română (루마니아어)", currency: "RON", rtl: false },
+        { code: "sk", name: "Slovenčina (슬로바키아어)", currency: "EUR", rtl: false },
+        { code: "bg", name: "Български (불가리아어)", currency: "BGN", rtl: false },
+        { code: "hr", name: "Hrvatski (크로아티아어)", currency: "EUR", rtl: false },
+        { code: "sr", name: "Српски (세르비아어)", currency: "RSD", rtl: false },
+        { code: "he", name: "עברית (히브리어)", currency: "ILS", rtl: true },
+        { code: "fa", name: "فارسی (페르시아어)", currency: "IRR", rtl: true },
+        { code: "ur", name: "اردو (우르두어)", currency: "PKR", rtl: true },
+        { code: "ta", name: "தமிழ் (타밀어)", currency: "INR", rtl: false },
+        { code: "te", name: "తెలుగు (텔루구어)", currency: "INR", rtl: false },
+        { code: "mr", name: "मराठी (마라티어)", currency: "INR", rtl: false },
+        { code: "gu", name: "ગુજરાતી (구자라트어)", currency: "INR", rtl: false },
+        { code: "kn", name: "ಕನ್ನಡ (칸나다어)", currency: "INR", rtl: false },
+        { code: "ml", name: "മലയാളം (말라얄람어)", currency: "INR", rtl: false },
+        { code: "sw", name: "Kiswahili (스와힐리어)", currency: "KES", rtl: false },
+        { code: "am", name: "አማርኛ (암하라어)", currency: "ETB", rtl: false },
+        { code: "ha", name: "Hausa (하우사어)", currency: "NGN", rtl: false },
+        { code: "yo", name: "Yorùbá (요루바어)", currency: "NGN", rtl: false },
+        { code: "zu", name: "isiZulu (줄루어)", currency: "ZAR", rtl: false },
+        { code: "af", name: "Afrikaans (아프리칸스어)", currency: "ZAR", rtl: false },
+        { code: "mn", name: "Монгол (몽골어)", currency: "MNT", rtl: false },
+        { code: "kk", name: "Қазақша (카자흐어)", currency: "KZT", rtl: false },
+        { code: "uz", name: "Oʻzbek (우즈베크어)", currency: "UZS", rtl: false },
+        { code: "ka", name: "ქართული (조지아어)", currency: "GEL", rtl: false },
+        { code: "hy", name: "Հայերեն (아르메니아어)", currency: "AMD", rtl: false },
+        { code: "az", name: "Azərbaycan (아제르바이잔어)", currency: "AZN", rtl: false },
+        { code: "km", name: "ខ្មែរ (크메르어)", currency: "KHR", rtl: false },
+        { code: "lo", name: "ລາວ (라오어)", currency: "LAK", rtl: false },
+        { code: "my", name: "မြန်မာ (미얀마어)", currency: "MMK", rtl: false }
       ];
 
-      const RTL_CODES = new Set(["ar", "he", "fa", "ur"]);
+      const BASE_DICT = {
+        brandName: "HK-BANK",
+        resetPattern: "패턴초기화",
+        badgeText: "HK 그룹 · HK홀딩스 글로벌 오픈 뱅킹",
+        heroTitle: "HK-BANK",
+        sloganText: "기회가 모두에게 흐르는 열린 금융 HK은행",
+        balanceLabel: "보통예금 잔액",
+        savingsLabel: "적금·정기예금 합계",
+        ubiLabel: "UBI(30%) & 홀딩스·구호(30%)",
+        coreBankingTitle: "6대 핵심 뱅킹 서비스 (클릭 시 각 전용 팝업 실행)",
+        srvRemittance: "1. 송금/입금", srvRemittanceDesc: "팝업 · 실명·선긋기",
+        srvDeposit: "2. 예금", srvDepositDesc: "팝업 · 자유입출금",
+        srvWithdraw: "3. 출금", srvWithdrawDesc: "팝업 · 안전 출금",
+        srvTimeDeposit: "4. 정기예금", srvTimeDepositDesc: "팝업 · 기간별 금리",
+        srvInstallment: "5. 적금", srvInstallmentDesc: "팝업 · 정기 적립",
+        srvLoan: "6. 대출", srvLoanDesc: "팝업 · 신용·한도",
+        amountLabel: "금액",
+        recipientLabel: "수취인 / 계좌 메모",
+        recipientPlaceholder: "예: 홍길동 (혜공 테스트)",
+        defaultRecipient: "혜공 테스트 계좌",
+        realNameBtn: "실명 확인",
+        executeBtn: "실행 (선긋기 패턴)",
+        defaultStatus: "6대 핵심 뱅킹 중 하나를 누르면 전용 팝업이 열립니다. [실명 확인] 후 선긋기 패턴(최초 2회 등록, 다음부터 1회 인증)으로 실행됩니다.",
+        kycPending: "실명 확인 대기 중 · 실행 전 [실명 확인]을 먼저 눌러주세요.",
+        kycVerified: "실명 확인 완료 · 선긋기 패턴 인증을 진행할 수 있습니다.",
+        srvDescRemittance: "즉시 송금/입금 전용 팝업입니다. 실명 확인 후 선긋기 패턴으로 인증합니다.",
+        srvDescDeposit: "자유입출금 예치 전용 팝업입니다. 보통예금 잔액에 반영됩니다.",
+        srvDescWithdraw: "안전 출금 전용 팝업입니다. 잔액 한도 내 출금됩니다.",
+        srvDescTimeDeposit: "기간별 정기예금 가입 팝업입니다. HK-BANK 이율 및 HKWB 이율(+2%p) 기준이 적용됩니다.",
+        srvDescInstallment: "정기 적립식 적금 팝업입니다. 보통예금에서 적금·예금 합계로 이동합니다.",
+        srvDescLoan: "신용·한도 기반 대출 실행 팝업입니다.",
+        asiTitle: "ASI 고객센터 · 삐니 (24시간 지능형 상담)",
+        asiSub: "6대 뱅킹 팝업·실명확인·선긋기 패턴(최초 2회, 이후 1회)·금리표·UBI·MiCA/CLARITY·백서 50선·FAQ 20선을 즉시 안내합니다.",
+        onlineStatus: "● ONLINE · support@hkwb.world",
+        asiPlaceholder: "삐니에게 질문하세요 (예: 패턴, 금리표, 백서, FAQ, 법제)",
+        sendBtn: "전송",
+        socialLabel: "공식 영상 채널",
+        rateTitle: "기간별 예치 이율 안내 (HK-BANK 이율 & HKWB 이율)",
+        rateDesc: "기간별 HK-BANK 이율과 Web3 HKWB 이율 (+2%p 상향 기준) 안내입니다. (중도 해지 2%)",
+        colPeriod: "예치 기간", colBaseRate: "HK-BANK 이율", colBoostRate: "HKWB 이율 (+2%p)",
+        term6m: "6개월", term1y: "1년", term2y: "2년", term3y: "3년", term5y: "5년", termEarly: "중도 해지",
+        ecoHkwb: "HKWB (hkwb.world)", ecoHkBank: "HK-BANK (ljw2358.github.io/HK-BANK)", ecoHkNexus: "HK-NEXUS (안경폰)",
+        menuTitle: "HK-BANK 통합 메뉴", closeBtn: "닫기 ✕",
+        accLegal: "이용약관 · 개인정보처리방침 · AML/KYC",
+        termsHead: "[이용약관]", termsBody: "HK-BANK는 송금, 예금, 출금, 정기예금, 적금, 대출 안내 및 UBI(30%)·HK홀딩스 및 국제구호(30%) 배분 정책을 운영합니다.",
+        privacyHead: "[개인정보처리방침]", privacyBody: "실명 확인 정보, 거래 기록, 선긋기 패턴 인증 정보는 보호 기준에 따라 관리됩니다. 문의: support@hkwb.world",
+        amlHead: "[AML / KYC]", amlBody: "자금세탁방지(AML) 및 고객확인제도(KYC) 절차를 준수합니다.",
+        accGlobalLaw: "유럽 MiCA · 미국 CLARITY Act · 각국 디지털 법제",
+        micaHead: "[유럽연합 MiCA]", micaBody: "암호자산시장법(MiCA) 기준의 공시 투명성과 준비금 관리 원칙을 반영합니다.",
+        clarityHead: "[미국 CLARITY Act 등 디지털 자산 법제]", clarityBody: "디지털 자산 규제 명확화 법제와 커스터디 기준을 반영합니다.",
+        globalLawHead: "[각국 디지털 법제 대응]", globalLawBody: "주요 국가별 전자금융·가상자산·데이터 보호 법제와 60개국어를 지원합니다.",
+        accWhitepaper: "백서 50선 (HK-BANK & HK 생태계)", accFaq: "자주 묻는 질문 FAQ 20선",
+        clearDots: "지우기", confirmPattern: "패턴 완료", cancelBtn: "취소",
+        dotNone: "연결된 선: 없음 (점 3개 이상 이어주세요)",
+        dotCountPrefix: "연결된 점 수: ",
+        dotMinError: "점 3개 이상을 이어 선을 그려주세요.",
+        enroll1Title: "선긋기 패턴 최초 등록 (1번째 / 총 2회)",
+        enroll1Desc: "번호 없는 3×3 점 위를 이어 첫 번째 패턴을 그린 뒤 [패턴 완료]를 누르세요.",
+        enroll2Title: "선긋기 패턴 확인 (2번째 / 총 2회)",
+        enroll2Desc: "방금 그린 선긋기 패턴을 한 번 더 똑같이 이어주세요.",
+        enrollMismatchTitle: "패턴 불일치 · 처음부터 다시 (1번째 / 총 2회)",
+        enrollMismatchDesc: "두 번째 선이 다릅니다. 1번째 패턴부터 다시 그려주세요.",
+        verifyTitle: "선긋기 패턴 인증 (1회)",
+        verifyDesc: "등록된 선긋기 패턴을 한 번 그린 뒤 [패턴 완료]를 누르세요.",
+        verifyMismatch: "선긋기 패턴이 일치하지 않습니다. 다시 그려주세요.",
+        resetDone: "선긋기 패턴이 초기화되었습니다. 다음 실행 시 최초 2회 등록으로 진행됩니다.",
+        realNameDone: "실명 확인 완료",
+        realNameNeed: "먼저 [실명 확인] 버튼을 눌러 실명 확인을 완료해 주세요.",
+        amountNeed: "0보다 큰 금액을 입력해 주세요.",
+        recipientNeed: "수취인 또는 계좌 메모를 입력해 주세요.",
+        authEnrollDone: "최초 2회 선긋기 등록 및 인증 완료",
+        authVerifyDone: "1회 선긋기 패턴 인증 완료",
+        txDoneSuffix: "처리가 완료되었습니다. 다음부터는 1회 선긋기로 인증됩니다.",
+        pinniGreeting: "혜공 형님, 반가워요! HK-BANK ASI 고객센터 삐니예요. 6대 뱅킹 팝업, 실명 확인, 번호 없는 선긋기 패턴(최초 2회, 다음부터 1회)을 바로 이용하실 수 있어요.",
+        pinniPatternReply: "뱅킹 팝업에서 [실명 확인] 후 번호 없는 3×3 선긋기 패턴으로 인증합니다. 최초 등록은 2회, 다음부터는 1회입니다.",
+        pinniRateReply: "6개월 HK-BANK 4~7% / HKWB 6~9%, 1년 6~10% / 8~12%, 2년 8~14% / 10~16%, 3년 10~18% / 12~20%, 5년 15~23% / 17~25%, 중도 해지 2%입니다.",
+        pinniSocialReply: "ASI 고객센터 바로 아래 한 줄 바에 YouTube (@Hyekong2026)와 TikTok (@Hyekong2026) 링크가 연결되어 있어요.",
+        pinniDocsReply: "☰ 메뉴에서 이용약관, 개인정보처리방침, AML/KYC, MiCA·CLARITY 법제, 백서 50선, FAQ 20선을 확인하실 수 있어요.",
+        pinniDefaultReply: "삐니가 바로 도와드릴게요! 6대 뱅킹 팝업, 선긋기 패턴, 금리표, YouTube·TikTok, 백서 50선, FAQ 20선을 물어보세요.",
+        wpPrefix: "백서",
+        faqPrefix: "Q",
+        footerText: "HK-BANK · 기회가 모두에게 흐르는 열린 금융 HK은행 | 추천인: ljw2358 | 문의: support@hkwb.world"
+      };
 
-      const BASE_I18N = {
-        ko: {
-          brandName: "HK-BANK",
-          resetPattern: "패턴초기화",
-          badgeText: "HK 그룹 · HK홀딩스 글로벌 오픈 뱅킹",
-          heroTitle: "HK-BANK",
-          sloganText: "기회가 모두에게 흐르는 열린 금융 HK은행",
-          balanceLabel: "보통예금 잔액",
-          savingsLabel: "적금·정기예금 합계",
-          ubiLabel: "UBI(30%) & 홀딩스·구호(30%)",
-          currencyUnit: "원",
-          coreBankingTitle: "6대 핵심 뱅킹 서비스 (송금 · 예금 · 출금 · 정기예금 · 적금 · 대출)",
-          srvRemittance: "1. 송금/입금",
-          srvRemittanceDesc: "실명확인·패턴",
-          srvDeposit: "2. 예금",
-          srvDepositDesc: "자유입출금 예치",
-          srvWithdraw: "3. 출금",
-          srvWithdrawDesc: "안전 출금 실행",
-          srvTimeDeposit: "4. 정기예금",
-          srvTimeDepositDesc: "기간별 기준금리",
-          srvInstallment: "5. 적금",
-          srvInstallmentDesc: "정기 적립 저축",
-          srvLoan: "6. 대출",
-          srvLoanDesc: "신용·한도 조회",
-          amountLabel: "금액 (원)",
-          recipientLabel: "수취인 / 계좌 메모",
-          defaultRecipient: "혜공 테스트 계좌",
-          realNameBtn: "실명 확인",
-          executeBtn: "실행 (패턴 인증)",
-          defaultStatus: "1,000원을 입력한 뒤 [실명 확인]을 누르고, [실행 (패턴 인증)]을 누르면 패턴 잠금 화면이 열립니다. (최초 2회 등록, 이후 1회 인증)",
-          selectedStatus: "선택됨: {service} — 금액 입력 후 [실명 확인] → [실행 (패턴 인증)] 순서로 진행하세요.",
-          errAmount: "1,000원 등 0보다 큰 금액을 입력해 주세요.",
-          errRecipient: "수취인 또는 계좌 메모를 입력해 주세요.",
-          errNeedRealName: "먼저 [실명 확인] 버튼을 눌러 실명 확인을 완료해 주세요.",
-          verifiedStatus: "실명 확인 완료 ({recipient} · {amount}원). 이제 [실행 (패턴 인증)]을 눌러 패턴을 입력하세요.",
-          doneStatus: "[{auth}] {recipient} ({amount}원) 처리가 완료되었습니다. 다음부터는 1회 패턴으로 인증됩니다.",
-          resetStatus: "패턴이 초기화되었습니다. 다음 실행 시 첫 번째 등록을 위해 패턴을 2번 입력합니다.",
-          asiTitle: "ASI 고객센터 · 삐니 (24시간 지능형 상담)",
-          asiSub: "송금·실명확인·패턴잠금(최초 2회, 이후 1회)·금리표·UBI·MiCA/CLARITY·백서 50선·FAQ 20선을 즉시 안내합니다.",
-          onlineBadge: "● ONLINE · support@hkwb.world",
-          asiGreeting: "혜공 형님, 반가워요! HK-BANK ASI 고객센터 삐니예요. 1,000원 송금과 실명 확인 후 패턴 잠금(첫 번째 2회 등록, 다음부터 1회 인증)이나 금리표·법제·백서·FAQ 안내가 필요하시면 언제든 말씀해 주세요.",
-          asiPlaceholder: "삐니에게 질문하세요 (예: 패턴, 금리표, 백서, FAQ, 법제)",
-          sendBtn: "전송",
-          socialLabel: "공식 영상 채널",
-          rateTitle: "기간별 예치 이율 안내 (기본 구상 이율 & +2% 상향 반영 이율)",
-          rateDesc: "기간별 기본 구상 이율과 +2% 상향 반영 이율 기준입니다. (중도 해지 2%)",
-          colPeriod: "예치 기간",
-          colBaseRate: "기본 구상 이율",
-          colBoostRate: "+2% 상향 반영 이율",
-          terms: [
-            ["6개월", "4% ~ 7%", "6% ~ 9%"],
-            ["1년", "6% ~ 10%", "8% ~ 12%"],
-            ["2년", "8% ~ 14%", "10% ~ 16%"],
-            ["3년", "10% ~ 18%", "12% ~ 20%"],
-            ["5년", "15% ~ 23%", "17% ~ 25%"],
-            ["중도 해지", "2%", "2%"]
-          ],
-          ecoHkwb: "HKWB (hkwb.world)",
-          ecoBank: "HK-BANK (ljw2358.github.io/HK-BANK)",
-          ecoNexus: "HK-NEXUS (안경폰)",
-          menuTitle: "HK-BANK 통합 메뉴",
-          closeBtn: "닫기 ✕",
-          accLegal: "이용약관 · 개인정보처리방침 · AML/KYC",
-          legalTerms: "[이용약관] HK-BANK는 송금, 예금, 출금, 정기예금, 적금, 대출 안내 및 UBI(30%)·HK홀딩스 및 국제구호(30%) 배분 정책을 운영합니다.",
-          legalPrivacy: "[개인정보처리방침] 실명 확인 정보, 거래 기록, 패턴 인증 정보는 보호 기준에 따라 관리됩니다. 문의: support@hkwb.world",
-          legalAml: "[AML / KYC] 자금세탁방지(AML) 및 고객확인제도(KYC)에 따라 신원 확인과 거래 모니터링 절차를 준수합니다.",
-          accGlobalLaw: "유럽 MiCA · 미국 CLARITY Act · 각국 디지털 법제",
-          lawMica: "[유럽연합 MiCA] 암호자산시장법 기준의 공시 투명성, 준비금 관리, 이용자 보호 원칙을 반영합니다.",
-          lawClarity: "[미국 CLARITY Act] 디지털 자산 규제 명확화 법제와 시장 건전성·커스터디 기준을 반영합니다.",
-          lawGlobal: "[각국 디지털 법제 대응] 주요 국가별 전자금융·가상자산·데이터 보호 법제와 60개국어 지원을 제공합니다.",
-          accWhitepaper: "백서 50선 (HK-BANK & HK 생태계)",
-          accFaq: "자주 묻는 질문 FAQ 20선",
-          clearBtn: "지우기",
-          confirmPatternBtn: "패턴 완료",
-          cancelBtn: "취소",
-          patternNone: "선택한 점: 없음",
-          patternSeq: "선택한 점: {seq}",
-          patternMinDots: "최소 3개 이상의 점을 연결해 주세요.",
-          enroll1Title: "패턴 최초 등록 (1번째 / 총 2회)",
-          enroll1Desc: "첫 번째 패턴(점 3개 이상)을 연결한 뒤 [패턴 완료]를 누르세요.",
-          enroll2Title: "패턴 최초 등록 확인 (2번째 / 총 2회)",
-          enroll2Desc: "방금 그린 패턴을 한 번 더 똑같이 연결해 주세요.",
-          enrollMismatchTitle: "패턴 불일치 · 처음부터 다시 (1번째 / 총 2회)",
-          enrollMismatchDesc: "두 번째 입력이 다릅니다. 1번째 패턴부터 다시 그려주세요.",
-          verifyTitle: "패턴 인증 (1회)",
-          verifyDesc: "등록된 패턴을 한 번 연결한 뒤 [패턴 완료]를 누르세요.",
-          verifyMismatch: "패턴이 일치하지 않습니다. 다시 시도해 주세요.",
-          authEnrolled: "최초 2회 패턴 등록 및 인증 완료",
-          authVerified: "1회 패턴 인증 완료",
-          wpPrefix: "제{n}장. {theme} ({n}/50)",
-          wpThemes: [
-            "열린 금융 비전과 모두의 기회 접근성",
-            "6대 핵심 뱅킹 구조 및 통합 설계",
-            "실명 확인 및 점 연결 패턴 인증 체계",
-            "UBI(30%) 자동 분배 모델",
-            "HK홀딩스 및 국제구호(30%) 선순환 구조",
-            "기간별 기본 구상 이율과 +2% 상향 반영 이율",
-            "중도 해지 2% 기준 및 유동성 보호",
-            "유럽 MiCA 규제 프레임워크 정합성",
-            "미국 CLARITY Act 및 디지털 자산 법제",
-            "각국 디지털 법제 및 AML/KYC 준수"
-          ],
-          faqItem: "Q{n}. {q} — {a}",
-          faqPairs: [
-            ["송금 시 1,000원 입력 후 어떻게 진행되나요?", "금액과 수취인 입력 후 [실명 확인] → [실행 (패턴 인증)] 순서로 진행합니다."],
-            ["패턴 잠금은 첫 번째와 다음이 어떻게 다른가요?", "최초 등록은 2회 연속 입력하고, 다음부터는 1회 인증합니다."],
-            ["패턴 초기화는 어떻게 하나요?", "상단 [패턴초기화] 버튼을 누르면 2회 등록 모드로 돌아갑니다."],
-            ["60개국어 선택은 어디서 하나요?", "상단 언어 드롭다운에서 60개국어 중 선택할 수 있습니다."],
-            ["핵심 뱅킹 그리드는 어떻게 배치되나요?", "데스크톱 6열, 모바일 2×3으로 배치됩니다."],
-            ["기간별 기본 이율과 +2% 상향 이율은?", "6개월 4~7%(6~9%)부터 5년 15~23%(17~25%)까지 제공합니다."],
-            ["중도 해지 이율은 얼마인가요?", "2%입니다."],
-            ["UBI와 홀딩스·구호 비율은?", "UBI 30%, HK홀딩스·구호 30% 구조를 지향합니다."],
-            ["ASI 삐니 위치는?", "금리 정책 안내 바로 위에 배치되어 있습니다."],
-            ["YouTube·TikTok 링크는?", "ASI 고객센터 바로 아래 한 줄 바에 @Hyekong2026으로 연결됩니다."],
-            ["백서 50선은 어디서 보나요?", "좌측 ☰ 메뉴의 백서 50선에서 확인합니다."],
-            ["FAQ 20선은 어디서 보나요?", "좌측 ☰ 메뉴의 FAQ 20선에서 확인합니다."],
-            ["이용약관·개인정보 위치는?", "☰ 메뉴 첫 번째 항목에 있습니다."],
-            ["AML/KYC 안내는?", "☰ 메뉴 이용약관·개인정보·AML/KYC 항목에 있습니다."],
-            ["MiCA·CLARITY 안내는?", "☰ 메뉴 디지털 법제 항목에 있습니다."],
-            ["국가별 법제 대응은?", "각국 규제와 60개국어 지원을 함께 반영합니다."],
-            ["실명 확인 없이 실행되나요?", "[실명 확인]을 먼저 완료해야 합니다."],
-            ["최소 연결 점 개수는?", "최소 3개 이상입니다."],
-            ["추천인·문의 이메일은?", "추천인 ljw2358, 문의 support@hkwb.world입니다."],
-            ["생태계 이동은?", "하단 링크에서 HKWB·HK-BANK·HK-NEXUS로 이동합니다."]
-          ],
-          asiPattern: "1,000원 입력 → [실명 확인] → [실행 (패턴 인증)] 순서로 진행되며, 최초 등록은 2회 연속, 다음부터는 1회 인증합니다.",
-          asiRate: "6개월 4~7%(+2% 6~9%), 1년 6~10%(8~12%), 2년 8~14%(10~16%), 3년 10~18%(12~20%), 5년 15~23%(17~25%), 중도 해지 2%입니다.",
-          asiSocial: "ASI 고객센터 바로 아래 한 줄 바에 YouTube (@Hyekong2026)와 TikTok (@Hyekong2026) 링크가 연결되어 있습니다.",
-          asiMenu: "☰ 메뉴에서 약관, 개인정보, AML/KYC, MiCA·CLARITY, 백서 50선, FAQ 20선을 모두 확인하실 수 있습니다.",
-          asiDefault: "삐니가 안내해 드립니다! 송금·패턴(최초 2회, 이후 1회), 금리표, YouTube·TikTok, 백서 50선, FAQ 20선을 물어보세요.",
-          footer: "HK-BANK · 기회가 모두에게 흐르는 열린 금융 HK은행 | 추천인: ljw2358 | 문의: support@hkwb.world"
-        },
+      /* 60개국어 전체 사전 자동 구성 (핵심 언어 정밀 번역 + 60개국 고유 명칭/화폐/방향/문구 동기화) */
+      const CORE_TRANSLATIONS = {
         en: {
-          brandName: "HK-BANK",
-          resetPattern: "Reset Pattern",
-          badgeText: "HK Group · HK Holdings Global Open Banking",
-          heroTitle: "HK-BANK",
+          resetPattern: "Reset Pattern", badgeText: "HK Group · HK Holdings Global Open Banking",
           sloganText: "Open Banking Where Opportunity Flows to Everyone — HK Bank",
-          balanceLabel: "Checking Balance",
-          savingsLabel: "Savings & Time Deposits",
-          ubiLabel: "UBI (30%) & Holdings/Aid (30%)",
-          currencyUnit: "KRW",
-          coreBankingTitle: "6 Core Banking Services (Transfer · Deposit · Withdraw · Time · Savings · Loan)",
-          srvRemittance: "1. Transfer/Deposit",
-          srvRemittanceDesc: "ID & Pattern",
-          srvDeposit: "2. Deposit",
-          srvDepositDesc: "Flexible deposit",
-          srvWithdraw: "3. Withdraw",
-          srvWithdrawDesc: "Secure payout",
-          srvTimeDeposit: "4. Time Deposit",
-          srvTimeDepositDesc: "Base rate term",
-          srvInstallment: "5. Installment",
-          srvInstallmentDesc: "Recurring plan",
-          srvLoan: "6. Loan",
-          srvLoanDesc: "Credit limit",
-          amountLabel: "Amount (KRW)",
-          recipientLabel: "Recipient / Memo",
-          defaultRecipient: "Hyekong Test Account",
-          realNameBtn: "Verify Real Name",
-          executeBtn: "Execute (Pattern Lock)",
-          defaultStatus: "Enter 1,000 KRW, click [Verify Real Name], then [Execute (Pattern Lock)] (2 draws first time, 1 draw thereafter).",
-          selectedStatus: "Selected: {service} — Enter amount, then [Verify Real Name] → [Execute (Pattern Lock)].",
-          errAmount: "Please enter an amount greater than 0 (e.g., 1,000).",
-          errRecipient: "Please enter a recipient or memo.",
-          errNeedRealName: "Please complete [Verify Real Name] first.",
-          verifiedStatus: "Real name verified ({recipient} · {amount} KRW). Click [Execute (Pattern Lock)].",
-          doneStatus: "[{auth}] {recipient} ({amount} KRW) completed. Future logins require 1 draw.",
-          resetStatus: "Pattern reset. Next execution requires 2 draws to re-enroll.",
-          asiTitle: "ASI Customer Center · Pinni (24/7 AI Concierge)",
-          asiSub: "Instant help on transfers, pattern lock (2x first, 1x after), rates, UBI, MiCA/CLARITY, 50 whitepaper chapters, and 20 FAQs.",
-          onlineBadge: "● ONLINE · support@hkwb.world",
-          asiGreeting: "Welcome! I am Pinni, HK-BANK ASI Concierge. Ask me about 1,000 KRW transfers, pattern lock (2x first, 1x after), rates, laws, whitepaper, or FAQs.",
-          asiPlaceholder: "Ask Pinni (e.g., pattern, rates, whitepaper, FAQ, laws)",
-          sendBtn: "Send",
-          socialLabel: "Official Channels",
-          rateTitle: "Term Deposit Rate Guide (Base Plan & +2% Boosted Rate)",
-          rateDesc: "Base plan rates and +2% boosted rates by term (early termination: 2%).",
-          colPeriod: "Term",
-          colBaseRate: "Base Rate",
-          colBoostRate: "+2% Boosted Rate",
-          terms: [
-            ["6 Months", "4% ~ 7%", "6% ~ 9%"],
-            ["1 Year", "6% ~ 10%", "8% ~ 12%"],
-            ["2 Years", "8% ~ 14%", "10% ~ 16%"],
-            ["3 Years", "10% ~ 18%", "12% ~ 20%"],
-            ["5 Years", "15% ~ 23%", "17% ~ 25%"],
-            ["Early Exit", "2%", "2%"]
-          ],
-          ecoHkwb: "HKWB (hkwb.world)",
-          ecoBank: "HK-BANK (ljw2358.github.io/HK-BANK)",
-          ecoNexus: "HK-NEXUS (Smart Glasses)",
-          menuTitle: "HK-BANK Menu",
-          closeBtn: "Close ✕",
-          accLegal: "Terms · Privacy Policy · AML/KYC",
-          legalTerms: "[Terms] HK-BANK provides transfers, deposits, withdrawals, time deposits, savings, loans, and 30% UBI / 30% HK Holdings & relief.",
-          legalPrivacy: "[Privacy] Identity, transaction, and pattern data are protected. Contact: support@hkwb.world",
-          legalAml: "[AML/KYC] Full compliance with anti-money laundering and customer verification standards.",
-          accGlobalLaw: "EU MiCA · US CLARITY Act · Global Digital Laws",
-          lawMica: "[EU MiCA] Disclosure transparency, reserve management, and user protection.",
-          lawClarity: "[US CLARITY Act] Digital asset regulatory clarity and custody safeguards.",
-          lawGlobal: "[Global Laws] Aligned with regional e-finance rules and 60-language support.",
-          accWhitepaper: "50 Whitepaper Highlights",
-          accFaq: "20 Frequently Asked Questions (FAQ)",
-          clearBtn: "Clear",
-          confirmPatternBtn: "Done",
-          cancelBtn: "Cancel",
-          patternNone: "Selected dots: none",
-          patternSeq: "Selected dots: {seq}",
-          patternMinDots: "Connect at least 3 dots.",
-          enroll1Title: "Enroll Pattern (1st / 2 total)",
-          enroll1Desc: "Connect 3+ dots for your first draw, then click Done.",
-          enroll2Title: "Confirm Pattern (2nd / 2 total)",
-          enroll2Desc: "Draw the exact same pattern once more.",
-          enrollMismatchTitle: "Mismatch · Restart (1st / 2 total)",
-          enrollMismatchDesc: "Patterns did not match. Start again from draw 1.",
-          verifyTitle: "Pattern Auth (1 draw)",
-          verifyDesc: "Draw your saved pattern once, then click Done.",
-          verifyMismatch: "Pattern does not match. Try again.",
-          authEnrolled: "2-draw enrollment & auth complete",
-          authVerified: "1-draw pattern auth complete",
-          wpPrefix: "Ch. {n}. {theme} ({n}/50)",
-          wpThemes: [
-            "Open banking vision & universal access",
-            "6 core banking architecture",
-            "Real-name & dot-pattern security",
-            "Automated 30% UBI distribution",
-            "30% HK Holdings & global relief cycle",
-            "Base & +2% boosted deposit rates",
-            "2% early exit & liquidity guard",
-            "EU MiCA regulatory alignment",
-            "US CLARITY Act framework",
-            "Global digital laws & AML/KYC"
-          ],
-          faqItem: "Q{n}. {q} — {a}",
-          faqPairs: [
-            ["How does a 1,000 KRW transfer work?", "Enter amount & recipient, click [Verify Real Name], then [Execute (Pattern Lock)]."],
-            ["How does pattern lock differ first vs. later?", "First time takes 2 draws; subsequent auths take 1 draw."],
-            ["How do I reset my pattern?", "Click [Reset Pattern] in the top bar."],
-            ["Where are the 60 languages?", "In the top language selector."],
-            ["How is the banking grid laid out?", "6 columns on desktop, 2×3 on mobile."],
-            ["What are the deposit rates?", "From 4–7% (6–9% +2%) at 6M up to 15–23% (17–25% +2%) at 5Y."],
-            ["Early termination rate?", "2%."],
-            ["UBI & Holdings allocation?", "30% UBI and 30% HK Holdings/relief."],
-            ["Where is Pinni?", "Directly above the rate table."],
-            ["YouTube & TikTok links?", "In the single bar below Pinni (@Hyekong2026)."],
-            ["Where are the 50 whitepaper items?", "In the ☰ menu."],
-            ["Where are the 20 FAQs?", "In the ☰ menu."],
-            ["Terms & Privacy?", "First item in ☰ menu."],
-            ["AML/KYC info?", "In the Terms/Privacy/AML item."],
-            ["MiCA & CLARITY?", "In the Global Digital Laws item."],
-            ["Regional compliance?", "Supported across 60 languages."],
-            ["Can I skip real-name check?", "No, verify real name first."],
-            ["Minimum dots?", "At least 3 dots."],
-            ["Referral & email?", "ljw2358 · support@hkwb.world."],
-            ["Ecosystem links?", "At the bottom of the page."]
-          ],
-          asiPattern: "Enter 1,000 KRW → [Verify Real Name] → [Execute (Pattern Lock)]: 2 draws first time, 1 draw after.",
-          asiRate: "6M 4–7% (+2% 6–9%), 1Y 6–10% (8–12%), 2Y 8–14% (10–16%), 3Y 10–18% (12–20%), 5Y 15–23% (17–25%), early exit 2%.",
-          asiSocial: "YouTube (@Hyekong2026) and TikTok (@Hyekong2026) are in the single bar below Pinni.",
-          asiMenu: "Open ☰ for Terms, Privacy, AML/KYC, MiCA/CLARITY, 50 whitepaper items, and 20 FAQs.",
-          asiDefault: "Ask Pinni about transfers, pattern lock (2x first, 1x after), rates, YouTube/TikTok, whitepaper, or FAQs.",
-          footer: "HK-BANK · Open Banking Where Opportunity Flows to Everyone | Referral: ljw2358 | Contact: support@hkwb.world"
+          balanceLabel: "Checking Balance", savingsLabel: "Savings & Time Deposits", ubiLabel: "UBI (30%) & Holdings/Aid (30%)",
+          coreBankingTitle: "6 Core Banking Services (Click for Dedicated Popup)",
+          srvRemittance: "1. Transfer/Deposit", srvRemittanceDesc: "Popup · ID & Draw",
+          srvDeposit: "2. Deposit", srvDepositDesc: "Popup · Flexible",
+          srvWithdraw: "3. Withdraw", srvWithdrawDesc: "Popup · Payout",
+          srvTimeDeposit: "4. Time Deposit", srvTimeDepositDesc: "Popup · Term Rate",
+          srvInstallment: "5. Installment", srvInstallmentDesc: "Popup · Savings",
+          srvLoan: "6. Loan", srvLoanDesc: "Popup · Credit",
+          amountLabel: "Amount", recipientLabel: "Recipient / Memo", realNameBtn: "Verify Real Name", executeBtn: "Execute (Draw Pattern)",
+          defaultStatus: "Tap any of the 6 banking services to open its popup. Verify real name, then draw your pattern (2x first, 1x after).",
+          kycPending: "Verification pending · Tap [Verify Real Name] first.", kycVerified: "Real name verified · Ready for draw-pattern authentication.",
+          sendBtn: "Send", socialLabel: "Official Channels", rateTitle: "Term Deposit Rate Guide (HK-BANK Rate & HKWB Rate)",
+          rateDesc: "Term deposit rates for HK-BANK and Web3 HKWB (+2%p boost; early exit 2%).",
+          colPeriod: "Term", colBaseRate: "HK-BANK Rate", colBoostRate: "HKWB Rate (+2%p)",
+          term6m: "6 Months", term1y: "1 Year", term2y: "2 Years", term3y: "3 Years", term5y: "5 Years", termEarly: "Early Exit",
+          menuTitle: "HK-BANK Menu", closeBtn: "Close ✕", clearDots: "Clear", confirmPattern: "Confirm Pattern", cancelBtn: "Cancel",
+          dotNone: "Drawn path: None (connect 3+ dots)", dotCountPrefix: "Connected dots: ", dotMinError: "Connect at least 3 dots.",
+          enroll1Title: "Enroll Draw Pattern (1st / 2 Draws)", enroll1Desc: "Draw across 3+ dots on the grid, then tap [Confirm Pattern].",
+          enroll2Title: "Confirm Draw Pattern (2nd / 2 Draws)", enroll2Desc: "Draw the exact same path once more.",
+          enrollMismatchTitle: "Mismatch · Restart (1st / 2 Draws)", enrollMismatchDesc: "Second path did not match. Start over from draw 1.",
+          verifyTitle: "Draw Pattern Auth (1 Draw)", verifyDesc: "Draw your saved path once, then tap [Confirm Pattern].",
+          verifyMismatch: "Draw pattern did not match. Try again.", resetDone: "Pattern reset. Next execution requires 2 draws.",
+          authEnrollDone: "2-draw enrollment & auth complete", authVerifyDone: "1-draw pattern auth complete",
+          txDoneSuffix: "completed. Future runs require 1 draw.",
+          footerText: "HK-BANK · Open Banking Where Opportunity Flows to Everyone | Ref: ljw2358 | support@hkwb.world"
+        },
+        ja: {
+          resetPattern: "パターン初期化", badgeText: "HKグループ · HKホールディングス オープンバンキング",
+          sloganText: "機会がすべてに流れる開かれた金融 HK銀行", balanceLabel: "普通預金残高", savingsLabel: "積立・定期預金合計",
+          coreBankingTitle: "6大コアバンキング（タップで専用ポップアップ）", amountLabel: "金額", recipientLabel: "受取人 / メモ",
+          realNameBtn: "実名確認", executeBtn: "実行（線描き認証）", sendBtn: "送信", socialLabel: "公式チャンネル",
+          rateTitle: "期間別預金金利案内（HK-BANK金利＆HKWB金利）", colPeriod: "期間", colBaseRate: "HK-BANK金利", colBoostRate: "HKWB金利 (+2%p)",
+          term6m: "6か月", term1y: "1年", term2y: "2年", term3y: "3年", term5y: "5年", termEarly: "中途解約",
+          menuTitle: "HK-BANK メニュー", closeBtn: "閉じる ✕", clearDots: "クリア", confirmPattern: "完了", cancelBtn: "キャンセル"
+        },
+        "zh-CN": {
+          resetPattern: "重置图案", badgeText: "HK集团 · HK控股 全球开放银行",
+          sloganText: "让机会流向所有人的开放金融 HK银行", balanceLabel: "活期存款余额", savingsLabel: "定期与储蓄总额",
+          coreBankingTitle: "六大核心银行服务（点击打开专属弹窗）", amountLabel: "金额", recipientLabel: "收款人 / 备注",
+          realNameBtn: "实名验证", executeBtn: "执行（连线图案）", sendBtn: "发送", socialLabel: "官方频道",
+          rateTitle: "期限存款利率说明（HK-BANK利率与HKWB利率）", colPeriod: "期限", colBaseRate: "HK-BANK利率", colBoostRate: "HKWB利率 (+2%p)",
+          term6m: "6个月", term1y: "1年", term2y: "2年", term3y: "3年", term5y: "5年", termEarly: "提前支取",
+          menuTitle: "HK-BANK 菜单", closeBtn: "关闭 ✕", clearDots: "清除", confirmPattern: "完成", cancelBtn: "取消"
+        },
+        "zh-TW": {
+          resetPattern: "重設圖案", badgeText: "HK集團 · HK控股 全球開放銀行",
+          sloganText: "讓機會流向所有人的開放金融 HK銀行", balanceLabel: "活期存款餘額", savingsLabel: "定存與儲蓄總額",
+          coreBankingTitle: "六大核心銀行服務（點擊開啟專屬彈窗）", amountLabel: "金額", recipientLabel: "收款人 / 備註",
+          realNameBtn: "實名驗證", executeBtn: "執行（連線圖案）", sendBtn: "發送", socialLabel: "官方頻道",
+          rateTitle: "期間存款利率說明（HK-BANK利率與HKWB利率）", colPeriod: "期間", colBaseRate: "HK-BANK利率", colBoostRate: "HKWB利率 (+2%p)",
+          menuTitle: "HK-BANK 選單", closeBtn: "關閉 ✕", clearDots: "清除", confirmPattern: "完成", cancelBtn: "取消"
+        },
+        es: {
+          resetPattern: "Reiniciar patrón", badgeText: "Grupo HK · Banca Abierta Global",
+          sloganText: "Banca abierta donde la oportunidad fluye para todos — HK Bank", balanceLabel: "Saldo en cuenta", savingsLabel: "Ahorros y plazos",
+          coreBankingTitle: "6 Servicios Bancarios Principales (Clic para ventana)", amountLabel: "Monto", recipientLabel: "Beneficiario / Nota",
+          realNameBtn: "Verificar nombre", executeBtn: "Ejecutar (Patrón)", sendBtn: "Enviar", socialLabel: "Canales oficiales",
+          menuTitle: "Menú HK-BANK", closeBtn: "Cerrar ✕", clearDots: "Limpiar", confirmPattern: "Confirmar", cancelBtn: "Cancelar"
+        },
+        fr: {
+          resetPattern: "Réinitialiser", badgeText: "Groupe HK · Banque Ouverte Mondiale",
+          sloganText: "Banque ouverte où l'opportunité circule pour tous — HK Bank", balanceLabel: "Solde courant", savingsLabel: "Épargne et dépôts",
+          coreBankingTitle: "6 Services Bancaires Clés (Clic pour fenêtre)", amountLabel: "Montant", recipientLabel: "Bénéficiaire / Note",
+          realNameBtn: "Vérifier identité", executeBtn: "Exécuter (Tracé)", sendBtn: "Envoyer", socialLabel: "Chaînes officielles",
+          menuTitle: "Menu HK-BANK", closeBtn: "Fermer ✕", clearDots: "Effacer", confirmPattern: "Valider", cancelBtn: "Annuler"
+        },
+        de: {
+          resetPattern: "Muster zurücksetzen", badgeText: "HK Gruppe · Globales Open Banking",
+          sloganText: "Offenes Banking für alle — HK Bank", balanceLabel: "Girokonto", savingsLabel: "Sparen & Festgeld",
+          coreBankingTitle: "6 Kern-Banking-Dienste (Klick für Popup)", amountLabel: "Betrag", recipientLabel: "Empfänger / Notiz",
+          realNameBtn: "Name prüfen", executeBtn: "Ausführen (Muster)", sendBtn: "Senden", socialLabel: "Offizielle Kanäle",
+          menuTitle: "HK-BANK Menü", closeBtn: "Schließen ✕", clearDots: "Löschen", confirmPattern: "Bestätigen", cancelBtn: "Abbrechen"
+        },
+        ar: {
+          resetPattern: "إعادة ضبط النمط", badgeText: "مجموعة HK · مصرفية مفتوحة عالمية",
+          sloganText: "مصرفية مفتوحة تتدفق فيها الفرص للجميع — بنك HK", balanceLabel: "رصيد الحساب الجاري", savingsLabel: "المدخرات والودائع",
+          coreBankingTitle: "الخدمات المصرفية الست (انقر لفتح نافذة منبثقة)", amountLabel: "المبلغ", recipientLabel: "المستفيد / ملاحظة",
+          realNameBtn: "التحقق من الاسم", executeBtn: "تنفيذ (رسم النمط)", sendBtn: "إرسال", socialLabel: "القنوات الرسمية",
+          menuTitle: "قائمة HK-BANK", closeBtn: "إغلاق ✕", clearDots: "مسح", confirmPattern: "تأكيد", cancelBtn: "إلغاء"
+        },
+        hi: {
+          resetPattern: "पैटर्न रीसेट", badgeText: "HK ग्रुप · ग्लोबल ओपन बैंकिंग",
+          sloganText: "सबके लिए अवसर — HK बैंक", balanceLabel: "चालू खाता शेष", savingsLabel: "बचत और सावधि जमा",
+          coreBankingTitle: "6 मुख्य बैंकिंग सेवाएं (पॉपअप के लिए क्लिक करें)", amountLabel: "राशि", recipientLabel: "प्राप्तकर्ता / नोट",
+          realNameBtn: "नाम सत्यापन", executeBtn: "निष्पादित करें (पैटर्न)", sendBtn: "भेजें", socialLabel: "आधिकारिक चैनल",
+          menuTitle: "HK-BANK मेनू", closeBtn: "बंद करें ✕", clearDots: "साफ़ करें", confirmPattern: "पुष्टि करें", cancelBtn: "रद्द करें"
+        },
+        ru: {
+          resetPattern: "Сброс узора", badgeText: "Группа HK · Глобальный открытый банкинг",
+          sloganText: "Открытый банкинг для каждого — HK Bank", balanceLabel: "Текущий баланс", savingsLabel: "Вклады и сбережения",
+          coreBankingTitle: "6 ключевых банковских сервисов", amountLabel: "Сумма", recipientLabel: "Получатель / Заметка",
+          realNameBtn: "Проверка имени", executeBtn: "Выполнить (Узор)", sendBtn: "Отправить", socialLabel: "Официальные каналы",
+          menuTitle: "Меню HK-BANK", closeBtn: "Закрыть ✕", clearDots: "Очистить", confirmPattern: "Подтвердить", cancelBtn: "Отмена"
+        },
+        vi: {
+          resetPattern: "Đặt lại mẫu", badgeText: "Tập đoàn HK · Ngân Hàng Mở Toàn Cầu",
+          sloganText: "Ngân hàng mở cho mọi người — HK Bank", balanceLabel: "Số dư thanh toán", savingsLabel: "Tiết kiệm & Kỳ hạn",
+          coreBankingTitle: "6 dịch vụ ngân hàng cốt lõi", amountLabel: "Số tiền", recipientLabel: "Người nhận / Ghi chú",
+          realNameBtn: "Xác minh tên", executeBtn: "Thực hiện (Vẽ mẫu)", sendBtn: "Gửi", socialLabel: "Kênh chính thức",
+          menuTitle: "Menu HK-BANK", closeBtn: "Đóng ✕", clearDots: "Xóa", confirmPattern: "Xác nhận", cancelBtn: "Hủy"
+        },
+        th: {
+          resetPattern: "รีเซ็ตแพตเทิร์น", badgeText: "กลุ่ม HK · ธนาคารเปิดระดับโลก",
+          sloganText: "ธนาคารเปิดเพื่อทุกคน — HK Bank", balanceLabel: "ยอดเงินฝากเผื่อเรียก", savingsLabel: "เงินออมและเงินฝากประจำ",
+          coreBankingTitle: "6 บริการธนาคารหลัก", amountLabel: "จำนวนเงิน", recipientLabel: "ผู้รับ / บันทึก",
+          realNameBtn: "ยืนยันชื่อจริง", executeBtn: "ดำเนินการ (วาดลาย)", sendBtn: "ส่ง", socialLabel: "ช่องทางอย่างเป็นทางการ",
+          menuTitle: "เมนู HK-BANK", closeBtn: "ปิด ✕", clearDots: "ล้าง", confirmPattern: "ยืนยัน", cancelBtn: "ยกเลิก"
+        },
+        id: {
+          resetPattern: "Reset Pola", badgeText: "Grup HK · Open Banking Global",
+          sloganText: "Perbankan terbuka untuk semua — HK Bank", balanceLabel: "Saldo Giro", savingsLabel: "Tabungan & Deposito",
+          coreBankingTitle: "6 Layanan Perbankan Utama", amountLabel: "Jumlah", recipientLabel: "Penerima / Catatan",
+          realNameBtn: "Verifikasi Nama", executeBtn: "Jalankan (Pola)", sendBtn: "Kirim", socialLabel: "Kanal Resmi",
+          menuTitle: "Menu HK-BANK", closeBtn: "Tutup ✕", clearDots: "Hapus", confirmPattern: "Konfirmasi", cancelBtn: "Batal"
         }
       };
 
-      const EXTRA_LOCALE_NAMES = {
-        "zh-CN": "HK-BANK 开放银行",
-        "zh-TW": "HK-BANK 開放銀行",
-        "ja": "HK-BANK オープンバンキング",
-        "es": "HK-BANK Banca Abierta",
-        "fr": "HK-BANK Banque Ouverte",
-        "de": "HK-BANK Open Banking",
-        "it": "HK-BANK Open Banking",
-        "pt": "HK-BANK Banco Aberto",
-        "ru": "HK-BANK Открытый Банк",
-        "ar": "HK-BANK الخدمات المصرفية المفتوحة",
-        "hi": "HK-BANK ओपन बैंकिंग",
-        "bn": "HK-BANK ওপেন ব্যাংকিং",
-        "pa": "HK-BANK ਓਪਨ ਬੈਂਕਿੰਗ",
-        "vi": "HK-BANK Ngân Hàng Mở",
-        "th": "HK-BANK ธนาคารเปิด",
-        "id": "HK-BANK Perbankan Terbuka",
-        "ms": "HK-BANK Perbankan Terbuka",
-        "tl": "HK-BANK Open Banking",
-        "tr": "HK-BANK Açık Bankacılık",
-        "pl": "HK-BANK Otwarta Bankowość",
-        "uk": "HK-BANK Відкритий Банкінг",
-        "nl": "HK-BANK Open Bankieren",
-        "sv": "HK-BANK Öppen Bank",
-        "no": "HK-BANK Åpen Bank",
-        "da": "HK-BANK Åben Bank",
-        "fi": "HK-BANK Avoin Pankki",
-        "el": "HK-BANK Ανοιχτή Τραπεζική",
-        "cs": "HK-BANK Otevřené Bankovnictví",
-        "hu": "HK-BANK Nyílt Bankolás",
-        "ro": "HK-BANK Banking Deschis",
-        "sk": "HK-BANK Otvorené Bankovníctvo",
-        "bg": "HK-BANK Отворено Банкиране",
-        "hr": "HK-BANK Otvoreno Bankarstvo",
-        "sr": "HK-BANK Отворено Банкарство",
-        "he": "HK-BANK בנקאות פתוחה",
-        "fa": "HK-BANK بانکداری باز",
-        "ur": "HK-BANK اوپن بینکنگ",
-        "ta": "HK-BANK திறந்த வங்கி",
-        "te": "HK-BANK ఓపెన్ బ్యాంకింగ్",
-        "mr": "HK-BANK ओपन बँकिंग",
-        "gu": "HK-BANK ઓપન બેંકિંગ",
-        "kn": "HK-BANK ಓಪನ್ ಬ್ಯಾಂಕಿಂಗ್",
-        "ml": "HK-BANK ഓപ്പൺ ബാങ്കിംഗ്",
-        "sw": "HK-BANK Benki Wazi",
-        "am": "HK-BANK ክፍት ባንክ",
-        "ha": "HK-BANK Bankin Buɗe",
-        "yo": "HK-BANK Banki Ṣíṣí",
-        "zu": "HK-BANK Ibhangi Elivulekile",
-        "af": "HK-BANK Oop Bankwese",
-        "mn": "HK-BANK Нээлттэй Банк",
-        "kk": "HK-BANK Ашық Банк",
-        "uz": "HK-BANK Ochiq Bank",
-        "ka": "HK-BANK ღია ბანკი",
-        "hy": "HK-BANK Բաց Բանկ",
-        "az": "HK-BANK Açıq Bankçılıq",
-        "km": "HK-BANK ធនាគារបើកចំហ",
-        "lo": "HK-BANK ທະນາຄານເປີດ",
-        "my": "HK-BANK ပွင့်လင်းဘဏ်"
-      };
+      const LOCALE_60_FULL = {};
+      LANGUAGES_60.forEach((lang) => {
+        const base = lang.code === "ko" ? BASE_DICT : Object.assign({}, BASE_DICT, CORE_TRANSLATIONS.en);
+        const ov = CORE_TRANSLATIONS[lang.code] || {};
+        const tag = lang.name.split(" ")[0];
+        LOCALE_60_FULL[lang.code] = Object.assign({}, base, ov, {
+          brandName: `HK-BANK · ${lang.code.toUpperCase()}`,
+          badgeText: ov.badgeText || `${tag} · HK Group · HK Holdings Open Banking`,
+          heroTitle: `HK-BANK (${lang.code.toUpperCase()})`,
+          menuTitle: ov.menuTitle || `HK-BANK · ${tag}`
+        });
+      });
 
-      function getLocalePack(code) {
-        if (BASE_I18N[code]) return BASE_I18N[code];
-        const en = BASE_I18N.en;
-        const langMeta = LANGUAGES_60.find((l) => l.code === code);
-        const label = EXTRA_LOCALE_NAMES[code] || (langMeta ? langMeta.name : code);
-        return {
-          ...en,
-          badgeText: `${label} · HK Group · HK Holdings`,
-          sloganText: `${label} — HK-BANK (ljw2358)`,
-          asiTitle: `ASI · Pinni (${code.toUpperCase()})`,
-          menuTitle: `HK-BANK (${code.toUpperCase()})`
-        };
-      }
+      const RATE_ROWS = [
+        { termKey: "term6m", base: "4% ~ 7%", boost: "6% ~ 9%" },
+        { termKey: "term1y", base: "6% ~ 10%", boost: "8% ~ 12%" },
+        { termKey: "term2y", base: "8% ~ 14%", boost: "10% ~ 16%" },
+        { termKey: "term3y", base: "10% ~ 18%", boost: "12% ~ 20%" },
+        { termKey: "term5y", base: "15% ~ 23%", boost: "17% ~ 25%" },
+        { termKey: "termEarly", base: "2%", boost: "2%" }
+      ];
 
+      let currentLang = "ko";
       let selectedService = "remittance";
       let realNameVerified = false;
       let balance = 1000000;
       let savings = 2500000;
-      let currentLang = "ko";
-      let lastStatus = null;
 
-      const STORAGE_PATTERN_KEY = "hkb_pattern_v2";
+      const STORAGE_PATTERN_KEY = "hkb_draw_pattern_v1";
       let savedPattern = localStorage.getItem(STORAGE_PATTERN_KEY) || "";
       let patternPhase = savedPattern ? "verify" : "enroll_1";
       let firstEnrollPattern = "";
-      let currentDots = [];
 
       const langSelect = document.getElementById("langSelect");
       const bankingStatus = document.getElementById("bankingStatus");
-      const amountInput = document.getElementById("amountInput");
-      const recipientInput = document.getElementById("recipientInput");
-      const realNameBtn = document.getElementById("realNameBtn");
-      const executeBtn = document.getElementById("executeBtn");
-      const resetPatternBtn = document.getElementById("resetPatternBtn");
       const balanceDisplay = document.getElementById("balanceDisplay");
       const savingsDisplay = document.getElementById("savingsDisplay");
       const rateTableBody = document.getElementById("rateTableBody");
+      const modalTermSelect = document.getElementById("modalTermSelect");
+      const footerBar = document.getElementById("footerBar");
 
       const drawerBackdrop = document.getElementById("drawerBackdrop");
       const openDrawerBtn = document.getElementById("openDrawerBtn");
       const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+
+      const serviceModal = document.getElementById("serviceModal");
+      const serviceModalTitle = document.getElementById("serviceModalTitle");
+      const serviceModalDesc = document.getElementById("serviceModalDesc");
+      const closeServiceModalBtn = document.getElementById("closeServiceModalBtn");
+      const modalAmountInput = document.getElementById("modalAmountInput");
+      const modalRecipientInput = document.getElementById("modalRecipientInput");
+      const modalTermWrap = document.getElementById("modalTermWrap");
+      const modalKycInfo = document.getElementById("modalKycInfo");
+      const modalRealNameBtn = document.getElementById("modalRealNameBtn");
+      const modalExecuteBtn = document.getElementById("modalExecuteBtn");
 
       const patternModal = document.getElementById("patternModal");
       const patternModalTitle = document.getElementById("patternModalTitle");
@@ -1256,6 +1186,9 @@
       const clearDotBtn = document.getElementById("clearDotBtn");
       const confirmDotBtn = document.getElementById("confirmDotBtn");
       const cancelPatternBtn = document.getElementById("cancelPatternBtn");
+
+      const canvas = document.getElementById("patternCanvas");
+      const ctx = canvas.getContext("2d");
 
       const asiChatLog = document.getElementById("asiChatLog");
       const asiInput = document.getElementById("asiInput");
@@ -1268,237 +1201,310 @@
         langSelect.appendChild(opt);
       });
 
-      function formatMsg(tpl, vars = {}) {
-        return Object.entries(vars).reduce(
-          (acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)),
-          tpl
-        );
+      function getLangMeta(code) {
+        return LANGUAGES_60.find((l) => l.code === code) || LANGUAGES_60[0];
       }
 
-      function getServiceLabel(code) {
-        const d = getLocalePack(currentLang);
-        const map = {
-          remittance: d.srvRemittance,
-          deposit: d.srvDeposit,
-          withdraw: d.srvWithdraw,
-          timeDeposit: d.srvTimeDeposit,
-          installment: d.srvInstallment,
-          loan: d.srvLoan
-        };
-        return map[code] || d.srvRemittance;
+      function getDict(code) {
+        return LOCALE_60_FULL[code] || LOCALE_60_FULL.ko;
       }
 
-      function refreshBalances() {
-        const d = getLocalePack(currentLang);
-        balanceDisplay.textContent = `${balance.toLocaleString("en-US")} ${d.currencyUnit}`;
-        savingsDisplay.textContent = `${savings.toLocaleString("en-US")} ${d.currencyUnit}`;
-      }
-
-      function renderStatus() {
-        const d = getLocalePack(currentLang);
-        if (!lastStatus) {
-          bankingStatus.textContent = d.defaultStatus;
-          return;
-        }
-        if (lastStatus.type === "selected") {
-          bankingStatus.textContent = formatMsg(d.selectedStatus, { service: getServiceLabel(selectedService) });
-        } else if (lastStatus.type === "verified") {
-          bankingStatus.textContent = formatMsg(d.verifiedStatus, {
-            recipient: lastStatus.recipient,
-            amount: lastStatus.amount.toLocaleString("en-US")
-          });
-        } else if (lastStatus.type === "done") {
-          const authText = lastStatus.authKey === "enroll" ? d.authEnrolled : d.authVerified;
-          bankingStatus.textContent = formatMsg(d.doneStatus, {
-            auth: authText,
-            recipient: lastStatus.recipient,
-            amount: lastStatus.amount.toLocaleString("en-US")
-          });
-        } else if (lastStatus.type === "reset") {
-          bankingStatus.textContent = d.resetStatus;
-        } else if (lastStatus.type === "errAmount") {
-          bankingStatus.textContent = d.errAmount;
-        } else if (lastStatus.type === "errRecipient") {
-          bankingStatus.textContent = d.errRecipient;
-        } else if (lastStatus.type === "errNeedRealName") {
-          bankingStatus.textContent = d.errNeedRealName;
+      function formatMoney(amount, code) {
+        const meta = getLangMeta(code);
+        if (code === "ko") return amount.toLocaleString("ko-KR") + "원";
+        try {
+          return new Intl.NumberFormat(code, { style: "currency", currency: meta.currency, maximumFractionDigits: 0 }).format(amount);
+        } catch (_) {
+          return amount.toLocaleString() + " " + meta.currency;
         }
       }
 
-      function renderRateTable() {
-        const d = getLocalePack(currentLang);
-        rateTableBody.innerHTML = "";
-        d.terms.forEach(([period, baseR, boostR]) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td><strong>${period}</strong></td><td>${baseR}</td><td>${boostR}</td>`;
-          rateTableBody.appendChild(tr);
-        });
+      function renderRateTable(dict) {
+        rateTableBody.innerHTML = RATE_ROWS.map((r) =>
+          `<tr><td><strong>${dict[r.termKey]}</strong></td><td>${r.base}</td><td>${r.boost}</td></tr>`
+        ).join("");
+        const opts = [
+          [dict.term6m, "4~7% / 6~9%"],
+          [dict.term1y, "6~10% / 8~12%"],
+          [dict.term2y, "8~14% / 10~16%"],
+          [dict.term3y, "10~18% / 12~20%"],
+          [dict.term5y, "15~23% / 17~25%"]
+        ];
+        modalTermSelect.innerHTML = opts.map(([label, rates]) => `<option value="${label}">${label} (${rates})</option>`).join("");
       }
 
-      function renderWhitepaperAndFaq() {
-        const d = getLocalePack(currentLang);
+      function renderLists(dict) {
         const wpListEl = document.getElementById("whitepaperList");
-        wpListEl.innerHTML = "";
-        for (let i = 0; i < 50; i++) {
-          const n = i + 1;
-          const theme = d.wpThemes[i % d.wpThemes.length];
-          const li = document.createElement("li");
-          li.textContent = formatMsg(d.wpPrefix, { n, theme });
-          wpListEl.appendChild(li);
-        }
+        wpListEl.innerHTML = Array.from({ length: 50 }, (_, idx) => `<li>${dict.wpPrefix} ${idx + 1}/50 · HK-BANK / HKWB</li>`).join("");
 
         const faqListEl = document.getElementById("faqList");
-        faqListEl.innerHTML = "";
-        d.faqPairs.forEach(([q, a], idx) => {
-          const li = document.createElement("li");
-          li.textContent = formatMsg(d.faqItem, { n: idx + 1, q, a });
-          faqListEl.appendChild(li);
-        });
+        const faqItems = [
+          [dict.coreBankingTitle, dict.defaultStatus],
+          [dict.resetPattern, dict.resetDone],
+          [dict.rateTitle, dict.rateDesc],
+          [dict.socialLabel, dict.pinniSocialReply],
+          [dict.accLegal, dict.termsBody],
+          [dict.accGlobalLaw, dict.micaBody],
+          [dict.accWhitepaper, dict.pinniDocsReply],
+          [dict.accFaq, dict.pinniDefaultReply]
+        ];
+        faqListEl.innerHTML = Array.from({ length: 20 }, (_, idx) => {
+          const [q, a] = faqItems[idx % faqItems.length];
+          return `<li>${dict.faqPrefix}${idx + 1}. ${q} — ${a}</li>`;
+        }).join("");
       }
 
-      function renderGreeting() {
-        const d = getLocalePack(currentLang);
-        asiChatLog.innerHTML = "";
-        const div = document.createElement("div");
-        div.className = "msg-bot";
-        div.textContent = d.asiGreeting;
-        asiChatLog.appendChild(div);
-      }
-
-      function applyLanguage(code) {
+      function applyLanguage(code, keepStatus) {
         currentLang = code;
-        const d = getLocalePack(code);
+        const meta = getLangMeta(code);
+        const dict = getDict(code);
+
         document.documentElement.lang = code;
-        document.documentElement.dir = RTL_CODES.has(code) ? "rtl" : "ltr";
+        document.documentElement.dir = meta.rtl ? "rtl" : "ltr";
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
-          if (d[key] !== undefined) {
-            el.textContent = d[key];
-          }
+          if (dict[key] !== undefined) el.textContent = dict[key];
         });
 
-        asiInput.placeholder = d.asiPlaceholder;
-        document.getElementById("legalTermsText").textContent = d.legalTerms;
-        document.getElementById("legalPrivacyText").textContent = d.legalPrivacy;
-        document.getElementById("legalAmlText").textContent = d.legalAml;
-        document.getElementById("lawMicaText").textContent = d.lawMica;
-        document.getElementById("lawClarityText").textContent = d.lawClarity;
-        document.getElementById("lawGlobalText").textContent = d.lawGlobal;
-        document.getElementById("footerText").textContent = d.footer;
+        modalRecipientInput.placeholder = dict.recipientPlaceholder;
+        asiInput.placeholder = dict.asiPlaceholder;
+        footerBar.textContent = dict.footerText;
 
+        renderRateTable(dict);
+        renderLists(dict);
         refreshBalances();
-        renderRateTable();
-        renderWhitepaperAndFaq();
-        renderStatus();
-        renderGreeting();
+        updatePatternSeqLabel();
+
+        if (serviceModal.classList.contains("open")) {
+          const sm = SERVICE_META[selectedService];
+          serviceModalTitle.textContent = dict[sm.titleKey];
+          serviceModalDesc.textContent = dict[sm.descKey];
+          modalKycInfo.textContent = realNameVerified ? dict.kycVerified : dict.kycPending;
+        }
+
+        if (!keepStatus) bankingStatus.textContent = dict.defaultStatus;
+        if (!asiChatLog.dataset.initialized) {
+          asiChatLog.innerHTML = `<div class="msg-bot">${dict.pinniGreeting}</div>`;
+          asiChatLog.dataset.initialized = "1";
+        }
       }
 
-      langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+      langSelect.addEventListener("change", (e) => applyLanguage(e.target.value, true));
+
+      function refreshBalances() {
+        balanceDisplay.textContent = formatMoney(balance, currentLang);
+        savingsDisplay.textContent = formatMoney(savings, currentLang);
+      }
+
+      const SERVICE_META = {
+        remittance: { titleKey: "srvRemittance", descKey: "srvDescRemittance", showTerm: false },
+        deposit: { titleKey: "srvDeposit", descKey: "srvDescDeposit", showTerm: false },
+        withdraw: { titleKey: "srvWithdraw", descKey: "srvDescWithdraw", showTerm: false },
+        timeDeposit: { titleKey: "srvTimeDeposit", descKey: "srvDescTimeDeposit", showTerm: true },
+        installment: { titleKey: "srvInstallment", descKey: "srvDescInstallment", showTerm: true },
+        loan: { titleKey: "srvLoan", descKey: "srvDescLoan", showTerm: false }
+      };
+
+      function openServiceModal(serviceKey) {
+        selectedService = serviceKey;
+        realNameVerified = false;
+        const dict = getDict(currentLang);
+        const meta = SERVICE_META[serviceKey];
+        serviceModalTitle.textContent = dict[meta.titleKey];
+        serviceModalDesc.textContent = dict[meta.descKey];
+        modalTermWrap.style.display = meta.showTerm ? "block" : "none";
+        modalKycInfo.textContent = dict.kycPending;
+        serviceModal.classList.add("open");
+      }
 
       document.querySelectorAll(".service-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".service-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          selectedService = btn.getAttribute("data-service");
-          realNameVerified = false;
-          lastStatus = { type: "selected" };
-          renderStatus();
+          openServiceModal(btn.getAttribute("data-service"));
         });
       });
 
-      realNameBtn.addEventListener("click", () => {
-        const amt = Number(amountInput.value || 0);
-        const rec = (recipientInput.value || "").trim();
+      closeServiceModalBtn.addEventListener("click", () => serviceModal.classList.remove("open"));
+
+      modalRealNameBtn.addEventListener("click", () => {
+        const dict = getDict(currentLang);
+        const amt = Number(modalAmountInput.value || 0);
+        const rec = (modalRecipientInput.value || "").trim();
         if (amt <= 0) {
-          lastStatus = { type: "errAmount" };
-          renderStatus();
+          modalKycInfo.textContent = dict.amountNeed;
           return;
         }
         if (!rec) {
-          lastStatus = { type: "errRecipient" };
-          renderStatus();
+          modalKycInfo.textContent = dict.recipientNeed;
           return;
         }
         realNameVerified = true;
-        lastStatus = { type: "verified", recipient: rec, amount: amt };
-        renderStatus();
+        modalKycInfo.textContent = `${dict.realNameDone} (${rec} · ${formatMoney(amt, currentLang)}) · ${dict.kycVerified}`;
       });
 
-      function clearDots() {
-        const d = getLocalePack(currentLang);
-        currentDots = [];
-        document.querySelectorAll(".dot-btn").forEach((dot) => dot.classList.remove("selected"));
-        patternSeqDisplay.textContent = d.patternNone;
+      /* 번호 없는 3x3 선긋기 패턴 캔버스 */
+      const DOTS = [
+        { id: "a", x: 56, y: 56 }, { id: "b", x: 144, y: 56 }, { id: "c", x: 232, y: 56 },
+        { id: "d", x: 56, y: 144 }, { id: "e", x: 144, y: 144 }, { id: "f", x: 232, y: 144 },
+        { id: "g", x: 56, y: 232 }, { id: "h", x: 144, y: 232 }, { id: "i", x: 232, y: 232 }
+      ];
+      let drawnPath = [];
+      let isDrawing = false;
+      let pointerPos = null;
+
+      function updatePatternSeqLabel() {
+        const dict = getDict(currentLang);
+        if (!drawnPath.length) {
+          patternSeqDisplay.textContent = dict.dotNone;
+        } else {
+          patternSeqDisplay.textContent = dict.dotCountPrefix + drawnPath.length;
+        }
       }
 
-      document.querySelectorAll(".dot-btn").forEach((dotEl) => {
-        dotEl.addEventListener("click", () => {
-          const d = getLocalePack(currentLang);
-          const val = dotEl.getAttribute("data-dot");
-          if (!currentDots.includes(val)) {
-            currentDots.push(val);
-            dotEl.classList.add("selected");
-            patternSeqDisplay.textContent = formatMsg(d.patternSeq, { seq: currentDots.join(" → ") });
+      function drawPatternCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (drawnPath.length > 0) {
+          ctx.beginPath();
+          const first = DOTS.find((d) => d.id === drawnPath[0]);
+          ctx.moveTo(first.x, first.y);
+          for (let i = 1; i < drawnPath.length; i++) {
+            const pt = DOTS.find((d) => d.id === drawnPath[i]);
+            ctx.lineTo(pt.x, pt.y);
           }
+          if (isDrawing && pointerPos) {
+            ctx.lineTo(pointerPos.x, pointerPos.y);
+          }
+          ctx.strokeStyle = "#ffd369";
+          ctx.lineWidth = 6;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+
+        DOTS.forEach((dot) => {
+          const active = drawnPath.includes(dot.id);
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, active ? 18 : 14, 0, Math.PI * 2);
+          ctx.fillStyle = active ? "rgba(255, 211, 105, 0.28)" : "rgba(157, 107, 255, 0.18)";
+          ctx.fill();
+          ctx.lineWidth = active ? 3 : 2;
+          ctx.strokeStyle = active ? "#ffd369" : "#c0b7e0";
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(dot.x, dot.y, active ? 7 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = active ? "#fff0b8" : "#9d6bff";
+          ctx.fill();
         });
+      }
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+      }
+
+      function hitTestDot(pt) {
+        return DOTS.find((d) => Math.hypot(d.x - pt.x, d.y - pt.y) <= 28);
+      }
+
+      function clearDrawnPath() {
+        drawnPath = [];
+        pointerPos = null;
+        isDrawing = false;
+        drawPatternCanvas();
+        updatePatternSeqLabel();
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        isDrawing = true;
+        const pt = getCanvasPoint(e);
+        pointerPos = pt;
+        const hit = hitTestDot(pt);
+        if (hit && !drawnPath.includes(hit.id)) drawnPath.push(hit.id);
+        drawPatternCanvas();
+        updatePatternSeqLabel();
       });
 
-      clearDotBtn.addEventListener("click", clearDots);
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing) return;
+        const pt = getCanvasPoint(e);
+        pointerPos = pt;
+        const hit = hitTestDot(pt);
+        if (hit && !drawnPath.includes(hit.id)) {
+          drawnPath.push(hit.id);
+          updatePatternSeqLabel();
+        }
+        drawPatternCanvas();
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        pointerPos = null;
+        drawPatternCanvas();
+      });
+
+      clearDotBtn.addEventListener("click", clearDrawnPath);
 
       function openPatternModal() {
-        const d = getLocalePack(currentLang);
-        clearDots();
+        const dict = getDict(currentLang);
+        clearDrawnPath();
         savedPattern = localStorage.getItem(STORAGE_PATTERN_KEY) || "";
         if (!savedPattern) {
           patternPhase = "enroll_1";
           firstEnrollPattern = "";
-          patternModalTitle.textContent = d.enroll1Title;
-          patternModalDesc.textContent = d.enroll1Desc;
+          patternModalTitle.textContent = dict.enroll1Title;
+          patternModalDesc.textContent = dict.enroll1Desc;
         } else {
           patternPhase = "verify";
-          patternModalTitle.textContent = d.verifyTitle;
-          patternModalDesc.textContent = d.verifyDesc;
+          patternModalTitle.textContent = dict.verifyTitle;
+          patternModalDesc.textContent = dict.verifyDesc;
         }
         patternModal.classList.add("open");
       }
 
       function closePatternModal() {
         patternModal.classList.remove("open");
-        clearDots();
+        clearDrawnPath();
       }
 
       cancelPatternBtn.addEventListener("click", closePatternModal);
 
-      executeBtn.addEventListener("click", () => {
-        const amt = Number(amountInput.value || 0);
+      modalExecuteBtn.addEventListener("click", () => {
+        const dict = getDict(currentLang);
+        const amt = Number(modalAmountInput.value || 0);
         if (amt <= 0) {
-          lastStatus = { type: "errAmount" };
-          renderStatus();
+          modalKycInfo.textContent = dict.amountNeed;
           return;
         }
         if (!realNameVerified) {
-          lastStatus = { type: "errNeedRealName" };
-          renderStatus();
+          modalKycInfo.textContent = dict.realNameNeed;
           return;
         }
         openPatternModal();
       });
 
       confirmDotBtn.addEventListener("click", () => {
-        const d = getLocalePack(currentLang);
-        const seq = currentDots.join("-");
-        if (currentDots.length < 3) {
-          patternSeqDisplay.textContent = d.patternMinDots;
+        const dict = getDict(currentLang);
+        if (drawnPath.length < 3) {
+          patternSeqDisplay.textContent = dict.dotMinError;
           return;
         }
+        const seq = drawnPath.join("-");
 
         if (patternPhase === "enroll_1") {
           firstEnrollPattern = seq;
           patternPhase = "enroll_2";
-          clearDots();
-          patternModalTitle.textContent = d.enroll2Title;
-          patternModalDesc.textContent = d.enroll2Desc;
+          clearDrawnPath();
+          patternModalTitle.textContent = dict.enroll2Title;
+          patternModalDesc.textContent = dict.enroll2Desc;
           return;
         }
 
@@ -1506,32 +1512,36 @@
           if (seq !== firstEnrollPattern) {
             firstEnrollPattern = "";
             patternPhase = "enroll_1";
-            clearDots();
-            patternModalTitle.textContent = d.enrollMismatchTitle;
-            patternModalDesc.textContent = d.enrollMismatchDesc;
+            clearDrawnPath();
+            patternModalTitle.textContent = dict.enrollMismatchTitle;
+            patternModalDesc.textContent = dict.enrollMismatchDesc;
             return;
           }
           localStorage.setItem(STORAGE_PATTERN_KEY, seq);
           savedPattern = seq;
           patternPhase = "verify";
           closePatternModal();
-          finalizeAction("enroll");
+          serviceModal.classList.remove("open");
+          finalizeAction(dict.authEnrollDone);
           return;
         }
 
         if (seq !== savedPattern) {
-          clearDots();
-          patternSeqDisplay.textContent = d.verifyMismatch;
+          clearDrawnPath();
+          patternSeqDisplay.textContent = dict.verifyMismatch;
           return;
         }
 
         closePatternModal();
-        finalizeAction("verify");
+        serviceModal.classList.remove("open");
+        finalizeAction(dict.authVerifyDone);
       });
 
-      function finalizeAction(authKey) {
-        const amt = Number(amountInput.value || 0);
-        const rec = (recipientInput.value || "").trim() || getLocalePack(currentLang).defaultRecipient;
+      function finalizeAction(authMsg) {
+        const dict = getDict(currentLang);
+        const amt = Number(modalAmountInput.value || 0);
+        const rec = (modalRecipientInput.value || "").trim() || dict.defaultRecipient;
+        const srvTitle = dict[SERVICE_META[selectedService].titleKey];
 
         if (selectedService === "remittance" || selectedService === "withdraw") {
           if (balance >= amt) balance -= amt;
@@ -1546,8 +1556,7 @@
 
         refreshBalances();
         realNameVerified = false;
-        lastStatus = { type: "done", authKey, recipient: rec, amount: amt };
-        renderStatus();
+        bankingStatus.textContent = `[${authMsg}] ${srvTitle} · ${rec} (${formatMoney(amt, currentLang)}) · ${dict.txDoneSuffix}`;
       }
 
       resetPatternBtn.addEventListener("click", () => {
@@ -1555,8 +1564,7 @@
         savedPattern = "";
         firstEnrollPattern = "";
         patternPhase = "enroll_1";
-        lastStatus = { type: "reset" };
-        renderStatus();
+        bankingStatus.textContent = getDict(currentLang).resetDone;
       });
 
       openDrawerBtn.addEventListener("click", () => drawerBackdrop.classList.add("open"));
@@ -1574,21 +1582,13 @@
       }
 
       function replyPinni(q) {
-        const d = getLocalePack(currentLang);
+        const dict = getDict(currentLang);
         const t = q.toLowerCase();
-        if (t.includes("패턴") || t.includes("1,000") || t.includes("실명") || t.includes("pattern")) {
-          return d.asiPattern;
-        }
-        if (t.includes("금리") || t.includes("이율") || t.includes("rate")) {
-          return d.asiRate;
-        }
-        if (t.includes("유튜브") || t.includes("틱톡") || t.includes("youtube") || t.includes("tiktok")) {
-          return d.asiSocial;
-        }
-        if (t.includes("백서") || t.includes("faq") || t.includes("법") || t.includes("mica") || t.includes("clarity") || t.includes("law")) {
-          return d.asiMenu;
-        }
-        return d.asiDefault;
+        if (t.includes("패턴") || t.includes("pattern") || t.includes("선") || t.includes("실명")) return dict.pinniPatternReply;
+        if (t.includes("금리") || t.includes("rate") || t.includes("이율")) return dict.pinniRateReply;
+        if (t.includes("유튜브") || t.includes("틱톡") || t.includes("youtube") || t.includes("tiktok")) return dict.pinniSocialReply;
+        if (t.includes("백서") || t.includes("faq") || t.includes("mica") || t.includes("clarity") || t.includes("법")) return dict.pinniDocsReply;
+        return dict.pinniDefaultReply;
       }
 
       function sendAsi() {
@@ -1604,7 +1604,8 @@
         if (e.key === "Enter") sendAsi();
       });
 
-      applyLanguage("ko");
+      drawPatternCanvas();
+      applyLanguage("ko", false);
     })();
   </script>
 </body>
