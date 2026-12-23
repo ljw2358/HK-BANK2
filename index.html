@@ -67,7 +67,7 @@
     .top-controls { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
 
     .lang-select {
-      width: 190px; max-width: 46vw; padding: 8px 10px; border-radius: 11px;
+      width: 195px; max-width: 46vw; padding: 8px 10px; border-radius: 11px;
       border: 1px solid var(--border-purple); background: var(--bg-panel); font-size: 12px; cursor: pointer;
     }
 
@@ -142,7 +142,7 @@
     @media (max-width: 680px) {
       .topbar { padding: 10px 12px; gap: 8px; }
       .brand-title { font-size: 15px; }
-      .lang-select { width: 122px; font-size: 11px; padding: 7px 6px; }
+      .lang-select { width: 124px; font-size: 11px; padding: 7px 6px; }
       .mini-btn { padding: 7px 9px; font-size: 11px; }
       .container { padding: 18px 14px 56px; gap: 16px; }
       .hero { padding: 20px 16px; }
@@ -332,12 +332,12 @@
 
       <div class="form-grid">
         <div class="field">
-          <label for="amountInput" data-i18n="amountLabel">금액 (원)</label>
+          <label for="amountInput" data-i18n="amountLabel">금액</label>
           <input type="number" id="amountInput" value="1000" min="1" step="1" />
         </div>
         <div class="field">
           <label for="recipientInput" data-i18n="recipientLabel">수취인 / 계좌 메모</label>
-          <input type="text" id="recipientInput" placeholder="예: 홍길동 (혜공 테스트)" value="혜공 테스트 계좌" />
+          <input type="text" id="recipientInput" data-i18n-placeholder="recipientPlaceholder" placeholder="예: 홍길동 (혜공 테스트)" value="혜공 테스트 계좌" />
         </div>
       </div>
 
@@ -961,3 +961,4 @@
   </script>
 </body>
 </html>
+
