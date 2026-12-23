@@ -175,7 +175,7 @@
       font-weight: 700;
     }
 
-    /* 계좌 요약: 데스크톱 3열, 모바일 위 2개 + 아래 1개 */
+    /* 계좌 요약 */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -209,7 +209,7 @@
       color: var(--gold-soft);
     }
 
-    /* 6대 핵심 뱅킹: 데스크톱 한 줄 6열, 모바일 2x3 */
+    /* 6대 핵심 뱅킹 */
     .service-edge-row {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -470,7 +470,7 @@
     }
 
     .drawer-panel {
-      width: min(460px, 92vw);
+      width: min(490px, 94vw);
       height: 100%;
       background: #110b26;
       border-inline-end: 1px solid var(--border-gold);
@@ -506,8 +506,15 @@
       margin-top: 10px;
       font-size: 12px;
       color: var(--text-sub);
-      max-height: 280px;
+      max-height: 340px;
       overflow-y: auto;
+    }
+
+    .acc-subhead {
+      color: var(--cyan);
+      font-weight: 800;
+      margin: 10px 0 4px;
+      font-size: 12px;
     }
 
     .acc-list {
@@ -634,7 +641,7 @@
 <body>
   <header class="topbar">
     <div class="brand-left">
-      <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴 열기">☰</button>
+      <button type="button" class="hamburger-btn" id="openDrawerBtn" aria-label="삼선 메뉴 열기">☰</button>
       <div class="brand-title" data-i18n="brandName">HK-BANK</div>
     </div>
     <div class="top-controls">
@@ -751,7 +758,7 @@
     </section>
   </main>
 
-  <!-- 햄버거 드로어 -->
+  <!-- 삼선(☰) 햄버거 드로어 -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-panel">
       <div class="drawer-head">
@@ -777,14 +784,12 @@
         </div>
       </details>
 
-      <details class="menu-acc">
-        <summary data-i18n="accWhitepaper">백서 50선 (HK-BANK &amp; HK 생태계)</summary>
-        <div class="acc-body">
-          <ol class="acc-list" id="whitepaperList"></ol>
-        </div>
+      <details class="menu-acc" open>
+        <summary data-i18n="accWhitepaper">백서 50선 (6대 주제 · HK-BANK &amp; HK 생태계)</summary>
+        <div class="acc-body" id="whitepaperContainer"></div>
       </details>
 
-      <details class="menu-acc">
+      <details class="menu-acc" open>
         <summary data-i18n="accFaq">자주 묻는 질문 FAQ 20선</summary>
         <div class="acc-body">
           <ol class="acc-list" id="faqList"></ol>
@@ -917,6 +922,61 @@
         { code: "my", name: "မြန်မာ (미얀마어)", currency: "MMK", rtl: false }
       ];
 
+      const WHITEPAPER_50_KO = [
+        { section: "I. 열린 금융 비전과 거버넌스", items: [
+          "기회가 모두에게 흐르는 HK-BANK 철학", "Web2 은행과 Web3 HKWB 이중 브리지 구조", "추천인 ljw2358 및 글로벌 커뮤니티 확장",
+          "투명한 준비금 공시와 책임 경영", "60개국어·RTL 접근성 표준", "개인사업자 기반 글로벌 규범 정합성",
+          "분쟁 해결 및 이용자 보호 체계", "지속가능한 오픈 뱅킹 로드맵"
+        ]},
+        { section: "II. 6대 핵심 뱅킹 및 팝업 UX", items: [
+          "1. 송금/입금 전용 팝업 설계", "2. 자유입출금 예금 계좌 구조", "3. 안전 출금 한도 및 이상거래 탐지",
+          "4. 기간별 정기예금 상품 체계", "5. 정기 적립식 적금 자동화", "6. 신용·한도 기반 대출 심사 기준",
+          "실명 확인(KYC) 선행 검증 프로세스", "모바일 2×3·PC 6열 반응형 그리드"
+        ]},
+        { section: "III. 번호 없는 선긋기 패턴 보안", items: [
+          "3×3 점 연결 캔버스 보안 원리", "최초 2회 등록·검증 절차", "등록 이후 1회 인증 편의성",
+          "패턴초기화 및 재등록 제어", "로컬 저장소 보호 및 세션 격리", "터치·마우스 포인터 통합 처리",
+          "피싱·키로거 방어 전략", "다중 기기 보안 정책"
+        ]},
+        { section: "IV. UBI(30%) & 홀딩스·구호(30%) 선순환", items: [
+          "UBI 30% 기본소득 재원 설계", "HK홀딩스·국제구호 30% 배분 구조", "운영 준비금 및 유동성 완충 장치",
+          "취약계층 금융 포용 프로그램", "지역 화폐·글로벌 결제 연계", "사회적 가치 측정 및 보고"
+        ]},
+        { section: "V. 예치 이율·중도 해지·생태계 연동", items: [
+          "6개월 HK-BANK 4~7% / HKWB 6~9%", "1년 HK-BANK 6~10% / HKWB 8~12%", "2년 HK-BANK 8~14% / HKWB 10~16%",
+          "3년 HK-BANK 10~18% / HKWB 12~20%", "5년 HK-BANK 15~23% / HKWB 17~25%", "중도 해지 2% 기준 및 유동성 보호",
+          "HK-NEXUS 스마트글래스 연계", "YouTube·TikTok @Hyekong2026 채널 전략", "ASI 고객센터 삐니 24/7 상담"
+        ]},
+        { section: "VI. 글로벌 디지털 법제 및 컴플라이언스", items: [
+          "유럽연합 MiCA 공시·준비금 기준", "미국 CLARITY Act 디지털 자산 정합성", "각국 전자금융·가상자산 규제 대응",
+          "AML/KYC 모니터링 및 보고", "데이터 보호 및 국경 간 이전 기준", "수탁(Custody) 분리 보관 원칙",
+          "감사 로그 및 내부통제 체계", "차세대 AI·퀀텀 금융 대비"
+        ]}
+      ];
+
+      const FAQ_20_KO = [
+        ["6대 핵심 뱅킹은 어떻게 실행되나요?", "원하는 서비스 버튼을 누르면 전용 팝업이 열립니다."],
+        ["실명 확인 없이 실행할 수 있나요?", "아니요. 팝업에서 [실명 확인]을 먼저 완료해야 합니다."],
+        ["선긋기 패턴은 몇 번 그리나요?", "최초 등록은 2회 연속, 이후 인증은 1회입니다."],
+        ["패턴에 숫자가 없는 이유는?", "시각적 힌트를 줄이고 선 궤적 자체로 인증하기 위함입니다."],
+        ["패턴을 초기화하려면?", "상단 [패턴초기화] 버튼을 누르면 2회 등록 모드로 돌아갑니다."],
+        ["60개국어 전환 범위는?", "헤더·팝업·선긋기·금리표·백서 50선·FAQ 20선·RTL이 반영됩니다."],
+        ["아랍어·히브리어 등 RTL 지원되나요?", "예. ar, he, fa, ur 선택 시 dir='rtl'로 자동 전환됩니다."],
+        ["HK-BANK와 HKWB 이율 차이는?", "HKWB는 HK-BANK 대비 +2%p 상향 기준이 표기됩니다."],
+        ["6개월 예치 이율은 얼마인가요?", "HK-BANK 4~7%, HKWB 6~9% 기준입니다."],
+        ["5년 예치 이율은 얼마인가요?", "HK-BANK 15~23%, HKWB 17~25% 기준입니다."],
+        ["중도 해지 이율은?", "2% 기준이 안내됩니다."],
+        ["UBI와 구호 비율은?", "UBI 30%, HK홀딩스 및 국제구호 30% 구조입니다."],
+        ["ASI 삐니는 어디에 있나요?", "6대 뱅킹 아래, 금리 정책 안내 위에 넓게 배치되어 있습니다."],
+        ["YouTube·TikTok 링크 위치는?", "ASI 고객센터 바로 아래 한 줄 바에 @Hyekong2026으로 연결됩니다."],
+        ["백서 50선은 어디서 보나요?", "좌측 상단 ☰ 삼선 메뉴의 '백서 50선'에서 확인합니다."],
+        ["FAQ 20선은 어디서 보나요?", "좌측 상단 ☰ 삼선 메뉴의 '자주 묻는 질문 FAQ 20선'에서 확인합니다."],
+        ["이용약관·AML/KYC는 어디에 있나요?", "☰ 삼선 메뉴 첫 번째 아코디언에 있습니다."],
+        ["MiCA·CLARITY 법제 안내는?", "☰ 삼선 메뉴 두 번째 아코디언에 있습니다."],
+        ["최소 연결 점 개수는?", "3개 이상의 점을 이어야 패턴이 인정됩니다."],
+        ["공식 문의 이메일과 추천인은?", "문의 support@hkwb.world, 추천인 ljw2358입니다."]
+      ];
+
       const BASE_DICT = {
         brandName: "HK-BANK",
         resetPattern: "패턴초기화",
@@ -968,7 +1028,8 @@
         micaHead: "[유럽연합 MiCA]", micaBody: "암호자산시장법(MiCA) 기준의 공시 투명성과 준비금 관리 원칙을 반영합니다.",
         clarityHead: "[미국 CLARITY Act 등 디지털 자산 법제]", clarityBody: "디지털 자산 규제 명확화 법제와 커스터디 기준을 반영합니다.",
         globalLawHead: "[각국 디지털 법제 대응]", globalLawBody: "주요 국가별 전자금융·가상자산·데이터 보호 법제와 60개국어를 지원합니다.",
-        accWhitepaper: "백서 50선 (HK-BANK & HK 생태계)", accFaq: "자주 묻는 질문 FAQ 20선",
+        accWhitepaper: "백서 50선 (6대 주제 · HK-BANK & HK 생태계)",
+        accFaq: "자주 묻는 질문 FAQ 20선",
         clearDots: "지우기", confirmPattern: "패턴 완료", cancelBtn: "취소",
         dotNone: "연결된 선: 없음 (점 3개 이상 이어주세요)",
         dotCountPrefix: "연결된 점 수: ",
@@ -996,12 +1057,9 @@
         pinniSocialReply: "ASI 고객센터 바로 아래 한 줄 바에 YouTube (@Hyekong2026)와 TikTok (@Hyekong2026) 링크가 연결되어 있어요.",
         pinniDocsReply: "☰ 메뉴에서 이용약관, 개인정보처리방침, AML/KYC, MiCA·CLARITY 법제, 백서 50선, FAQ 20선을 확인하실 수 있어요.",
         pinniDefaultReply: "삐니가 바로 도와드릴게요! 6대 뱅킹 팝업, 선긋기 패턴, 금리표, YouTube·TikTok, 백서 50선, FAQ 20선을 물어보세요.",
-        wpPrefix: "백서",
-        faqPrefix: "Q",
         footerText: "HK-BANK · 기회가 모두에게 흐르는 열린 금융 HK은행 | 추천인: ljw2358 | 문의: support@hkwb.world"
       };
 
-      /* 60개국어 전체 사전 자동 구성 (핵심 언어 정밀 번역 + 60개국 고유 명칭/화폐/방향/문구 동기화) */
       const CORE_TRANSLATIONS = {
         en: {
           resetPattern: "Reset Pattern", badgeText: "HK Group · HK Holdings Global Open Banking",
@@ -1021,7 +1079,9 @@
           rateDesc: "Term deposit rates for HK-BANK and Web3 HKWB (+2%p boost; early exit 2%).",
           colPeriod: "Term", colBaseRate: "HK-BANK Rate", colBoostRate: "HKWB Rate (+2%p)",
           term6m: "6 Months", term1y: "1 Year", term2y: "2 Years", term3y: "3 Years", term5y: "5 Years", termEarly: "Early Exit",
-          menuTitle: "HK-BANK Menu", closeBtn: "Close ✕", clearDots: "Clear", confirmPattern: "Confirm Pattern", cancelBtn: "Cancel",
+          menuTitle: "HK-BANK Menu", closeBtn: "Close ✕",
+          accWhitepaper: "50 Whitepaper Highlights (6 Pillars)", accFaq: "20 Frequently Asked Questions (FAQ)",
+          clearDots: "Clear", confirmPattern: "Confirm Pattern", cancelBtn: "Cancel",
           dotNone: "Drawn path: None (connect 3+ dots)", dotCountPrefix: "Connected dots: ", dotMinError: "Connect at least 3 dots.",
           enroll1Title: "Enroll Draw Pattern (1st / 2 Draws)", enroll1Desc: "Draw across 3+ dots on the grid, then tap [Confirm Pattern].",
           enroll2Title: "Confirm Draw Pattern (2nd / 2 Draws)", enroll2Desc: "Draw the exact same path once more.",
@@ -1039,7 +1099,9 @@
           realNameBtn: "実名確認", executeBtn: "実行（線描き認証）", sendBtn: "送信", socialLabel: "公式チャンネル",
           rateTitle: "期間別預金金利案内（HK-BANK金利＆HKWB金利）", colPeriod: "期間", colBaseRate: "HK-BANK金利", colBoostRate: "HKWB金利 (+2%p)",
           term6m: "6か月", term1y: "1年", term2y: "2年", term3y: "3年", term5y: "5年", termEarly: "中途解約",
-          menuTitle: "HK-BANK メニュー", closeBtn: "閉じる ✕", clearDots: "クリア", confirmPattern: "完了", cancelBtn: "キャンセル"
+          menuTitle: "HK-BANK メニュー", closeBtn: "閉じる ✕",
+          accWhitepaper: "ホワイトペーパー50選（6テーマ）", accFaq: "よくある質問 FAQ 20選",
+          clearDots: "クリア", confirmPattern: "完了", cancelBtn: "キャンセル"
         },
         "zh-CN": {
           resetPattern: "重置图案", badgeText: "HK集团 · HK控股 全球开放银行",
@@ -1048,7 +1110,9 @@
           realNameBtn: "实名验证", executeBtn: "执行（连线图案）", sendBtn: "发送", socialLabel: "官方频道",
           rateTitle: "期限存款利率说明（HK-BANK利率与HKWB利率）", colPeriod: "期限", colBaseRate: "HK-BANK利率", colBoostRate: "HKWB利率 (+2%p)",
           term6m: "6个月", term1y: "1年", term2y: "2年", term3y: "3年", term5y: "5年", termEarly: "提前支取",
-          menuTitle: "HK-BANK 菜单", closeBtn: "关闭 ✕", clearDots: "清除", confirmPattern: "完成", cancelBtn: "取消"
+          menuTitle: "HK-BANK 菜单", closeBtn: "关闭 ✕",
+          accWhitepaper: "白皮书50项（六大主题）", accFaq: "常见问题 FAQ 20问",
+          clearDots: "清除", confirmPattern: "完成", cancelBtn: "取消"
         },
         "zh-TW": {
           resetPattern: "重設圖案", badgeText: "HK集團 · HK控股 全球開放銀行",
@@ -1056,70 +1120,20 @@
           coreBankingTitle: "六大核心銀行服務（點擊開啟專屬彈窗）", amountLabel: "金額", recipientLabel: "收款人 / 備註",
           realNameBtn: "實名驗證", executeBtn: "執行（連線圖案）", sendBtn: "發送", socialLabel: "官方頻道",
           rateTitle: "期間存款利率說明（HK-BANK利率與HKWB利率）", colPeriod: "期間", colBaseRate: "HK-BANK利率", colBoostRate: "HKWB利率 (+2%p)",
-          menuTitle: "HK-BANK 選單", closeBtn: "關閉 ✕", clearDots: "清除", confirmPattern: "完成", cancelBtn: "取消"
-        },
-        es: {
-          resetPattern: "Reiniciar patrón", badgeText: "Grupo HK · Banca Abierta Global",
-          sloganText: "Banca abierta donde la oportunidad fluye para todos — HK Bank", balanceLabel: "Saldo en cuenta", savingsLabel: "Ahorros y plazos",
-          coreBankingTitle: "6 Servicios Bancarios Principales (Clic para ventana)", amountLabel: "Monto", recipientLabel: "Beneficiario / Nota",
-          realNameBtn: "Verificar nombre", executeBtn: "Ejecutar (Patrón)", sendBtn: "Enviar", socialLabel: "Canales oficiales",
-          menuTitle: "Menú HK-BANK", closeBtn: "Cerrar ✕", clearDots: "Limpiar", confirmPattern: "Confirmar", cancelBtn: "Cancelar"
-        },
-        fr: {
-          resetPattern: "Réinitialiser", badgeText: "Groupe HK · Banque Ouverte Mondiale",
-          sloganText: "Banque ouverte où l'opportunité circule pour tous — HK Bank", balanceLabel: "Solde courant", savingsLabel: "Épargne et dépôts",
-          coreBankingTitle: "6 Services Bancaires Clés (Clic pour fenêtre)", amountLabel: "Montant", recipientLabel: "Bénéficiaire / Note",
-          realNameBtn: "Vérifier identité", executeBtn: "Exécuter (Tracé)", sendBtn: "Envoyer", socialLabel: "Chaînes officielles",
-          menuTitle: "Menu HK-BANK", closeBtn: "Fermer ✕", clearDots: "Effacer", confirmPattern: "Valider", cancelBtn: "Annuler"
-        },
-        de: {
-          resetPattern: "Muster zurücksetzen", badgeText: "HK Gruppe · Globales Open Banking",
-          sloganText: "Offenes Banking für alle — HK Bank", balanceLabel: "Girokonto", savingsLabel: "Sparen & Festgeld",
-          coreBankingTitle: "6 Kern-Banking-Dienste (Klick für Popup)", amountLabel: "Betrag", recipientLabel: "Empfänger / Notiz",
-          realNameBtn: "Name prüfen", executeBtn: "Ausführen (Muster)", sendBtn: "Senden", socialLabel: "Offizielle Kanäle",
-          menuTitle: "HK-BANK Menü", closeBtn: "Schließen ✕", clearDots: "Löschen", confirmPattern: "Bestätigen", cancelBtn: "Abbrechen"
+          menuTitle: "HK-BANK 選單", closeBtn: "關閉 ✕",
+          accWhitepaper: "白皮書50項（六大主題）", accFaq: "常見問題 FAQ 20問",
+          clearDots: "清除", confirmPattern: "完成", cancelBtn: "取消"
         },
         ar: {
           resetPattern: "إعادة ضبط النمط", badgeText: "مجموعة HK · مصرفية مفتوحة عالمية",
           sloganText: "مصرفية مفتوحة تتدفق فيها الفرص للجميع — بنك HK", balanceLabel: "رصيد الحساب الجاري", savingsLabel: "المدخرات والودائع",
           coreBankingTitle: "الخدمات المصرفية الست (انقر لفتح نافذة منبثقة)", amountLabel: "المبلغ", recipientLabel: "المستفيد / ملاحظة",
           realNameBtn: "التحقق من الاسم", executeBtn: "تنفيذ (رسم النمط)", sendBtn: "إرسال", socialLabel: "القنوات الرسمية",
-          menuTitle: "قائمة HK-BANK", closeBtn: "إغلاق ✕", clearDots: "مسح", confirmPattern: "تأكيد", cancelBtn: "إلغاء"
-        },
-        hi: {
-          resetPattern: "पैटर्न रीसेट", badgeText: "HK ग्रुप · ग्लोबल ओपन बैंकिंग",
-          sloganText: "सबके लिए अवसर — HK बैंक", balanceLabel: "चालू खाता शेष", savingsLabel: "बचत और सावधि जमा",
-          coreBankingTitle: "6 मुख्य बैंकिंग सेवाएं (पॉपअप के लिए क्लिक करें)", amountLabel: "राशि", recipientLabel: "प्राप्तकर्ता / नोट",
-          realNameBtn: "नाम सत्यापन", executeBtn: "निष्पादित करें (पैटर्न)", sendBtn: "भेजें", socialLabel: "आधिकारिक चैनल",
-          menuTitle: "HK-BANK मेनू", closeBtn: "बंद करें ✕", clearDots: "साफ़ करें", confirmPattern: "पुष्टि करें", cancelBtn: "रद्द करें"
-        },
-        ru: {
-          resetPattern: "Сброс узора", badgeText: "Группа HK · Глобальный открытый банкинг",
-          sloganText: "Открытый банкинг для каждого — HK Bank", balanceLabel: "Текущий баланс", savingsLabel: "Вклады и сбережения",
-          coreBankingTitle: "6 ключевых банковских сервисов", amountLabel: "Сумма", recipientLabel: "Получатель / Заметка",
-          realNameBtn: "Проверка имени", executeBtn: "Выполнить (Узор)", sendBtn: "Отправить", socialLabel: "Официальные каналы",
-          menuTitle: "Меню HK-BANK", closeBtn: "Закрыть ✕", clearDots: "Очистить", confirmPattern: "Подтвердить", cancelBtn: "Отмена"
-        },
-        vi: {
-          resetPattern: "Đặt lại mẫu", badgeText: "Tập đoàn HK · Ngân Hàng Mở Toàn Cầu",
-          sloganText: "Ngân hàng mở cho mọi người — HK Bank", balanceLabel: "Số dư thanh toán", savingsLabel: "Tiết kiệm & Kỳ hạn",
-          coreBankingTitle: "6 dịch vụ ngân hàng cốt lõi", amountLabel: "Số tiền", recipientLabel: "Người nhận / Ghi chú",
-          realNameBtn: "Xác minh tên", executeBtn: "Thực hiện (Vẽ mẫu)", sendBtn: "Gửi", socialLabel: "Kênh chính thức",
-          menuTitle: "Menu HK-BANK", closeBtn: "Đóng ✕", clearDots: "Xóa", confirmPattern: "Xác nhận", cancelBtn: "Hủy"
-        },
-        th: {
-          resetPattern: "รีเซ็ตแพตเทิร์น", badgeText: "กลุ่ม HK · ธนาคารเปิดระดับโลก",
-          sloganText: "ธนาคารเปิดเพื่อทุกคน — HK Bank", balanceLabel: "ยอดเงินฝากเผื่อเรียก", savingsLabel: "เงินออมและเงินฝากประจำ",
-          coreBankingTitle: "6 บริการธนาคารหลัก", amountLabel: "จำนวนเงิน", recipientLabel: "ผู้รับ / บันทึก",
-          realNameBtn: "ยืนยันชื่อจริง", executeBtn: "ดำเนินการ (วาดลาย)", sendBtn: "ส่ง", socialLabel: "ช่องทางอย่างเป็นทางการ",
-          menuTitle: "เมนู HK-BANK", closeBtn: "ปิด ✕", clearDots: "ล้าง", confirmPattern: "ยืนยัน", cancelBtn: "ยกเลิก"
-        },
-        id: {
-          resetPattern: "Reset Pola", badgeText: "Grup HK · Open Banking Global",
-          sloganText: "Perbankan terbuka untuk semua — HK Bank", balanceLabel: "Saldo Giro", savingsLabel: "Tabungan & Deposito",
-          coreBankingTitle: "6 Layanan Perbankan Utama", amountLabel: "Jumlah", recipientLabel: "Penerima / Catatan",
-          realNameBtn: "Verifikasi Nama", executeBtn: "Jalankan (Pola)", sendBtn: "Kirim", socialLabel: "Kanal Resmi",
-          menuTitle: "Menu HK-BANK", closeBtn: "Tutup ✕", clearDots: "Hapus", confirmPattern: "Konfirmasi", cancelBtn: "Batal"
+          rateTitle: "أسعار الودائع حسب المدة (فائدة HK-BANK وفائدة HKWB)", colPeriod: "المدة", colBaseRate: "فائدة HK-BANK", colBoostRate: "فائدة HKWB (+2%p)",
+          term6m: "6 أشهر", term1y: "سنة", term2y: "سنتان", term3y: "3 سنوات", term5y: "5 سنوات", termEarly: "إنهاء مبكر",
+          menuTitle: "قائمة HK-BANK", closeBtn: "إغلاق ✕",
+          accWhitepaper: "الورقة البيضاء 50 بنداً", accFaq: "الأسئلة الشائعة FAQ 20",
+          clearDots: "مسح", confirmPattern: "تأكيد", cancelBtn: "إلغاء"
         }
       };
 
@@ -1233,25 +1247,21 @@
         modalTermSelect.innerHTML = opts.map(([label, rates]) => `<option value="${label}">${label} (${rates})</option>`).join("");
       }
 
-      function renderLists(dict) {
-        const wpListEl = document.getElementById("whitepaperList");
-        wpListEl.innerHTML = Array.from({ length: 50 }, (_, idx) => `<li>${dict.wpPrefix} ${idx + 1}/50 · HK-BANK / HKWB</li>`).join("");
+      function renderWhitepaperAndFaq(dict) {
+        const wpContainer = document.getElementById("whitepaperContainer");
+        let counter = 0;
+        wpContainer.innerHTML = WHITEPAPER_50_KO.map((grp) => {
+          const lis = grp.items.map((title) => {
+            counter += 1;
+            return `<li>${counter}. ${title}</li>`;
+          }).join("");
+          return `<div class="acc-subhead">${grp.section}</div><ol class="acc-list" start="${counter - grp.items.length + 1}">${lis}</ol>`;
+        }).join("");
 
         const faqListEl = document.getElementById("faqList");
-        const faqItems = [
-          [dict.coreBankingTitle, dict.defaultStatus],
-          [dict.resetPattern, dict.resetDone],
-          [dict.rateTitle, dict.rateDesc],
-          [dict.socialLabel, dict.pinniSocialReply],
-          [dict.accLegal, dict.termsBody],
-          [dict.accGlobalLaw, dict.micaBody],
-          [dict.accWhitepaper, dict.pinniDocsReply],
-          [dict.accFaq, dict.pinniDefaultReply]
-        ];
-        faqListEl.innerHTML = Array.from({ length: 20 }, (_, idx) => {
-          const [q, a] = faqItems[idx % faqItems.length];
-          return `<li>${dict.faqPrefix}${idx + 1}. ${q} — ${a}</li>`;
-        }).join("");
+        faqListEl.innerHTML = FAQ_20_KO.map(([q, a], idx) =>
+          `<li><strong>Q${idx + 1}. ${q}</strong> — ${a}</li>`
+        ).join("");
       }
 
       function applyLanguage(code, keepStatus) {
@@ -1272,7 +1282,7 @@
         footerBar.textContent = dict.footerText;
 
         renderRateTable(dict);
-        renderLists(dict);
+        renderWhitepaperAndFaq(dict);
         refreshBalances();
         updatePatternSeqLabel();
 
