@@ -68,7 +68,7 @@
     }
     .top-controls { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
     .lang-select {
-      width: 190px; max-width: 44vw; padding: 8px 10px; border-radius: 11px;
+      width: 210px; max-width: 52vw; padding: 8px 10px; border-radius: 11px;
       border: 1px solid var(--border-purple); background: var(--bg-panel); font-size: 12px; cursor: pointer;
     }
     .mini-btn {
@@ -126,8 +126,7 @@
     @media (max-width: 680px) {
       .topbar { padding: 10px 12px; gap: 8px; }
       .brand-title { font-size: 15px; }
-      .lang-select { width: 124px; font-size: 11px; padding: 7px 6px; }
-      .mini-btn { padding: 7px 9px; font-size: 11px; }
+      .lang-select { width: 150px; font-size: 11px; padding: 7px 8px; }
       .container { padding: 18px 14px 56px; gap: 16px; }
       .hero { padding: 20px 16px; }
       .card { padding: 16px; }
@@ -249,7 +248,6 @@
     </div>
     <div class="top-controls">
       <select id="langSelect" class="lang-select" aria-label="60개국어 선택"></select>
-      <button type="button" class="mini-btn" id="resetPatternBtn" data-i18n="resetPattern">패턴초기화</button>
     </div>
   </header>
 
@@ -300,7 +298,7 @@
           <span data-i18n="srvInstallmentDesc">팝업 · 정기 적립</span>
         </button>
         <button type="button" class="service-btn" data-service="loan">
-          <strong data-i18n="srvLoan">6. 대출</strong>
+          <strong data-i18n="srvLoan">6. 대출 (시뮬)</strong>
           <span data-i18n="srvLoanDesc">팝업 · 신용·한도</span>
         </button>
       </div>
@@ -356,7 +354,7 @@
     <section class="eco-bar" aria-label="생태계 바로가기">
       <a class="eco-link" href="https://hkwb.world" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkwb">HKWB (hkwb.world)</a>
       <a class="eco-link" href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkBank">HK-BANK (ljw2358.github.io/HK-BANK)</a>
-      <a class="eco-link" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkNexus">HK-NEXUS (안경폰)</a>
+      <a class="eco-link" href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer" data-i18n="ecoHkNexus">HK-NEXUS (ljw2358.github.io/HK-NEXUS)</a>
     </section>
   </main>
 
@@ -519,7 +517,7 @@
       ];
 
       const BASE_DICT = {
-        brandName: "HK-BANK", resetPattern: "패턴초기화", badgeText: "HK 그룹 · HK홀딩스 글로벌 오픈 뱅킹",
+        brandName: "HK-BANK", badgeText: "HK 그룹 · HK홀딩스 글로벌 오픈 뱅킹",
         heroTitle: "HK-BANK", sloganText: "기회가 모두에게 흐르는 열린 금융 HK은행",
         balanceLabel: "보통예금 잔액", savingsLabel: "적금·정기예금 합계", ubiLabel: "UBI(30%) & 홀딩스·구호(30%)",
         coreBankingTitle: "6대 핵심 뱅킹 서비스 (클릭 시 각 전용 팝업 실행)",
@@ -567,7 +565,6 @@
         enrollMismatchTitle: "패턴 불일치 · 처음부터 다시 (1번째 / 총 2회)", enrollMismatchDesc: "두 번째 선이 다릅니다. 1번째 패턴부터 다시 그려주세요.",
         verifyTitle: "선긋기 패턴 인증 (1회)", verifyDesc: "등록된 선긋기 패턴을 한 번 그린 뒤 [패턴 완료]를 누르세요.",
         verifyMismatch: "선긋기 패턴이 일치하지 않습니다. 다시 그려주세요.",
-        resetDone: "선긋기 패턴이 초기화되었습니다. 다음 실행 시 최초 2회 등록으로 진행됩니다.",
         realNameDone: "실명 확인 완료", realNameNeed: "먼저 [실명 확인] 버튼을 눌러 실명 확인을 완료해 주세요.",
         amountNeed: "0보다 큰 금액을 입력해 주세요.", recipientNeed: "수취인 또는 계좌 메모를 입력해 주세요.",
         authEnrollDone: "최초 2회 선긋기 등록 및 인증 완료", authVerifyDone: "1회 선긋기 패턴 인증 완료",
@@ -588,7 +585,7 @@
 
       const OVERRIDES = {
         en: {
-          resetPattern: "Reset Pattern", badgeText: "HK Group · HK Holdings Global Open Banking",
+          badgeText: "HK Group · HK Holdings Global Open Banking",
           sloganText: "Open Banking Where Opportunity Flows to Everyone — HK Bank",
           balanceLabel: "Checking Balance", savingsLabel: "Savings & Time Deposits", ubiLabel: "UBI (30%) & Holdings/Aid (30%)",
           coreBankingTitle: "6 Core Banking Services (Click for Dedicated Popup)",
@@ -598,13 +595,59 @@
           srvTimeDeposit: "4. Time Deposit", srvTimeDepositDesc: "Popup · Term Rate",
           srvInstallment: "5. Installment", srvInstallmentDesc: "Popup · Savings",
           srvLoan: "6. Loan (Sim)", srvLoanDesc: "Popup · Credit",
-          amountLabel: "Amount", recipientLabel: "Recipient / Memo", realNameBtn: "Verify Real Name", executeBtn: "Execute (Draw Pattern)",
+          amountLabel: "Amount", recipientLabel: "Recipient / Memo",
+          recipientPlaceholder: "e.g. Hong Gildong (Test Account)", defaultRecipient: "Test Account",
+          realNameBtn: "Verify Real Name", executeBtn: "Execute (Draw Pattern)",
           defaultStatus: "Tap any of the 6 banking services to open its popup. Verify real name, then draw your pattern (2x first, 1x after).",
           insufficientBalance: "Insufficient checking balance.",
+          kycPending: "Verification pending · Tap [Verify Real Name] first.",
+          kycVerified: "Real name verified · Ready for draw-pattern authentication.",
+          srvDescRemittance: "Instant transfer/deposit popup. Verify real name, then authenticate with a draw pattern.",
+          srvDescDeposit: "Flexible deposit popup reflected in your checking balance.",
+          srvDescWithdraw: "Safe withdrawal popup within your available balance.",
+          srvDescTimeDeposit: "Term deposit popup using HK-BANK and HKWB (+2%p) rates.",
+          srvDescInstallment: "Recurring savings popup moving funds from checking to savings.",
+          srvDescLoan: "Credit/limit loan simulation popup.",
+          asiTitle: "ASI Customer Support · Pinni (24/7 AI Concierge)",
+          asiSub: "Instant guidance for 6 banking popups, ID verification, draw pattern (2x first, 1x after), rates, UBI, MiCA/CLARITY, Whitepaper 50, and FAQ 20.",
+          asiPlaceholder: "Ask Pinni (e.g., pattern, rates, whitepaper, FAQ, laws)",
           sendBtn: "Send", socialLabel: "Official Channels", rateTitle: "Term Deposit Rate Guide (HK-BANK Rate & HKWB Rate)",
+          rateDesc: "Term deposit rates for HK-BANK and Web3 HKWB (+2%p boost; early exit 2%).",
           colPeriod: "Term", colBaseRate: "HK-BANK Rate", colBoostRate: "HKWB Rate (+2%p)",
           term6m: "6 Months", term1y: "1 Year", term2y: "2 Years", term3y: "3 Years", term5y: "5 Years", termEarly: "Early Exit",
-          menuTitle: "HK-BANK Menu", closeBtn: "Close ✕", clearDots: "Clear", confirmPattern: "Confirm Pattern", cancelBtn: "Cancel",
+          ecoHkwb: "HKWB (hkwb.world)", ecoHkBank: "HK-BANK (ljw2358.github.io/HK-BANK)", ecoHkNexus: "HK-NEXUS (ljw2358.github.io/HK-NEXUS)",
+          menuTitle: "HK-BANK Menu", closeBtn: "Close ✕",
+          accLegal: "Terms · Privacy Policy · AML/KYC",
+          termsHead: "[Terms]", termsBody: "HK-BANK operates transfers, deposits, withdrawals, time deposits, savings, loans, and UBI (30%) & Holdings/Aid (30%) allocation.",
+          privacyHead: "[Privacy]", privacyBody: "Verification records, transactions, and pattern auth data are protected. Contact: support@hkwb.world",
+          amlHead: "[AML / KYC]", amlBody: "Complies with AML and KYC standards.",
+          accGlobalLaw: "EU MiCA · US CLARITY Act · Global Laws",
+          micaHead: "[EU MiCA]", micaBody: "Aligned with MiCA transparency and reserve management principles.",
+          clarityHead: "[US CLARITY Act]", clarityBody: "Aligned with digital asset regulatory clarity and custody standards.",
+          globalLawHead: "[Global Laws]", globalLawBody: "Supports regional electronic finance, virtual asset, data rules, and 60 languages.",
+          accWhitepaper: "Whitepaper 50 (HK-BANK & HK Ecosystem)", accFaq: "FAQ 20",
+          clearDots: "Clear", confirmPattern: "Confirm Pattern", cancelBtn: "Cancel",
+          dotNone: "Drawn path: None (connect 3+ dots)", dotCountPrefix: "Connected dots: ", dotMinError: "Connect at least 3 dots.",
+          enroll1Title: "Enroll Draw Pattern (1st / 2 Draws)", enroll1Desc: "Draw across 3+ dots on the grid, then tap [Confirm Pattern].",
+          enroll2Title: "Confirm Draw Pattern (2nd / 2 Draws)", enroll2Desc: "Draw the exact same path once more.",
+          enrollMismatchTitle: "Mismatch · Restart (1st / 2 Draws)", enrollMismatchDesc: "Second path did not match. Start over from draw 1.",
+          verifyTitle: "Draw Pattern Auth (1 Draw)", verifyDesc: "Draw your saved path once, then tap [Confirm Pattern].",
+          verifyMismatch: "Draw pattern did not match. Try again.",
+          realNameDone: "Real name verified", realNameNeed: "Tap [Verify Real Name] first.",
+          amountNeed: "Enter an amount greater than 0.", recipientNeed: "Enter a recipient or memo.",
+          authEnrollDone: "2-draw enrollment & auth complete", authVerifyDone: "1-draw pattern auth complete",
+          txDoneSuffix: "completed. Future runs require 1 draw.",
+          pinniGreeting: "Welcome! I'm Pinni, HK-BANK ASI Customer Support. Use the 6 banking popups, ID verification, and draw pattern (2x first, 1x after).",
+          pinniPatternReply: "Tap [Verify Real Name] in a banking popup, then authenticate with the 3×3 draw pattern (2x initial, 1x after).",
+          pinniRateReply: "6M 4–7% / 6–9%, 1Y 6–10% / 8–12%, 2Y 8–14% / 10–16%, 3Y 10–18% / 12–20%, 5Y 15–23% / 17–25%, early exit 2%.",
+          pinniSocialReply: "YouTube (@Hyekong2026) and TikTok (@Hyekong2026) are linked right below ASI Support.",
+          pinniDocsReply: "Open the ☰ menu for Terms, Privacy, AML/KYC, MiCA/CLARITY, Whitepaper 50, and FAQ 20.",
+          pinniDefaultReply: "Ask Pinni about the 6 banking popups, draw pattern, rates, YouTube/TikTok, Whitepaper 50, or FAQ 20.",
+          wpThemes: [
+            "Open Banking Vision", "6-Popup Architecture", "Pattern Security",
+            "UBI (30%) Allocation", "Holdings & Aid (30%)", "HK-BANK vs HKWB Rates",
+            "2% Early Exit Rule", "EU MiCA Alignment", "US CLARITY Act", "Global AML/KYC"
+          ],
           footerText: "HK-BANK · Open Banking Where Opportunity Flows to Everyone | Ref: ljw2358 | support@hkwb.world"
         }
       };
@@ -684,10 +727,10 @@
 
         const faqListEl = document.getElementById("faqList");
         const faqItems = [
-          [dict.coreBankingTitle, dict.defaultStatus], [dict.resetPattern, dict.resetDone],
-          [dict.rateTitle, dict.rateDesc], [dict.socialLabel, dict.pinniSocialReply],
-          [dict.accLegal, dict.termsBody], [dict.accGlobalLaw, dict.micaBody],
-          [dict.accWhitepaper, dict.pinniDocsReply], [dict.accFaq, dict.pinniDefaultReply]
+          [dict.coreBankingTitle, dict.defaultStatus], [dict.rateTitle, dict.rateDesc],
+          [dict.socialLabel, dict.pinniSocialReply], [dict.accLegal, dict.termsBody],
+          [dict.accGlobalLaw, dict.micaBody], [dict.accWhitepaper, dict.pinniDocsReply],
+          [dict.accFaq, dict.pinniDefaultReply]
         ];
         faqListEl.innerHTML = Array.from({ length: 20 }, (_, idx) => {
           const [q, a] = faqItems[idx % faqItems.length];
@@ -710,10 +753,7 @@
         footerBar.textContent = dict.footerText;
         renderRateTable(dict); renderLists(dict); refreshBalances(); updatePatternSeqLabel();
         if (!keepStatus) bankingStatus.textContent = dict.defaultStatus;
-        if (!asiChatLog.dataset.initialized) {
-          asiChatLog.innerHTML = `<div class="msg-bot">${dict.pinniGreeting}</div>`;
-          asiChatLog.dataset.initialized = "1";
-        }
+        asiChatLog.innerHTML = `<div class="msg-bot">${dict.pinniGreeting}</div>`;
       }
 
       langSelect.addEventListener("change", (e) => applyLanguage(e.target.value, true));
@@ -878,11 +918,6 @@
         refreshBalances(); realNameVerified = false;
         bankingStatus.textContent = `[${authMsg}] ${srvTitle} · ${rec} (${formatMoney(amt, currentLang)}) · ${dict.txDoneSuffix}`;
       }
-
-      document.getElementById("resetPatternBtn").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_PATTERN_KEY); savedPattern = ""; firstEnrollPattern = ""; patternPhase = "enroll_1";
-        bankingStatus.textContent = getDict(currentLang).resetDone;
-      });
 
       openDrawerBtn.addEventListener("click", () => drawerBackdrop.classList.add("open"));
       closeDrawerBtn.addEventListener("click", () => drawerBackdrop.classList.remove("open"));
