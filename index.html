@@ -765,7 +765,6 @@
       </div>
     </section>
 
-    <!-- ASI 고객센터 바로 아래 · 금리 정책 안내 바로 위: 유튜브 & 틱톡 한 줄 바 -->
     <div class="social-one-line" id="socialChannelBar" aria-label="공식 영상 채널">
       <span data-i18n="socialLabel">공식 영상 채널</span>
       <div class="social-links">
@@ -799,7 +798,6 @@
     </section>
   </main>
 
-  <!-- 햄버거 드로어 -->
   <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
     <aside class="drawer-panel">
       <div class="drawer-head">
@@ -848,7 +846,6 @@
     </aside>
   </div>
 
-  <!-- 6대 핵심 뱅킹 전용 팝업 -->
   <div class="modal-backdrop" id="serviceModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -887,7 +884,6 @@
     </div>
   </div>
 
-  <!-- 번호 없는 선긋기 패턴 인증 팝업 -->
   <div class="modal-backdrop" id="patternModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -1156,22 +1152,260 @@
         footerText: "HK-BANK · Open Banking Where Opportunity Flows to Everyone | Ref: ljw2358 | support@hkwb.world"
       };
 
+      const LOCALE_OVERRIDES = {
+        "zh-CN": {
+          badgeText: "HK集团 · HK控股 全球开放银行",
+          sloganText: "让机会流向每个人的开放金融 HK银行",
+          balanceLabel: "活期存款余额",
+          savingsLabel: "定存与储蓄合计",
+          ubiLabel: "UBI(30%) 与 控股/救助(30%)",
+          coreBankingTitle: "六大核心银行服务（点击打开专属弹窗）",
+          srvRemittance: "1. 转账/入金", srvRemittanceDesc: "弹窗 · 实名·连线",
+          srvDeposit: "2. 存款", srvDepositDesc: "弹窗 · 随存随取",
+          srvWithdraw: "3. 取款", srvWithdrawDesc: "弹窗 · 安全出金",
+          srvTimeDeposit: "4. 定期存款", srvTimeDepositDesc: "弹窗 · 分期利率",
+          srvInstallment: "5. 零存整取", srvInstallmentDesc: "弹窗 · 定期储蓄",
+          srvLoan: "6. 贷款", srvLoanDesc: "弹窗 · 信用·额度",
+          realNameBtn: "实名认证",
+          executeBtn: "执行（连线图案）",
+          asiTitle: "ASI客服中心 · 彬妮（24小时智能顾问）",
+          rateTitle: "分期存款利率说明（HK-BANK 与 HKWB）",
+          menuTitle: "HK-BANK 综合菜单",
+          closeBtn: "关闭 ✕",
+          clearDots: "清除",
+          confirmPattern: "完成图案",
+          cancelBtn: "取消",
+          resetPattern: "重置图案"
+        },
+        "zh-TW": {
+          badgeText: "HK集團 · HK控股 全球開放銀行",
+          sloganText: "讓機會流向每個人的開放金融 HK銀行",
+          balanceLabel: "活期存款餘額",
+          savingsLabel: "定存與儲蓄合計",
+          ubiLabel: "UBI(30%) 與 控股/救助(30%)",
+          coreBankingTitle: "六大核心銀行服務（點擊開啟專屬彈窗）",
+          srvRemittance: "1. 轉帳/入金", srvRemittanceDesc: "彈窗 · 實名·連線",
+          srvDeposit: "2. 存款", srvDepositDesc: "彈窗 · 隨存隨取",
+          srvWithdraw: "3. 提款", srvWithdrawDesc: "彈窗 · 安全出金",
+          srvTimeDeposit: "4. 定期存款", srvTimeDepositDesc: "彈窗 · 分期利率",
+          srvInstallment: "5. 零存整取", srvInstallmentDesc: "彈窗 · 定期儲蓄",
+          srvLoan: "6. 貸款", srvLoanDesc: "彈窗 · 信用·額度",
+          realNameBtn: "實名驗證",
+          executeBtn: "執行（連線圖案）",
+          asiTitle: "ASI客服中心 · 彬妮（24小時智慧顧問）",
+          rateTitle: "分期存款利率說明（HK-BANK 與 HKWB）",
+          menuTitle: "HK-BANK 綜合選單",
+          closeBtn: "關閉 ✕",
+          clearDots: "清除",
+          confirmPattern: "完成圖案",
+          cancelBtn: "取消",
+          resetPattern: "重設圖案"
+        },
+        ja: {
+          badgeText: "HKグループ · HKホールディングス グローバル銀行",
+          sloganText: "すべての人に機会が流れるオープン金融 HK銀行",
+          balanceLabel: "普通預金残高",
+          savingsLabel: "定期・積立合計",
+          ubiLabel: "UBI(30%) & 持株・救援(30%)",
+          coreBankingTitle: "6大コアバンキング（クリックで専用ポップアップ）",
+          srvRemittance: "1. 送金/入金", srvRemittanceDesc: "ポップアップ · 本人·線描画",
+          srvDeposit: "2. 預金", srvDepositDesc: "ポップアップ · 入出金",
+          srvWithdraw: "3. 出金", srvWithdrawDesc: "ポップアップ · 安全出金",
+          srvTimeDeposit: "4. 定期預金", srvTimeDepositDesc: "ポップアップ · 期間金利",
+          srvInstallment: "5. 積立預金", srvInstallmentDesc: "ポップアップ · 定期積立",
+          srvLoan: "6. ローン", srvLoanDesc: "ポップアップ · 限度枠",
+          realNameBtn: "本人確認",
+          executeBtn: "実行（パターン描画）",
+          asiTitle: "ASIカスタマーセンター · ピニ（24時間AI相談）",
+          rateTitle: "期間別預金金利案内（HK-BANK & HKWB）",
+          menuTitle: "HK-BANK 統合メニュー",
+          closeBtn: "閉じる ✕",
+          clearDots: "クリア",
+          confirmPattern: "パターン確定",
+          cancelBtn: "キャンセル",
+          resetPattern: "パターン初期化"
+        },
+        es: {
+          badgeText: "Grupo HK · Banca Abierta Global HK Holdings",
+          sloganText: "Banca abierta donde la oportunidad fluye para todos — HK Bank",
+          balanceLabel: "Saldo en cuenta",
+          savingsLabel: "Ahorros y plazos",
+          ubiLabel: "RBU (30%) y Holdings/Ayuda (30%)",
+          coreBankingTitle: "6 Servicios Bancarios Principales (Clic para ventana)",
+          realNameBtn: "Verificar identidad",
+          executeBtn: "Ejecutar (Patrón)",
+          asiTitle: "Centro ASI · Pinni (Asistencia 24/7)",
+          rateTitle: "Tasas por plazo (HK-BANK y HKWB)",
+          menuTitle: "Menú Unificado HK-BANK",
+          closeBtn: "Cerrar ✕",
+          clearDots: "Limpiar",
+          confirmPattern: "Confirmar patrón",
+          cancelBtn: "Cancelar",
+          resetPattern: "Restablecer"
+        },
+        fr: {
+          badgeText: "Groupe HK · Banque Ouverte Mondiale HK Holdings",
+          sloganText: "La banque ouverte où l'opportunité circule pour tous — HK Bank",
+          balanceLabel: "Solde courant",
+          savingsLabel: "Épargne et dépôts à terme",
+          ubiLabel: "RBU (30%) & Holdings/Aide (30%)",
+          coreBankingTitle: "6 Services Bancaires Clés (Clic pour fenêtre)",
+          realNameBtn: "Vérifier l'identité",
+          executeBtn: "Exécuter (Schéma)",
+          asiTitle: "Centre ASI · Pinni (Assistance 24/7)",
+          rateTitle: "Taux par durée (HK-BANK & HKWB)",
+          menuTitle: "Menu Unifié HK-BANK",
+          closeBtn: "Fermer ✕",
+          clearDots: "Effacer",
+          confirmPattern: "Valider le schéma",
+          cancelBtn: "Annuler",
+          resetPattern: "Réinitialiser"
+        },
+        de: {
+          badgeText: "HK Gruppe · Globales Open Banking HK Holdings",
+          sloganText: "Offenes Banking, bei dem Chancen für alle fließen — HK Bank",
+          balanceLabel: "Giroguthaben",
+          savingsLabel: "Spar- & Festgelder",
+          ubiLabel: "BGE (30%) & Holdings/Hilfe (30%)",
+          coreBankingTitle: "6 Kern-Banking-Dienste (Klick für Popup)",
+          realNameBtn: "Identität prüfen",
+          executeBtn: "Ausführen (Muster)",
+          asiTitle: "ASI-Kundencenter · Pinni (24/7)",
+          rateTitle: "Laufzeitzinsen (HK-BANK & HKWB)",
+          menuTitle: "HK-BANK Hauptmenü",
+          closeBtn: "Schließen ✕",
+          clearDots: "Löschen",
+          confirmPattern: "Muster bestätigen",
+          cancelBtn: "Abbrechen",
+          resetPattern: "Zurücksetzen"
+        },
+        ar: {
+          badgeText: "مجموعة HK · الخدمات المصرفية المفتوحة HK Holdings",
+          sloganText: "مصرفية مفتوحة تتدفق فيها الفرص للجميع — بنك HK",
+          balanceLabel: "رصيد الحساب الجاري",
+          savingsLabel: "الادخار والودائع لأجل",
+          ubiLabel: "الدخل الأساسي (30%) والهولدينغ/الإغاثة (30%)",
+          coreBankingTitle: "6 خدمات مصرفية أساسية (انقر للنافذة)",
+          realNameBtn: "تأكيد الهوية",
+          executeBtn: "تنفيذ (نمط الرسم)",
+          asiTitle: "مركز ASI · بيني (دعم 24/7)",
+          rateTitle: "أسعار الفائدة حسب المدة (HK-BANK و HKWB)",
+          menuTitle: "قائمة HK-BANK الموحدة",
+          closeBtn: "إغلاق ✕",
+          clearDots: "مسح",
+          confirmPattern: "تأكيد النمط",
+          cancelBtn: "إلغاء",
+          resetPattern: "إعادة ضبط"
+        },
+        ru: {
+          badgeText: "Группа HK · Глобальный открытый банкинг HK Holdings",
+          sloganText: "Открытый банкинг, где возможности доступны каждому — HK Bank",
+          balanceLabel: "Остаток на счёте",
+          savingsLabel: "Вклады и сбережения",
+          ubiLabel: "ББД (30%) и Холдинг/Помощь (30%)",
+          coreBankingTitle: "6 ключевых банковских услуг (окно по клику)",
+          realNameBtn: "Подтвердить имя",
+          executeBtn: "Выполнить (Узор)",
+          asiTitle: "Центр ASI · Пинни (24/7)",
+          rateTitle: "Ставки по срокам (HK-BANK и HKWB)",
+          menuTitle: "Единое меню HK-BANK",
+          closeBtn: "Закрыть ✕",
+          clearDots: "Очистить",
+          confirmPattern: "Подтвердить узор",
+          cancelBtn: "Отмена",
+          resetPattern: "Сброс узора"
+        },
+        vi: {
+          badgeText: "Tập đoàn HK · Ngân hàng Mở Toàn cầu HK Holdings",
+          sloganText: "Ngân hàng mở nơi cơ hội lan tỏa đến mọi người — HK Bank",
+          balanceLabel: "Số dư thanh toán",
+          savingsLabel: "Tiết kiệm & kỳ hạn",
+          ubiLabel: "UBI (30%) & Holdings/Cứu trợ (30%)",
+          coreBankingTitle: "6 Dịch vụ Ngân hàng Cốt lõi (Nhấn mở cửa sổ)",
+          realNameBtn: "Xác minh tên thật",
+          executeBtn: "Thực hiện (Vẽ mẫu)",
+          asiTitle: "Trung tâm ASI · Pinni (24/7)",
+          rateTitle: "Lãi suất theo kỳ hạn (HK-BANK & HKWB)",
+          menuTitle: "Menu Tổng hợp HK-BANK",
+          closeBtn: "Đóng ✕",
+          clearDots: "Xóa",
+          confirmPattern: "Xác nhận mẫu",
+          cancelBtn: "Hủy",
+          resetPattern: "Đặt lại mẫu"
+        },
+        th: {
+          badgeText: "กลุ่ม HK · ธนาคารเปิดระดับโลก HK Holdings",
+          sloganText: "การเงินเปิดกว้างที่โอกาสไหลสู่ทุกคน — ธนาคาร HK",
+          balanceLabel: "ยอดเงินฝากกระแสรายวัน",
+          savingsLabel: "เงินออมและเงินฝากประจำ",
+          ubiLabel: "UBI (30%) และโฮลดิ้งส์/บรรเทาทุกข์ (30%)",
+          coreBankingTitle: "6 บริการธนาคารหลัก (คลิกเพื่อเปิดหน้าต่าง)",
+          realNameBtn: "ยืนยันชื่อจริง",
+          executeBtn: "ดำเนินการ (วาดรูปแบบ)",
+          asiTitle: "ศูนย์ ASI · ปินนี่ (24/7)",
+          rateTitle: "อัตราดอกเบี้ยตามระยะเวลา (HK-BANK & HKWB)",
+          menuTitle: "เมนูรวม HK-BANK",
+          closeBtn: "ปิด ✕",
+          clearDots: "ล้าง",
+          confirmPattern: "ยืนยันรูปแบบ",
+          cancelBtn: "ยกเลิก",
+          resetPattern: "รีเซ็ต"
+        },
+        id: {
+          badgeText: "Grup HK · Perbankan Terbuka Global HK Holdings",
+          sloganText: "Perbankan terbuka tempat peluang mengalir untuk semua — HK Bank",
+          balanceLabel: "Saldo giro",
+          savingsLabel: "Tabungan & deposito",
+          ubiLabel: "UBI (30%) & Holdings/Bantuan (30%)",
+          coreBankingTitle: "6 Layanan Perbankan Inti (Klik untuk popup)",
+          realNameBtn: "Verifikasi nama",
+          executeBtn: "Jalankan (Pola)",
+          asiTitle: "Pusat ASI · Pinni (24/7)",
+          rateTitle: "Suku bunga deposito (HK-BANK & HKWB)",
+          menuTitle: "Menu Terpadu HK-BANK",
+          closeBtn: "Tutup ✕",
+          clearDots: "Hapus",
+          confirmPattern: "Konfirmasi pola",
+          cancelBtn: "Batal",
+          resetPattern: "Atur ulang"
+        },
+        hi: {
+          badgeText: "HK समूह · HK होल्डिंग्स ग्लोबल ओपन बैंकिंग",
+          sloganText: "खुली बैंकिंग जहाँ अवसर सभी तक पहुँचे — HK बैंक",
+          balanceLabel: "चालू खाता शेष",
+          savingsLabel: "बचत और सावधि जमा",
+          ubiLabel: "UBI (30%) और होल्डिंग्स/राहत (30%)",
+          coreBankingTitle: "6 मुख्य बैंकिंग सेवाएँ (पॉपअप के लिए क्लिक करें)",
+          realNameBtn: "नाम सत्यापित करें",
+          executeBtn: "चलाएँ (पैटर्न)",
+          asiTitle: "ASI केंद्र · पिन्नी (24/7)",
+          rateTitle: "अवधि के अनुसार ब्याज दरें (HK-BANK व HKWB)",
+          menuTitle: "HK-BANK एकीकृत मेनू",
+          closeBtn: "बंद करें ✕",
+          clearDots: "साफ़ करें",
+          confirmPattern: "पैटर्न पक्का करें",
+          cancelBtn: "रद्द करें",
+          resetPattern: "रीसेट करें"
+        }
+      };
+
       function buildLangPack(code, name) {
         if (code === "ko") return KO_PACK;
         if (code === "en") return EN_PACK;
         const langLabel = name.split(" (")[0];
+        const ov = LOCALE_OVERRIDES[code] || {};
         return Object.assign({}, EN_PACK, {
           badgeText: `HK Group · HK Holdings Global Open Banking [${langLabel}]`,
           sloganText: `Open Banking Where Opportunity Flows to Everyone — HK Bank (${code})`,
           defaultStatus: `[${langLabel}] Tap any of the 6 banking services to open its popup. Verify real name, then draw your pattern (2x initial, 1x after).`,
-          pinniGreeting: `[${langLabel} / Business English] Welcome, Chairman Hyekong. Pinni (ASI Customer Center) is active for HK-BANK with 6 popups, real-name check, and 3×3 draw-pattern auth.`,
+          pinniGreeting: `[${langLabel}] Welcome, Chairman Hyekong. Pinni (ASI Customer Center) is active for HK-BANK with 6 popups, real-name check, and 3×3 draw-pattern auth.`,
           pinniPatternReply: `[${langLabel}] Real-name check + unnumbered 3×3 draw pattern (2x enrollment, 1x verification) is enforced.`,
           pinniRateReply: `[${langLabel}] 6M 4–7% / 6–9%, 1Y 6–10% / 8–12%, 2Y 8–14% / 10–16%, 3Y 10–18% / 12–20%, 5Y 15–23% / 17–25% (early exit 2%).`,
           pinniSocialReply: `[${langLabel}] Official channels: YouTube (@Hyekong2026) and TikTok (@Hyekong2026).`,
           pinniDocsReply: `[${langLabel}] Terms, Privacy, AML/KYC, EU MiCA, US CLARITY Act, Whitepaper 50, and FAQ 20 are available in the ☰ drawer.`,
           pinniDefaultReply: `[${langLabel}] Pinni is ready for 6 banking popups, draw-pattern auth, rate tables, channels, Whitepaper 50, and FAQ 20.`,
           footerText: `HK-BANK · Open Banking (${code}) | Ref: ljw2358 | support@hkwb.world`
-        });
+        }, ov);
       }
 
       const RATE_ROWS = [
@@ -1308,7 +1542,6 @@
         updatePatternSeqLabel();
 
         if (!keepStatus) bankingStatus.textContent = dict.defaultStatus;
-
         asiChatLog.innerHTML = `<div class="msg-bot">${dict.pinniGreeting}</div>`;
       }
 
@@ -1366,7 +1599,6 @@
         modalKycInfo.textContent = `${dict.realNameDone} (${rec} · ${formatMoney(amt, currentLang)}) · ${dict.kycVerified}`;
       });
 
-      /* 번호 없는 3x3 선긋기 패턴 캔버스 */
       const DOTS = [
         { id: "a", x: 56, y: 56 }, { id: "b", x: 144, y: 56 }, { id: "c", x: 232, y: 56 },
         { id: "d", x: 56, y: 144 }, { id: "e", x: 144, y: 144 }, { id: "f", x: 232, y: 144 },
@@ -1650,5 +1882,3 @@
   </script>
 </body>
 </html>
-
-
